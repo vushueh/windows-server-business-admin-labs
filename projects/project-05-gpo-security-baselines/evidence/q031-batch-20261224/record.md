@@ -4,21 +4,21 @@ I ran some of the deferred tests after closeout, on the two test computers only.
 
 | Policy | What it does |
 | --- | --- |
-| `P05-Test-AuditAll` | Success and failure auditing for all 60 subcategories |
+| `P05-Test-AuditAll` | Success and failure auditing for every subcategory |
 | `P05-Test-AdminCleanup` | Removes one named account from local Administrators |
 
 ## Results
 
 | Phase | Test | Result |
 | --- | --- | --- |
-| 4 | Full audit set on client and server | All subcategories on ([client](ws-2-applied.txt), [server](srv-2-applied.txt)) |
+| 4 | Full audit set on client and server | Every subcategory each system lists is on: 60 on the client, 59 on the server ([client](ws-2-applied.txt), [server](srv-2-applied.txt)) |
 | 5 | Client blocks an inbound connection | From DC01: port 4444 (no rule) blocked, port 4445 (temporary allow rule) open, in all three boots |
 | 6 | Remove an unauthorized administrator | A disabled domain account was planted ([before](ws-1-before-and-plant.txt)) and removed by policy ([after](ws-2-applied.txt)) |
 | 8 | Rollback with a full "before" record | Client and server compared equal after unlinking ([client](ws-3-rollback.txt), [server](srv-3-rollback.txt)) |
 | 8 | Untouched control | The server did not change while the client was tested ([before](srv-0-control-before.txt), [after](srv-1-control-after.txt)) |
 | 10 | Second DC | All 16 policies' files identical and policy links matching ([output](dc02-check.txt)) |
 
-Compared settings: audit subcategories, local administrators (client), deny sign-in rights, lock and notice values, firewall profiles and removable-storage policy.
+Compared settings: audit subcategories, local administrators, deny sign-in rights, lock and notice values, firewall profiles and removable-storage policy.
 
 ## Found
 
