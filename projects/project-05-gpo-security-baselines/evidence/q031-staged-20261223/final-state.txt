@@ -1,0 +1,16 @@
+client=CN=DESKTOP-PGMHP9F,OU=Workstations,OU=ManagedComputers,DC=Chongong,DC=local
+before dns=192.168.20.12 ip=192.168.40.20,fe80::5720:9f0:9568:e5f0
+return=0
+after dns=192.168.20.11,8.8.8.8 ip=192.168.40.20,fe80::5720:9f0:9568:e5f0 gw=192.168.40.1
+clientState=Running
+--- links
+P05-Domain-AccountPolicy -> DC=Chongong,DC=local order=1
+Default Domain Policy -> DC=Chongong,DC=local order=2
+Default Domain Controllers Policy -> OU=Domain Controllers,DC=Chongong,DC=local order=1
+P05-SRV-Audit -> OU=Servers,OU=ManagedComputers,DC=Chongong,DC=local order=1
+P05-SRV-Firewall -> OU=Servers,OU=ManagedComputers,DC=Chongong,DC=local order=2
+P05-WS-Audit -> OU=Workstations,OU=ManagedComputers,DC=Chongong,DC=local order=1
+P05-WS-Firewall -> OU=Workstations,OU=ManagedComputers,DC=Chongong,DC=local order=2
+P05-WS-SessionSecurity -> OU=Workstations,OU=ManagedComputers,DC=Chongong,DC=local order=3
+P05-WS-LocalAdministrators -> OU=Workstations,OU=ManagedComputers,DC=Chongong,DC=local order=4
+P05-WS-Tier0LogonDeny -> OU=Workstations,OU=ManagedComputers,DC=Chongong,DC=local order=5

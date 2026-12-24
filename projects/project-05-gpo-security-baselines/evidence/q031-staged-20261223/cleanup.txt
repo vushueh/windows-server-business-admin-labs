@@ -1,0 +1,21 @@
+client=CN=DESKTOP-PGMHP9F,OU=Workstations,OU=ManagedComputers,DC=Chongong,DC=local
+before dns=192.168.20.12 ip=192.168.40.20,fe80::5720:9f0:9568:e5f0
+return=0
+after dns=192.168.20.11,8.8.8.8 ip=192.168.40.20,fe80::5720:9f0:9568:e5f0 gw=192.168.40.1
+clientState=Off
+server=Off switch= acl=8
+--- links
+Default Domain Policy -> DC=Chongong,DC=local
+Default Domain Controllers Policy -> OU=Domain Controllers,DC=Chongong,DC=local
+--- gpos
+P05-WS-Firewall AllSettingsEnabled mod=2026-12-23
+Default Domain Policy AllSettingsEnabled mod=2026-06-22
+P05-WS-Audit AllSettingsEnabled mod=2026-12-23
+P05-WS-LocalAdministrators AllSettingsEnabled mod=2026-12-23
+P05-Test-Collector AllSettingsDisabled mod=2026-12-23
+P05-SRV-Audit AllSettingsEnabled mod=2026-12-23
+Default Domain Controllers Policy AllSettingsEnabled mod=2025-08-21
+P05-WS-SessionSecurity AllSettingsEnabled mod=2026-12-23
+P05-SRV-Firewall AllSettingsEnabled mod=2026-12-23
+P05-Domain-AccountPolicy AllSettingsDisabled mod=2026-11-01
+P05-WS-Tier0LogonDeny AllSettingsEnabled mod=2026-12-23
