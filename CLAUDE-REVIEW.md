@@ -1188,3 +1188,7 @@ Project 08 targets: WIN-RDS01 (Session Host), WIN-RDWEB01 (optional Gateway/Web)
 
 ### 🟢 RESOLVED — All Codex corrections applied
 See CODEX-LOG.md for session details.
+
+## Q031 - accepted reduced-scope closeout (2026-12-24)
+
+**Disposition:** Owner accepted reduced scope at 10:26 a.m. Mountain after the independent read-only re-audit. The previous Q031-01 Windows 11 qualification/guest-access blocker is closed as a scope decision, not as a repaired or qualified guest. Preserve the old local recovery history; no new VM action is authorized. The [accepted closeout](projects/project-05-gpo-security-baselines/project-closeout.md) owns all carried-forward Phase 4–10 deferrals and revival triggers, including original rollback proof, negative and production endpoint tests and independent DC02 readback. These are no longer active Q031 blockers; Leonel owns any future revival decision. Q032 is planned and unstarted.
