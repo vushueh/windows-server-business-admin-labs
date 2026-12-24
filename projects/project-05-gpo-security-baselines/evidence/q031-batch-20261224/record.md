@@ -33,3 +33,11 @@ Compared settings: audit subcategories, local administrators, deny sign-in right
 - Remote Desktop source restriction, the screen lock engaging, a refused administrator sign-in, a real USB device and receipt on a real computer.
 
 Cleanup: both test computers off, the client back in Workstations, test policies unlinked, the harness disabled and empty ([state](final-state.txt)). Policy exports are in [gpo-reports](gpo-reports/).
+
+## Firewall log cause (same day)
+
+The client has no `C:\Windows\System32\LogFiles\Firewall` folder; the server does. The firewall service runs with a restricted token and the parent folder grants it nothing, so it cannot create the folder and has nowhere to write. Both computers receive the same logging settings.
+
+On the test client only, I created the folder and granted `NT SERVICE\mpssvc` full control. After the next restart `pfirewall.log` existed and held the blocked probes to port 4444. I then removed the folder, returning the client to its earlier state ([output](firewall-log-diagnosis.txt)).
+
+**Not fixed in production.** Production workstations receive the logging setting; whether each has the folder has not been checked.

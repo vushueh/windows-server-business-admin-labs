@@ -1,0 +1,118 @@
+# Test server (logging works)
+os=Microsoft Windows Server 2022 Standard Evaluation boot=2026-12-24T16:18:31.4595060-07:00
+--- active profiles
+Domain logBlocked=True logAllowed=False file=%SystemRoot%\System32\LogFiles\Firewall\pfirewall.log
+Private logBlocked=True logAllowed=False file=%SystemRoot%\System32\LogFiles\Firewall\pfirewall.log
+Public logBlocked=True logAllowed=False file=%SystemRoot%\System32\LogFiles\Firewall\pfirewall.log
+--- netsh current
+
+Domain Profile Settings: 
+----------------------------------------------------------------------
+LogAllowedConnections                 Disable
+LogDroppedConnections                 Disable
+FileName                              %systemroot%\system32\LogFiles\Firewall\pfirewall.log
+MaxFileSize                           4096
+Ok.
+
+--- connection profile
+Ethernet DomainAuthenticated
+--- folder
+exists=True
+  pfirewall.log 1099
+  pfirewall.log.old 0
+C:\Windows\System32\LogFiles\Firewall NT SERVICE\mpssvc:(OI)(F)
+                                      NT AUTHORITY\SYSTEM:(OI)(F)
+                                      BUILTIN\Administrators:(OI)(F)
+
+Successfully processed 1 files; Failed processing 0 files
+--- parent
+C:\Windows\System32\LogFiles NT SERVICE\TrustedInstaller:(I)(F)
+                             NT SERVICE\TrustedInstaller:(I)(CI)(IO)(F)
+                             NT AUTHORITY\SYSTEM:(I)(F)
+                             NT AUTHORITY\SYSTEM:(I)(OI)(CI)(IO)(F)
+                             BUILTIN\Administrators:(I)(F)
+                             BUILTIN\Administrators:(I)(OI)(CI)(IO)(F)
+                             BUILTIN\Users:(I)(RX)
+                             BUILTIN\Users:(I)(OI)(CI)(IO)(GR,GE)
+                             CREATOR OWNER:(I)(OI)(CI)(IO)(F)
+
+Successfully processed 1 files; Failed processing 0 files
+--- service
+Running
+[SC] QueryServiceConfig2 SUCCESS
+
+SERVICE_NAME: mpssvc
+SERVICE_SID_TYPE:  RESTRICTED
+--- local registry logging
+DomainProfile local file=C:\Windows\system32\LogFiles\Firewall\pfirewall.log dropped=0
+DomainProfile policy file=%SystemRoot%\System32\LogFiles\Firewall\pfirewall.log dropped=1 kb=16384
+StandardProfile local file=C:\Windows\system32\LogFiles\Firewall\pfirewall.log dropped=0
+StandardProfile policy file= dropped= kb=
+PublicProfile local file=C:\Windows\system32\LogFiles\Firewall\pfirewall.log dropped=0
+PublicProfile policy file=%SystemRoot%\System32\LogFiles\Firewall\pfirewall.log dropped=1 kb=16384
+--- firewall events
+--- end
+
+# Test client (no log)
+mode=none state=Off
+probe=from DC01 to 192.168.40.20 at 2026-12-24T16:23:39.5484466-07:00: 4445(allow rule)=open 4444(no rule)=blocked
+report=report-20261224232323.txt
+os=Microsoft Windows 10 Enterprise Evaluation boot=2026-12-24T16:23:01.5000000-07:00
+--- active profiles
+Domain logBlocked=True logAllowed=False file=%SystemRoot%\System32\LogFiles\Firewall\pfirewall.log
+Private logBlocked=True logAllowed=False file=%SystemRoot%\System32\LogFiles\Firewall\pfirewall.log
+Public logBlocked=True logAllowed=False file=%SystemRoot%\System32\LogFiles\Firewall\pfirewall.log
+--- netsh current
+
+Domain Profile Settings: 
+----------------------------------------------------------------------
+LogAllowedConnections                 Disable
+LogDroppedConnections                 Disable
+FileName                              %systemroot%\system32\LogFiles\Firewall\pfirewall.log
+MaxFileSize                           4096
+Ok.
+
+--- connection profile
+Ethernet DomainAuthenticated
+--- folder
+exists=False
+--- parent
+C:\Windows\System32\LogFiles NT SERVICE\TrustedInstaller:(I)(F)
+                             NT SERVICE\TrustedInstaller:(I)(CI)(IO)(F)
+                             NT AUTHORITY\SYSTEM:(I)(F)
+                             NT AUTHORITY\SYSTEM:(I)(OI)(CI)(IO)(F)
+                             BUILTIN\Administrators:(I)(F)
+                             BUILTIN\Administrators:(I)(OI)(CI)(IO)(F)
+                             BUILTIN\Users:(I)(RX)
+                             BUILTIN\Users:(I)(OI)(CI)(IO)(GR,GE)
+                             CREATOR OWNER:(I)(OI)(CI)(IO)(F)
+
+Successfully processed 1 files; Failed processing 0 files
+--- service
+Running
+[SC] QueryServiceConfig2 SUCCESS
+
+SERVICE_NAME: mpssvc
+SERVICE_SID_TYPE:  RESTRICTED
+--- local registry logging
+DomainProfile local file=C:\Windows\system32\LogFiles\Firewall\pfirewall.log dropped=0
+DomainProfile policy file=%SystemRoot%\System32\LogFiles\Firewall\pfirewall.log dropped=1 kb=16384
+StandardProfile local file=C:\Windows\system32\LogFiles\Firewall\pfirewall.log dropped=0
+StandardProfile policy file= dropped= kb=
+PublicProfile local file=C:\Windows\system32\LogFiles\Firewall\pfirewall.log dropped=0
+PublicProfile policy file=%SystemRoot%\System32\LogFiles\Firewall\pfirewall.log dropped=1 kb=16384
+--- firewall events
+--- end
+allowRuleLeft=0 mode=none
+
+# Client after creating the folder, next boot
+mode=none state=Off
+probe=from DC01 to 192.168.40.20 at 2026-12-24T16:32:17.5201575-07:00: 4445(allow rule)=open 4444(no rule)=blocked
+report=report-20261224233207.txt
+exists=True
+  pfirewall.log 737
+  pfirewall.log.old 0
+dropLines4444=2
+2026-12-24 16:32:17 DROP TCP 192.168.20.11 192.168.40.20 65212 4444 52 S 1394108254 0 64240 - - - RECEIVE
+2026-12-24 16:32:18 DROP TCP 192.168.20.11 192.168.40.20 65212 4444 52 S 1394108254 0 64240 - - - RECEIVE
+allowRuleLeft=0 mode=none
