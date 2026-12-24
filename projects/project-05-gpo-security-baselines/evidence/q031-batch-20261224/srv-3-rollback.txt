@@ -1,0 +1,241 @@
+Get-History : Cannot bind parameter 'Id'. Cannot convert value "time" to type "System.Int64". Error: "Input string was 
+not in a correct format."
+At C:\Windows\Temp\q031-state.ps1:8 char:3
++ H time; (Get-Date).ToUniversalTime().ToString('o')
++   ~~~~
+    + CategoryInfo          : InvalidArgument: (:) [Get-History], ParameterBindingException
+    + FullyQualifiedErrorId : CannotConvertArgumentNoMessage,Microsoft.PowerShell.Commands.GetHistoryCommand
+ 
+2026-12-24T23:04:23.1213399Z
+Get-History : Cannot bind parameter 'Id'. Cannot convert value "identity" to type "System.Int64". Error: "Input string 
+was not in a correct format."
+At C:\Windows\Temp\q031-state.ps1:9 char:3
++ H identity
++   ~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [Get-History], ParameterBindingException
+    + FullyQualifiedErrorId : CannotConvertArgumentNoMessage,Microsoft.PowerShell.Commands.GetHistoryCommand
+ 
+name=Q031-SRV-TEST domain=Chongong.local joined=True os=Microsoft Windows Server 2022 Standard Evaluation build=20348
+Get-History : Cannot bind parameter 'Id'. Cannot convert value "secureChannel" to type "System.Int64". Error: "Input 
+string was not in a correct format."
+At C:\Windows\Temp\q031-state.ps1:12 char:3
++ H secureChannel; "$(Test-ComputerSecureChannel)"
++   ~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [Get-History], ParameterBindingException
+    + FullyQualifiedErrorId : CannotConvertArgumentNoMessage,Microsoft.PowerShell.Commands.GetHistoryCommand
+ 
+True
+Get-History : Cannot bind parameter 'Id'. Cannot convert value "gpresult" to type "System.Int64". Error: "Input string 
+was not in a correct format."
+At C:\Windows\Temp\q031-state.ps1:13 char:3
++ H gpresult; gpresult /scope computer /r
++   ~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [Get-History], ParameterBindingException
+    + FullyQualifiedErrorId : CannotConvertArgumentNoMessage,Microsoft.PowerShell.Commands.GetHistoryCommand
+ 
+
+Microsoft (R) Windows (R) Operating System Group Policy Result tool v2.0
+c Microsoft Corporation. All rights reserved.
+
+Created on ?12/?24/?2026 at 4:04:23 PM
+
+
+RSOP data for  on Q031-SRV-TEST : Logging Mode
+-----------------------------------------------
+
+OS Configuration:            Member Server
+OS Version:                  10.0.20348
+Site Name:                   Default-First-Site-Name
+Roaming Profile:             
+Local Profile:               
+Connected over a slow link?: No
+
+
+COMPUTER SETTINGS
+------------------
+    
+    Last time Group Policy was applied: 12/24/2026 at 4:04:12 PM
+    Group Policy was applied from:      WIN-DC02.Chongong.local
+    Group Policy slow link threshold:   500 kbps
+    Domain Name:                        CHONGONG
+    Domain Type:                        Windows 2008 or later
+
+    Applied Group Policy Objects
+    -----------------------------
+        P05-SRV-AuditPlus
+        P05-SRV-Audit
+        P05-SRV-Firewall
+        P05-Domain-AccountPolicy
+        Default Domain Policy
+
+    The following GPOs were not applied because they were filtered out
+    -------------------------------------------------------------------
+        Local Group Policy
+            Filtering:  Not Applied (Empty)
+
+    The computer is a part of the following security groups
+    -------------------------------------------------------
+        BUILTIN\Administrators
+        Everyone
+        BUILTIN\Users
+        NT AUTHORITY\NETWORK
+        NT AUTHORITY\Authenticated Users
+        This Organization
+        Q031-SRV-TEST$
+        Domain Computers
+        Authentication authority asserted identity
+        System Mandatory Level
+        Get-History : Cannot bind parameter 'Id'. Cannot convert value "audit" to type "System.Int64". Error: "Input string 
+was not in a correct format."
+At C:\Windows\Temp\q031-state.ps1:14 char:3
++ H audit; auditpol /get /category:* /r | ConvertFrom-Csv | Where-Objec ...
++   ~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [Get-History], ParameterBindingException
+    + FullyQualifiedErrorId : CannotConvertArgumentNoMessage,Microsoft.PowerShell.Commands.GetHistoryCommand
+ 
+Account Lockout=Success and Failure
+Audit Policy Change=Success and Failure
+Authentication Policy Change=Success
+Computer Account Management=Success
+Credential Validation=Success
+Directory Service Access=Success
+File Share=Success and Failure
+Kerberos Authentication Service=Success
+Kerberos Service Ticket Operations=Success
+Logoff=Success
+Logon=Success and Failure
+Network Policy Server=Success and Failure
+Other System Events=Success and Failure
+Process Creation=Success
+Removable Storage=Success and Failure
+Security Group Management=Success and Failure
+Security State Change=Success
+Sensitive Privilege Use=Success and Failure
+Special Logon=Success
+System Integrity=Success and Failure
+User Account Management=Success and Failure
+Get-History : Cannot bind parameter 'Id'. Cannot convert value "processEvent" to type "System.Int64". Error: "Input 
+string was not in a correct format."
+At C:\Windows\Temp\q031-state.ps1:15 char:3
++ H processEvent
++   ~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [Get-History], ParameterBindingException
+    + FullyQualifiedErrorId : CannotConvertArgumentNoMessage,Microsoft.PowerShell.Commands.GetHistoryCommand
+ 
+event4688_whoami=2
+Get-History : Cannot bind parameter 'Id'. Cannot convert value "firewall" to type "System.Int64". Error: "Input string 
+was not in a correct format."
+At C:\Windows\Temp\q031-state.ps1:20 char:3
++ H firewall
++   ~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [Get-History], ParameterBindingException
+    + FullyQualifiedErrorId : CannotConvertArgumentNoMessage,Microsoft.PowerShell.Commands.GetHistoryCommand
+ 
+Domain enabled=True in=Block out=Allow localRules=True logBlocked=True logKB=16384
+Private enabled=True in=Block out=Allow localRules=True logBlocked=True logKB=16384
+Public enabled=True in=Block out=Allow localRules=True logBlocked=True logKB=16384
+Get-History : Cannot bind parameter 'Id'. Cannot convert value "firewallLog" to type "System.Int64". Error: "Input 
+string was not in a correct format."
+At C:\Windows\Temp\q031-state.ps1:22 char:3
++ H firewallLog
++   ~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [Get-History], ParameterBindingException
+    + FullyQualifiedErrorId : CannotConvertArgumentNoMessage,Microsoft.PowerShell.Commands.GetHistoryCommand
+ 
+dropLines4444=6
+Get-History : Cannot bind parameter 'Id'. Cannot convert value "registry" to type "System.Int64". Error: "Input string 
+was not in a correct format."
+At C:\Windows\Temp\q031-state.ps1:25 char:3
++ H registry
++   ~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [Get-History], ParameterBindingException
+    + FullyQualifiedErrorId : CannotConvertArgumentNoMessage,Microsoft.PowerShell.Commands.GetHistoryCommand
+ 
+InactivityTimeoutSecs=
+legalnoticecaption=
+legalnoticetext=
+SCENoApplyLegacyAuditPolicy=1
+Get-History : Cannot bind parameter 'Id'. Cannot convert value "localAdministrators" to type "System.Int64". Error: 
+"Input string was not in a correct format."
+At C:\Windows\Temp\q031-state.ps1:31 char:3
++ H localAdministrators
++   ~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [Get-History], ParameterBindingException
+    + FullyQualifiedErrorId : CannotConvertArgumentNoMessage,Microsoft.PowerShell.Commands.GetHistoryCommand
+ 
+WinNT://Q031-SRV-TEST/Administrator
+WinNT://CHONGONG/Domain Admins
+Get-History : Cannot bind parameter 'Id'. Cannot convert value "userRights" to type "System.Int64". Error: "Input 
+string was not in a correct format."
+At C:\Windows\Temp\q031-state.ps1:33 char:3
++ H userRights
++   ~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [Get-History], ParameterBindingException
+    + FullyQualifiedErrorId : CannotConvertArgumentNoMessage,Microsoft.PowerShell.Commands.GetHistoryCommand
+ 
+(no line above for a right means nobody holds it)
+--- removable storage policy
+none
+--- full audit
+Account Lockout=Success and Failure
+Application Generated=No Auditing
+Application Group Management=No Auditing
+Audit Policy Change=Success and Failure
+Authentication Policy Change=Success
+Authorization Policy Change=No Auditing
+Central Policy Staging=No Auditing
+Certification Services=No Auditing
+Computer Account Management=Success
+Credential Validation=Success
+Detailed Directory Service Replication=No Auditing
+Detailed File Share=No Auditing
+Directory Service Access=Success
+Directory Service Changes=No Auditing
+Directory Service Replication=No Auditing
+Distribution Group Management=No Auditing
+DPAPI Activity=No Auditing
+File Share=Success and Failure
+File System=No Auditing
+Filtering Platform Connection=No Auditing
+Filtering Platform Packet Drop=No Auditing
+Filtering Platform Policy Change=No Auditing
+Group Membership=No Auditing
+Handle Manipulation=No Auditing
+IPsec Driver=No Auditing
+IPsec Extended Mode=No Auditing
+IPsec Main Mode=No Auditing
+IPsec Quick Mode=No Auditing
+Kerberos Authentication Service=Success
+Kerberos Service Ticket Operations=Success
+Kernel Object=No Auditing
+Logoff=Success
+Logon=Success and Failure
+MPSSVC Rule-Level Policy Change=No Auditing
+Network Policy Server=Success and Failure
+Non Sensitive Privilege Use=No Auditing
+Other Account Logon Events=No Auditing
+Other Account Management Events=No Auditing
+Other Logon/Logoff Events=No Auditing
+Other Object Access Events=No Auditing
+Other Policy Change Events=No Auditing
+Other Privilege Use Events=No Auditing
+Other System Events=Success and Failure
+Plug and Play Events=No Auditing
+Process Creation=Success
+Process Termination=No Auditing
+Registry=No Auditing
+Removable Storage=Success and Failure
+RPC Events=No Auditing
+SAM=No Auditing
+Security Group Management=Success and Failure
+Security State Change=Success
+Security System Extension=No Auditing
+Sensitive Privilege Use=Success and Failure
+Special Logon=Success
+System Integrity=Success and Failure
+Token Right Adjusted Events=No Auditing
+User / Device Claims=No Auditing
+User Account Management=Success and Failure
+--- end
+--- security events in 60s
+count=6

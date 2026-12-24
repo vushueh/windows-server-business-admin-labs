@@ -1,0 +1,518 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GPO xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.microsoft.com/GroupPolicy/Settings">
+  <Identifier>
+    <Identifier xmlns="http://www.microsoft.com/GroupPolicy/Types">{43EA9410-14B2-4E77-969F-C988164FD2A3}</Identifier>
+    <Domain xmlns="http://www.microsoft.com/GroupPolicy/Types">Chongong.local</Domain>
+  </Identifier>
+  <Name>P05-Test-AuditAll</Name>
+  <IncludeComments>true</IncludeComments>
+  <CreatedTime>2026-12-24T22:42:48</CreatedTime>
+  <ModifiedTime>2026-12-24T22:42:52</ModifiedTime>
+  <ReadTime>2026-12-24T23:07:10.2153117Z</ReadTime>
+  <SecurityDescriptor>
+    <SDDL xmlns="http://www.microsoft.com/GroupPolicy/Types/Security">O:DAG:DAD:PAI(OA;CI;CR;edacfd8f-ffb3-11d1-b41d-00a0c968f939;;AU)(A;;CCDCLCSWRPWPDTLOSDRCWDWO;;;DA)(A;CI;CCDCLCSWRPWPDTLOSDRCWDWO;;;DA)(A;CI;CCDCLCSWRPWPDTLOSDRCWDWO;;;S-1-5-21-3193592578-3103812925-2486053872-519)(A;CI;LCRPLORC;;;ED)(A;CI;LCRPLORC;;;AU)(A;CI;CCDCLCSWRPWPDTLOSDRCWDWO;;;SY)(A;CIIO;CCDCLCSWRPWPDTLOSDRCWDWO;;;CO)S:AI(OU;CIIDSA;WPWD;;f30e3bc2-9ff0-11d1-b603-0000f80367c1;WD)(OU;CIIOIDSA;WP;f30e3bbe-9ff0-11d1-b603-0000f80367c1;bf967aa5-0de6-11d0-a285-00aa003049e2;WD)(OU;CIIOIDSA;WP;f30e3bbf-9ff0-11d1-b603-0000f80367c1;bf967aa5-0de6-11d0-a285-00aa003049e2;WD)</SDDL>
+    <Owner xmlns="http://www.microsoft.com/GroupPolicy/Types/Security">
+      <SID xmlns="http://www.microsoft.com/GroupPolicy/Types">S-1-5-21-3193592578-3103812925-2486053872-512</SID>
+      <Name xmlns="http://www.microsoft.com/GroupPolicy/Types">CHONGONG\Domain Admins</Name>
+    </Owner>
+    <Group xmlns="http://www.microsoft.com/GroupPolicy/Types/Security">
+      <SID xmlns="http://www.microsoft.com/GroupPolicy/Types">S-1-5-21-3193592578-3103812925-2486053872-512</SID>
+      <Name xmlns="http://www.microsoft.com/GroupPolicy/Types">CHONGONG\Domain Admins</Name>
+    </Group>
+    <PermissionsPresent xmlns="http://www.microsoft.com/GroupPolicy/Types/Security">true</PermissionsPresent>
+    <Permissions xmlns="http://www.microsoft.com/GroupPolicy/Types/Security">
+      <InheritsFromParent>false</InheritsFromParent>
+      <TrusteePermissions>
+        <Trustee>
+          <SID xmlns="http://www.microsoft.com/GroupPolicy/Types">S-1-5-21-3193592578-3103812925-2486053872-512</SID>
+          <Name xmlns="http://www.microsoft.com/GroupPolicy/Types">CHONGONG\Domain Admins</Name>
+        </Trustee>
+        <Type xsi:type="PermissionType">
+          <PermissionType>Allow</PermissionType>
+        </Type>
+        <Inherited>false</Inherited>
+        <Applicability>
+          <ToSelf>true</ToSelf>
+          <ToDescendantObjects>false</ToDescendantObjects>
+          <ToDescendantContainers>true</ToDescendantContainers>
+          <ToDirectDescendantsOnly>false</ToDirectDescendantsOnly>
+        </Applicability>
+        <Standard>
+          <GPOGroupedAccessEnum>Edit, delete, modify security</GPOGroupedAccessEnum>
+        </Standard>
+        <AccessMask>0</AccessMask>
+      </TrusteePermissions>
+      <TrusteePermissions>
+        <Trustee>
+          <SID xmlns="http://www.microsoft.com/GroupPolicy/Types">S-1-5-9</SID>
+          <Name xmlns="http://www.microsoft.com/GroupPolicy/Types">NT AUTHORITY\ENTERPRISE DOMAIN CONTROLLERS</Name>
+        </Trustee>
+        <Type xsi:type="PermissionType">
+          <PermissionType>Allow</PermissionType>
+        </Type>
+        <Inherited>false</Inherited>
+        <Applicability>
+          <ToSelf>true</ToSelf>
+          <ToDescendantObjects>false</ToDescendantObjects>
+          <ToDescendantContainers>true</ToDescendantContainers>
+          <ToDirectDescendantsOnly>false</ToDirectDescendantsOnly>
+        </Applicability>
+        <Standard>
+          <GPOGroupedAccessEnum>Read</GPOGroupedAccessEnum>
+        </Standard>
+        <AccessMask>0</AccessMask>
+      </TrusteePermissions>
+      <TrusteePermissions>
+        <Trustee>
+          <SID xmlns="http://www.microsoft.com/GroupPolicy/Types">S-1-5-18</SID>
+          <Name xmlns="http://www.microsoft.com/GroupPolicy/Types">NT AUTHORITY\SYSTEM</Name>
+        </Trustee>
+        <Type xsi:type="PermissionType">
+          <PermissionType>Allow</PermissionType>
+        </Type>
+        <Inherited>false</Inherited>
+        <Applicability>
+          <ToSelf>true</ToSelf>
+          <ToDescendantObjects>false</ToDescendantObjects>
+          <ToDescendantContainers>true</ToDescendantContainers>
+          <ToDirectDescendantsOnly>false</ToDirectDescendantsOnly>
+        </Applicability>
+        <Standard>
+          <GPOGroupedAccessEnum>Edit, delete, modify security</GPOGroupedAccessEnum>
+        </Standard>
+        <AccessMask>0</AccessMask>
+      </TrusteePermissions>
+      <TrusteePermissions>
+        <Trustee>
+          <SID xmlns="http://www.microsoft.com/GroupPolicy/Types">S-1-5-11</SID>
+          <Name xmlns="http://www.microsoft.com/GroupPolicy/Types">NT AUTHORITY\Authenticated Users</Name>
+        </Trustee>
+        <Type xsi:type="PermissionType">
+          <PermissionType>Allow</PermissionType>
+        </Type>
+        <Inherited>false</Inherited>
+        <Applicability>
+          <ToSelf>true</ToSelf>
+          <ToDescendantObjects>false</ToDescendantObjects>
+          <ToDescendantContainers>true</ToDescendantContainers>
+          <ToDirectDescendantsOnly>false</ToDirectDescendantsOnly>
+        </Applicability>
+        <Standard>
+          <GPOGroupedAccessEnum>Apply Group Policy</GPOGroupedAccessEnum>
+        </Standard>
+        <AccessMask>0</AccessMask>
+      </TrusteePermissions>
+      <TrusteePermissions>
+        <Trustee>
+          <SID xmlns="http://www.microsoft.com/GroupPolicy/Types">S-1-5-21-3193592578-3103812925-2486053872-519</SID>
+          <Name xmlns="http://www.microsoft.com/GroupPolicy/Types">CHONGONG\Enterprise Admins</Name>
+        </Trustee>
+        <Type xsi:type="PermissionType">
+          <PermissionType>Allow</PermissionType>
+        </Type>
+        <Inherited>false</Inherited>
+        <Applicability>
+          <ToSelf>true</ToSelf>
+          <ToDescendantObjects>false</ToDescendantObjects>
+          <ToDescendantContainers>true</ToDescendantContainers>
+          <ToDirectDescendantsOnly>false</ToDirectDescendantsOnly>
+        </Applicability>
+        <Standard>
+          <GPOGroupedAccessEnum>Edit, delete, modify security</GPOGroupedAccessEnum>
+        </Standard>
+        <AccessMask>0</AccessMask>
+      </TrusteePermissions>
+    </Permissions>
+    <AuditingPresent xmlns="http://www.microsoft.com/GroupPolicy/Types/Security">false</AuditingPresent>
+  </SecurityDescriptor>
+  <FilterDataAvailable>true</FilterDataAvailable>
+  <Computer>
+    <VersionDirectory>2</VersionDirectory>
+    <VersionSysvol>2</VersionSysvol>
+    <Enabled>true</Enabled>
+    <ExtensionData>
+      <Extension xmlns:q1="http://www.microsoft.com/GroupPolicy/Settings/Auditing" xsi:type="q1:AuditSettings">
+        <q1:AuditSetting>
+          <q1:PolicyTarget>System</q1:PolicyTarget>
+          <q1:SubcategoryName>Audit Credential Validation</q1:SubcategoryName>
+          <q1:SubcategoryGuid>{0cce923f-69ae-11d9-bed3-505054503030}</q1:SubcategoryGuid>
+          <q1:SettingValue>3</q1:SettingValue>
+        </q1:AuditSetting>
+        <q1:AuditSetting>
+          <q1:PolicyTarget>System</q1:PolicyTarget>
+          <q1:SubcategoryName>Audit Kerberos Authentication Service</q1:SubcategoryName>
+          <q1:SubcategoryGuid>{0cce9242-69ae-11d9-bed3-505054503030}</q1:SubcategoryGuid>
+          <q1:SettingValue>3</q1:SettingValue>
+        </q1:AuditSetting>
+        <q1:AuditSetting>
+          <q1:PolicyTarget>System</q1:PolicyTarget>
+          <q1:SubcategoryName>Audit Kerberos Service Ticket Operations</q1:SubcategoryName>
+          <q1:SubcategoryGuid>{0cce9240-69ae-11d9-bed3-505054503030}</q1:SubcategoryGuid>
+          <q1:SettingValue>3</q1:SettingValue>
+        </q1:AuditSetting>
+        <q1:AuditSetting>
+          <q1:PolicyTarget>System</q1:PolicyTarget>
+          <q1:SubcategoryName>Audit Other Account Logon Events</q1:SubcategoryName>
+          <q1:SubcategoryGuid>{0cce9241-69ae-11d9-bed3-505054503030}</q1:SubcategoryGuid>
+          <q1:SettingValue>3</q1:SettingValue>
+        </q1:AuditSetting>
+        <q1:AuditSetting>
+          <q1:PolicyTarget>System</q1:PolicyTarget>
+          <q1:SubcategoryName>Audit Application Group Management</q1:SubcategoryName>
+          <q1:SubcategoryGuid>{0cce9239-69ae-11d9-bed3-505054503030}</q1:SubcategoryGuid>
+          <q1:SettingValue>3</q1:SettingValue>
+        </q1:AuditSetting>
+        <q1:AuditSetting>
+          <q1:PolicyTarget>System</q1:PolicyTarget>
+          <q1:SubcategoryName>Audit Computer Account Management</q1:SubcategoryName>
+          <q1:SubcategoryGuid>{0cce9236-69ae-11d9-bed3-505054503030}</q1:SubcategoryGuid>
+          <q1:SettingValue>3</q1:SettingValue>
+        </q1:AuditSetting>
+        <q1:AuditSetting>
+          <q1:PolicyTarget>System</q1:PolicyTarget>
+          <q1:SubcategoryName>Audit Distribution Group Management</q1:SubcategoryName>
+          <q1:SubcategoryGuid>{0cce9238-69ae-11d9-bed3-505054503030}</q1:SubcategoryGuid>
+          <q1:SettingValue>3</q1:SettingValue>
+        </q1:AuditSetting>
+        <q1:AuditSetting>
+          <q1:PolicyTarget>System</q1:PolicyTarget>
+          <q1:SubcategoryName>Audit Other Account Management Events</q1:SubcategoryName>
+          <q1:SubcategoryGuid>{0cce923a-69ae-11d9-bed3-505054503030}</q1:SubcategoryGuid>
+          <q1:SettingValue>3</q1:SettingValue>
+        </q1:AuditSetting>
+        <q1:AuditSetting>
+          <q1:PolicyTarget>System</q1:PolicyTarget>
+          <q1:SubcategoryName>Audit Security Group Management</q1:SubcategoryName>
+          <q1:SubcategoryGuid>{0cce9237-69ae-11d9-bed3-505054503030}</q1:SubcategoryGuid>
+          <q1:SettingValue>3</q1:SettingValue>
+        </q1:AuditSetting>
+        <q1:AuditSetting>
+          <q1:PolicyTarget>System</q1:PolicyTarget>
+          <q1:SubcategoryName>Audit User Account Management</q1:SubcategoryName>
+          <q1:SubcategoryGuid>{0cce9235-69ae-11d9-bed3-505054503030}</q1:SubcategoryGuid>
+          <q1:SettingValue>3</q1:SettingValue>
+        </q1:AuditSetting>
+        <q1:AuditSetting>
+          <q1:PolicyTarget>System</q1:PolicyTarget>
+          <q1:SubcategoryName>Audit DPAPI Activity</q1:SubcategoryName>
+          <q1:SubcategoryGuid>{0cce922d-69ae-11d9-bed3-505054503030}</q1:SubcategoryGuid>
+          <q1:SettingValue>3</q1:SettingValue>
+        </q1:AuditSetting>
+        <q1:AuditSetting>
+          <q1:PolicyTarget>System</q1:PolicyTarget>
+          <q1:SubcategoryName>Audit PNP Activity</q1:SubcategoryName>
+          <q1:SubcategoryGuid>{0cce9248-69ae-11d9-bed3-505054503030}</q1:SubcategoryGuid>
+          <q1:SettingValue>3</q1:SettingValue>
+        </q1:AuditSetting>
+        <q1:AuditSetting>
+          <q1:PolicyTarget>System</q1:PolicyTarget>
+          <q1:SubcategoryName>Audit Process Creation</q1:SubcategoryName>
+          <q1:SubcategoryGuid>{0cce922b-69ae-11d9-bed3-505054503030}</q1:SubcategoryGuid>
+          <q1:SettingValue>3</q1:SettingValue>
+        </q1:AuditSetting>
+        <q1:AuditSetting>
+          <q1:PolicyTarget>System</q1:PolicyTarget>
+          <q1:SubcategoryName>Audit Process Termination</q1:SubcategoryName>
+          <q1:SubcategoryGuid>{0cce922c-69ae-11d9-bed3-505054503030}</q1:SubcategoryGuid>
+          <q1:SettingValue>3</q1:SettingValue>
+        </q1:AuditSetting>
+        <q1:AuditSetting>
+          <q1:PolicyTarget>System</q1:PolicyTarget>
+          <q1:SubcategoryName>Audit RPC Events</q1:SubcategoryName>
+          <q1:SubcategoryGuid>{0cce922e-69ae-11d9-bed3-505054503030}</q1:SubcategoryGuid>
+          <q1:SettingValue>3</q1:SettingValue>
+        </q1:AuditSetting>
+        <q1:AuditSetting>
+          <q1:PolicyTarget>System</q1:PolicyTarget>
+          <q1:SubcategoryName>Audit Token Right Adjusted</q1:SubcategoryName>
+          <q1:SubcategoryGuid>{0cce924a-69ae-11d9-bed3-505054503030}</q1:SubcategoryGuid>
+          <q1:SettingValue>3</q1:SettingValue>
+        </q1:AuditSetting>
+        <q1:AuditSetting>
+          <q1:PolicyTarget>System</q1:PolicyTarget>
+          <q1:SubcategoryName>Audit Detailed Directory Service Replication</q1:SubcategoryName>
+          <q1:SubcategoryGuid>{0cce923e-69ae-11d9-bed3-505054503030}</q1:SubcategoryGuid>
+          <q1:SettingValue>3</q1:SettingValue>
+        </q1:AuditSetting>
+        <q1:AuditSetting>
+          <q1:PolicyTarget>System</q1:PolicyTarget>
+          <q1:SubcategoryName>Audit Directory Service Access</q1:SubcategoryName>
+          <q1:SubcategoryGuid>{0cce923b-69ae-11d9-bed3-505054503030}</q1:SubcategoryGuid>
+          <q1:SettingValue>3</q1:SettingValue>
+        </q1:AuditSetting>
+        <q1:AuditSetting>
+          <q1:PolicyTarget>System</q1:PolicyTarget>
+          <q1:SubcategoryName>Audit Directory Service Changes</q1:SubcategoryName>
+          <q1:SubcategoryGuid>{0cce923c-69ae-11d9-bed3-505054503030}</q1:SubcategoryGuid>
+          <q1:SettingValue>3</q1:SettingValue>
+        </q1:AuditSetting>
+        <q1:AuditSetting>
+          <q1:PolicyTarget>System</q1:PolicyTarget>
+          <q1:SubcategoryName>Audit Directory Service Replication</q1:SubcategoryName>
+          <q1:SubcategoryGuid>{0cce923d-69ae-11d9-bed3-505054503030}</q1:SubcategoryGuid>
+          <q1:SettingValue>3</q1:SettingValue>
+        </q1:AuditSetting>
+        <q1:AuditSetting>
+          <q1:PolicyTarget>System</q1:PolicyTarget>
+          <q1:SubcategoryName>Audit Access Rights</q1:SubcategoryName>
+          <q1:SubcategoryGuid>{0cce924a-69ae-11d9-bed3-505054503030}</q1:SubcategoryGuid>
+          <q1:SettingValue>3</q1:SettingValue>
+        </q1:AuditSetting>
+        <q1:AuditSetting>
+          <q1:PolicyTarget>System</q1:PolicyTarget>
+          <q1:SubcategoryName>Audit Account Lockout</q1:SubcategoryName>
+          <q1:SubcategoryGuid>{0cce9217-69ae-11d9-bed3-505054503030}</q1:SubcategoryGuid>
+          <q1:SettingValue>3</q1:SettingValue>
+        </q1:AuditSetting>
+        <q1:AuditSetting>
+          <q1:PolicyTarget>System</q1:PolicyTarget>
+          <q1:SubcategoryName>Audit User / Device Claims</q1:SubcategoryName>
+          <q1:SubcategoryGuid>{0cce9247-69ae-11d9-bed3-505054503030}</q1:SubcategoryGuid>
+          <q1:SettingValue>3</q1:SettingValue>
+        </q1:AuditSetting>
+        <q1:AuditSetting>
+          <q1:PolicyTarget>System</q1:PolicyTarget>
+          <q1:SubcategoryName>Audit Group Membership</q1:SubcategoryName>
+          <q1:SubcategoryGuid>{0cce9249-69ae-11d9-bed3-505054503030}</q1:SubcategoryGuid>
+          <q1:SettingValue>3</q1:SettingValue>
+        </q1:AuditSetting>
+        <q1:AuditSetting>
+          <q1:PolicyTarget>System</q1:PolicyTarget>
+          <q1:SubcategoryName>Audit IPsec Extended Mode</q1:SubcategoryName>
+          <q1:SubcategoryGuid>{0cce921a-69ae-11d9-bed3-505054503030}</q1:SubcategoryGuid>
+          <q1:SettingValue>3</q1:SettingValue>
+        </q1:AuditSetting>
+        <q1:AuditSetting>
+          <q1:PolicyTarget>System</q1:PolicyTarget>
+          <q1:SubcategoryName>Audit IPsec Main Mode</q1:SubcategoryName>
+          <q1:SubcategoryGuid>{0cce9218-69ae-11d9-bed3-505054503030}</q1:SubcategoryGuid>
+          <q1:SettingValue>3</q1:SettingValue>
+        </q1:AuditSetting>
+        <q1:AuditSetting>
+          <q1:PolicyTarget>System</q1:PolicyTarget>
+          <q1:SubcategoryName>Audit IPsec Quick Mode</q1:SubcategoryName>
+          <q1:SubcategoryGuid>{0cce9219-69ae-11d9-bed3-505054503030}</q1:SubcategoryGuid>
+          <q1:SettingValue>3</q1:SettingValue>
+        </q1:AuditSetting>
+        <q1:AuditSetting>
+          <q1:PolicyTarget>System</q1:PolicyTarget>
+          <q1:SubcategoryName>Audit Logoff</q1:SubcategoryName>
+          <q1:SubcategoryGuid>{0cce9216-69ae-11d9-bed3-505054503030}</q1:SubcategoryGuid>
+          <q1:SettingValue>3</q1:SettingValue>
+        </q1:AuditSetting>
+        <q1:AuditSetting>
+          <q1:PolicyTarget>System</q1:PolicyTarget>
+          <q1:SubcategoryName>Audit Logon</q1:SubcategoryName>
+          <q1:SubcategoryGuid>{0cce9215-69ae-11d9-bed3-505054503030}</q1:SubcategoryGuid>
+          <q1:SettingValue>3</q1:SettingValue>
+        </q1:AuditSetting>
+        <q1:AuditSetting>
+          <q1:PolicyTarget>System</q1:PolicyTarget>
+          <q1:SubcategoryName>Audit Network Policy Server</q1:SubcategoryName>
+          <q1:SubcategoryGuid>{0cce9243-69ae-11d9-bed3-505054503030}</q1:SubcategoryGuid>
+          <q1:SettingValue>3</q1:SettingValue>
+        </q1:AuditSetting>
+        <q1:AuditSetting>
+          <q1:PolicyTarget>System</q1:PolicyTarget>
+          <q1:SubcategoryName>Audit Other Logon/Logoff Events</q1:SubcategoryName>
+          <q1:SubcategoryGuid>{0cce921c-69ae-11d9-bed3-505054503030}</q1:SubcategoryGuid>
+          <q1:SettingValue>3</q1:SettingValue>
+        </q1:AuditSetting>
+        <q1:AuditSetting>
+          <q1:PolicyTarget>System</q1:PolicyTarget>
+          <q1:SubcategoryName>Audit Special Logon</q1:SubcategoryName>
+          <q1:SubcategoryGuid>{0cce921b-69ae-11d9-bed3-505054503030}</q1:SubcategoryGuid>
+          <q1:SettingValue>3</q1:SettingValue>
+        </q1:AuditSetting>
+        <q1:AuditSetting>
+          <q1:PolicyTarget>System</q1:PolicyTarget>
+          <q1:SubcategoryName>Audit Application Generated</q1:SubcategoryName>
+          <q1:SubcategoryGuid>{0cce9222-69ae-11d9-bed3-505054503030}</q1:SubcategoryGuid>
+          <q1:SettingValue>3</q1:SettingValue>
+        </q1:AuditSetting>
+        <q1:AuditSetting>
+          <q1:PolicyTarget>System</q1:PolicyTarget>
+          <q1:SubcategoryName>Audit Certification Services</q1:SubcategoryName>
+          <q1:SubcategoryGuid>{0cce9221-69ae-11d9-bed3-505054503030}</q1:SubcategoryGuid>
+          <q1:SettingValue>3</q1:SettingValue>
+        </q1:AuditSetting>
+        <q1:AuditSetting>
+          <q1:PolicyTarget>System</q1:PolicyTarget>
+          <q1:SubcategoryName>Audit Detailed File Share</q1:SubcategoryName>
+          <q1:SubcategoryGuid>{0cce9244-69ae-11d9-bed3-505054503030}</q1:SubcategoryGuid>
+          <q1:SettingValue>3</q1:SettingValue>
+        </q1:AuditSetting>
+        <q1:AuditSetting>
+          <q1:PolicyTarget>System</q1:PolicyTarget>
+          <q1:SubcategoryName>Audit File Share</q1:SubcategoryName>
+          <q1:SubcategoryGuid>{0cce9224-69ae-11d9-bed3-505054503030}</q1:SubcategoryGuid>
+          <q1:SettingValue>3</q1:SettingValue>
+        </q1:AuditSetting>
+        <q1:AuditSetting>
+          <q1:PolicyTarget>System</q1:PolicyTarget>
+          <q1:SubcategoryName>Audit File System</q1:SubcategoryName>
+          <q1:SubcategoryGuid>{0cce921d-69ae-11d9-bed3-505054503030}</q1:SubcategoryGuid>
+          <q1:SettingValue>3</q1:SettingValue>
+        </q1:AuditSetting>
+        <q1:AuditSetting>
+          <q1:PolicyTarget>System</q1:PolicyTarget>
+          <q1:SubcategoryName>Audit Filtering Platform Connection</q1:SubcategoryName>
+          <q1:SubcategoryGuid>{0cce9226-69ae-11d9-bed3-505054503030}</q1:SubcategoryGuid>
+          <q1:SettingValue>3</q1:SettingValue>
+        </q1:AuditSetting>
+        <q1:AuditSetting>
+          <q1:PolicyTarget>System</q1:PolicyTarget>
+          <q1:SubcategoryName>Audit Filtering Platform Packet Drop</q1:SubcategoryName>
+          <q1:SubcategoryGuid>{0cce9225-69ae-11d9-bed3-505054503030}</q1:SubcategoryGuid>
+          <q1:SettingValue>3</q1:SettingValue>
+        </q1:AuditSetting>
+        <q1:AuditSetting>
+          <q1:PolicyTarget>System</q1:PolicyTarget>
+          <q1:SubcategoryName>Audit Handle Manipulation</q1:SubcategoryName>
+          <q1:SubcategoryGuid>{0cce9223-69ae-11d9-bed3-505054503030}</q1:SubcategoryGuid>
+          <q1:SettingValue>3</q1:SettingValue>
+        </q1:AuditSetting>
+        <q1:AuditSetting>
+          <q1:PolicyTarget>System</q1:PolicyTarget>
+          <q1:SubcategoryName>Audit Kernel Object</q1:SubcategoryName>
+          <q1:SubcategoryGuid>{0cce921f-69ae-11d9-bed3-505054503030}</q1:SubcategoryGuid>
+          <q1:SettingValue>3</q1:SettingValue>
+        </q1:AuditSetting>
+        <q1:AuditSetting>
+          <q1:PolicyTarget>System</q1:PolicyTarget>
+          <q1:SubcategoryName>Audit Other Object Access Events</q1:SubcategoryName>
+          <q1:SubcategoryGuid>{0cce9227-69ae-11d9-bed3-505054503030}</q1:SubcategoryGuid>
+          <q1:SettingValue>3</q1:SettingValue>
+        </q1:AuditSetting>
+        <q1:AuditSetting>
+          <q1:PolicyTarget>System</q1:PolicyTarget>
+          <q1:SubcategoryName>Audit Registry</q1:SubcategoryName>
+          <q1:SubcategoryGuid>{0cce921e-69ae-11d9-bed3-505054503030}</q1:SubcategoryGuid>
+          <q1:SettingValue>3</q1:SettingValue>
+        </q1:AuditSetting>
+        <q1:AuditSetting>
+          <q1:PolicyTarget>System</q1:PolicyTarget>
+          <q1:SubcategoryName>Audit Removable Storage</q1:SubcategoryName>
+          <q1:SubcategoryGuid>{0cce9245-69ae-11d9-bed3-505054503030}</q1:SubcategoryGuid>
+          <q1:SettingValue>3</q1:SettingValue>
+        </q1:AuditSetting>
+        <q1:AuditSetting>
+          <q1:PolicyTarget>System</q1:PolicyTarget>
+          <q1:SubcategoryName>Audit SAM</q1:SubcategoryName>
+          <q1:SubcategoryGuid>{0cce9220-69ae-11d9-bed3-505054503030}</q1:SubcategoryGuid>
+          <q1:SettingValue>3</q1:SettingValue>
+        </q1:AuditSetting>
+        <q1:AuditSetting>
+          <q1:PolicyTarget>System</q1:PolicyTarget>
+          <q1:SubcategoryName>Audit Central Access Policy Staging</q1:SubcategoryName>
+          <q1:SubcategoryGuid>{0cce9246-69ae-11d9-bed3-505054503030}</q1:SubcategoryGuid>
+          <q1:SettingValue>3</q1:SettingValue>
+        </q1:AuditSetting>
+        <q1:AuditSetting>
+          <q1:PolicyTarget>System</q1:PolicyTarget>
+          <q1:SubcategoryName>Audit Audit Policy Change</q1:SubcategoryName>
+          <q1:SubcategoryGuid>{0cce922f-69ae-11d9-bed3-505054503030}</q1:SubcategoryGuid>
+          <q1:SettingValue>3</q1:SettingValue>
+        </q1:AuditSetting>
+        <q1:AuditSetting>
+          <q1:PolicyTarget>System</q1:PolicyTarget>
+          <q1:SubcategoryName>Audit Authentication Policy Change</q1:SubcategoryName>
+          <q1:SubcategoryGuid>{0cce9230-69ae-11d9-bed3-505054503030}</q1:SubcategoryGuid>
+          <q1:SettingValue>3</q1:SettingValue>
+        </q1:AuditSetting>
+        <q1:AuditSetting>
+          <q1:PolicyTarget>System</q1:PolicyTarget>
+          <q1:SubcategoryName>Audit Authorization Policy Change</q1:SubcategoryName>
+          <q1:SubcategoryGuid>{0cce9231-69ae-11d9-bed3-505054503030}</q1:SubcategoryGuid>
+          <q1:SettingValue>3</q1:SettingValue>
+        </q1:AuditSetting>
+        <q1:AuditSetting>
+          <q1:PolicyTarget>System</q1:PolicyTarget>
+          <q1:SubcategoryName>Audit Filtering Platform Policy Change</q1:SubcategoryName>
+          <q1:SubcategoryGuid>{0cce9233-69ae-11d9-bed3-505054503030}</q1:SubcategoryGuid>
+          <q1:SettingValue>3</q1:SettingValue>
+        </q1:AuditSetting>
+        <q1:AuditSetting>
+          <q1:PolicyTarget>System</q1:PolicyTarget>
+          <q1:SubcategoryName>Audit MPSSVC Rule-Level Policy Change</q1:SubcategoryName>
+          <q1:SubcategoryGuid>{0cce9232-69ae-11d9-bed3-505054503030}</q1:SubcategoryGuid>
+          <q1:SettingValue>3</q1:SettingValue>
+        </q1:AuditSetting>
+        <q1:AuditSetting>
+          <q1:PolicyTarget>System</q1:PolicyTarget>
+          <q1:SubcategoryName>Audit Other Policy Change Events</q1:SubcategoryName>
+          <q1:SubcategoryGuid>{0cce9234-69ae-11d9-bed3-505054503030}</q1:SubcategoryGuid>
+          <q1:SettingValue>3</q1:SettingValue>
+        </q1:AuditSetting>
+        <q1:AuditSetting>
+          <q1:PolicyTarget>System</q1:PolicyTarget>
+          <q1:SubcategoryName>Audit Non Sensitive Privilege Use</q1:SubcategoryName>
+          <q1:SubcategoryGuid>{0cce9229-69ae-11d9-bed3-505054503030}</q1:SubcategoryGuid>
+          <q1:SettingValue>3</q1:SettingValue>
+        </q1:AuditSetting>
+        <q1:AuditSetting>
+          <q1:PolicyTarget>System</q1:PolicyTarget>
+          <q1:SubcategoryName>Audit Other Privilege Use Events</q1:SubcategoryName>
+          <q1:SubcategoryGuid>{0cce922a-69ae-11d9-bed3-505054503030}</q1:SubcategoryGuid>
+          <q1:SettingValue>3</q1:SettingValue>
+        </q1:AuditSetting>
+        <q1:AuditSetting>
+          <q1:PolicyTarget>System</q1:PolicyTarget>
+          <q1:SubcategoryName>Audit Sensitive Privilege Use</q1:SubcategoryName>
+          <q1:SubcategoryGuid>{0cce9228-69ae-11d9-bed3-505054503030}</q1:SubcategoryGuid>
+          <q1:SettingValue>3</q1:SettingValue>
+        </q1:AuditSetting>
+        <q1:AuditSetting>
+          <q1:PolicyTarget>System</q1:PolicyTarget>
+          <q1:SubcategoryName>Audit IPsec Driver</q1:SubcategoryName>
+          <q1:SubcategoryGuid>{0cce9213-69ae-11d9-bed3-505054503030}</q1:SubcategoryGuid>
+          <q1:SettingValue>3</q1:SettingValue>
+        </q1:AuditSetting>
+        <q1:AuditSetting>
+          <q1:PolicyTarget>System</q1:PolicyTarget>
+          <q1:SubcategoryName>Audit Other System Events</q1:SubcategoryName>
+          <q1:SubcategoryGuid>{0cce9214-69ae-11d9-bed3-505054503030}</q1:SubcategoryGuid>
+          <q1:SettingValue>3</q1:SettingValue>
+        </q1:AuditSetting>
+        <q1:AuditSetting>
+          <q1:PolicyTarget>System</q1:PolicyTarget>
+          <q1:SubcategoryName>Audit Security State Change</q1:SubcategoryName>
+          <q1:SubcategoryGuid>{0cce9210-69ae-11d9-bed3-505054503030}</q1:SubcategoryGuid>
+          <q1:SettingValue>3</q1:SettingValue>
+        </q1:AuditSetting>
+        <q1:AuditSetting>
+          <q1:PolicyTarget>System</q1:PolicyTarget>
+          <q1:SubcategoryName>Audit Security System Extension</q1:SubcategoryName>
+          <q1:SubcategoryGuid>{0cce9211-69ae-11d9-bed3-505054503030}</q1:SubcategoryGuid>
+          <q1:SettingValue>3</q1:SettingValue>
+        </q1:AuditSetting>
+        <q1:AuditSetting>
+          <q1:PolicyTarget>System</q1:PolicyTarget>
+          <q1:SubcategoryName>Audit System Integrity</q1:SubcategoryName>
+          <q1:SubcategoryGuid>{0cce9212-69ae-11d9-bed3-505054503030}</q1:SubcategoryGuid>
+          <q1:SettingValue>3</q1:SettingValue>
+        </q1:AuditSetting>
+      </Extension>
+      <Name>Advanced Audit Configuration</Name>
+    </ExtensionData>
+    <ExtensionData>
+      <Extension xmlns:q2="http://www.microsoft.com/GroupPolicy/Settings/Registry" xsi:type="q2:RegistrySettings">
+        <q2:RegistrySetting>
+          <q2:KeyPath>SYSTEM\CurrentControlSet\Control\Lsa</q2:KeyPath>
+          <q2:AdmSetting>false</q2:AdmSetting>
+          <q2:Value>
+            <q2:Name>SCENoApplyLegacyAuditPolicy</q2:Name>
+            <q2:Number>1</q2:Number>
+          </q2:Value>
+        </q2:RegistrySetting>
+        <q2:Blocked>false</q2:Blocked>
+      </Extension>
+      <Name>Registry</Name>
+    </ExtensionData>
+  </Computer>
+  <User>
+    <VersionDirectory>0</VersionDirectory>
+    <VersionSysvol>0</VersionSysvol>
+    <Enabled>true</Enabled>
+  </User>
+</GPO>

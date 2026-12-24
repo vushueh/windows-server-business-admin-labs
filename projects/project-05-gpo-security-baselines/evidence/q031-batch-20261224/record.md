@@ -1,0 +1,35 @@
+# Deferred-item test batch: December 24, 2026
+
+I ran some of the deferred tests after closeout, on the two test computers only. **Nothing new is linked in production.** Two test-only policies were linked to the `P05-Staging` OUs for the run and unlinked afterwards.
+
+| Policy | What it does |
+| --- | --- |
+| `P05-Test-AuditAll` | Success and failure auditing for all 60 subcategories |
+| `P05-Test-AdminCleanup` | Removes one named account from local Administrators |
+
+## Results
+
+| Phase | Test | Result |
+| --- | --- | --- |
+| 4 | Full audit set on client and server | All subcategories on ([client](ws-2-applied.txt), [server](srv-2-applied.txt)) |
+| 5 | Client blocks an inbound connection | From DC01: port 4444 (no rule) blocked, port 4445 (temporary allow rule) open, in all three boots |
+| 6 | Remove an unauthorized administrator | A disabled domain account was planted ([before](ws-1-before-and-plant.txt)) and removed by policy ([after](ws-2-applied.txt)) |
+| 8 | Rollback with a full "before" record | Client and server compared equal after unlinking ([client](ws-3-rollback.txt), [server](srv-3-rollback.txt)) |
+| 8 | Untouched control | The server did not change while the client was tested ([before](srv-0-control-before.txt), [after](srv-1-control-after.txt)) |
+| 10 | Second DC | All 16 policies' files identical and policy links matching ([output](dc02-check.txt)) |
+
+Compared settings: audit subcategories, local administrators (client), deny sign-in rights, lock and notice values, firewall profiles and removable-storage policy.
+
+## Found
+
+- The client firewall blocked the probe but **wrote no drop log**: `pfirewall.log` did not exist, although the profile reports blocked-packet logging on. Not diagnosed.
+- The server recorded 31 security events in one idle minute with everything audited, against 3 to 27 without. One short sample is not a measure of log volume.
+
+## Still not proven
+
+- The rollback covers this batch's changes, not the whole first-day baseline, and was on Windows 10, not Windows 11.
+- Admin removal covers a named account, not a sweep of unknown members.
+- Full auditing is not linked in production.
+- Remote Desktop source restriction, the screen lock engaging, a refused administrator sign-in, a real USB device and receipt on a real computer.
+
+Cleanup: both test computers off, the client back in Workstations, test policies unlinked, the harness disabled and empty ([state](final-state.txt)). Policy exports are in [gpo-reports](gpo-reports/).
