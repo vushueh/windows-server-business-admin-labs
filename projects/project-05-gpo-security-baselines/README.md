@@ -43,6 +43,8 @@ I used a Windows Server 2022 evaluation member server and a Windows 10 evaluatio
 
 Phases 4–10 retain their successful partial results; the remaining original work is deferred under my December 24 decision. The original negative-test and proven-rollback completion gate is not represented as passed.
 
+**Later on December 24:** a [test-computer-only batch](evidence/q031-batch-20261224/record.md) closed some deferred tests (full auditing, client blocking, named-admin removal, batch rollback, DC02 check) and found that the client writes no firewall drop log. Production and the phase statuses are unchanged.
+
 ## Phase 1 - Audit Current GPO State
 
 I audited existing policies, their links, permissions, inheritance and account settings before authoring anything. The historical audit covered 19 OUs and the two original policies; the [read-only re-audit](project-closeout.md#final-read-only-verification) confirms the latest DC01 state and explains the DC02 verification limit. I retained sanitized text as the audit proof because it is the meaningful configuration evidence.

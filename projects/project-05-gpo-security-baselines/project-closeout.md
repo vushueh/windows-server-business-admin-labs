@@ -35,6 +35,10 @@ On December 24, 2026, approximately 10:21–10:23 a.m. Mountain (17:21–17:23 U
 
 This closes the documentation and decision gate only. There is no live security-change authorization here.
 
+## Follow-up test batch - December 24, 2026
+
+After closeout I approved a [test-computer-only batch](evidence/q031-batch-20261224/record.md). It proved full-category auditing on both test computers, client inbound blocking, removal of a named unauthorized administrator, an exact rollback of the batch's changes with a server control, and DC02 policy file and link equality (this replaces the DC02 limitation above). It found that the client writes no firewall drop log. The phase dispositions do not change: nothing new is linked in production and the other items stay deferred.
+
 ## Rollback and revival
 
 I retained the historical eight-link procedure for the first deployment and the separate two-link AuditPlus procedure. They together account for ten custom active links. If a new change window later requires rollback, first capture exact current links/order, GPO settings, target membership and complete effective audit/user-right/firewall/registry baseline per approved endpoint; use backups and a verified recovery path. Explicitly identify all ten custom links (or the intended subset) and preserve the two default policies and their intended links/order. Unlink only the approved custom policy scope, not the default GPOs. Audit settings, security group membership and user rights can persist after unlinking; restore exact captured differences per target rather than applying generic Windows defaults or blindly removing a pre-existing group. Verify allowed and denied behavior, RSoP and effective settings and retain before, applied and restored evidence. The USB policy has no active link to remove. This is a rollback planning boundary, not an executed recovery or permission to perform one.

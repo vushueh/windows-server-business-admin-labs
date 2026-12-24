@@ -1,0 +1,15 @@
+client=CN=DESKTOP-PGMHP9F,OU=Workstations,OU=ManagedComputers,DC=Chongong,DC=local
+vms client=Off server=Off
+--- links
+P05-Domain-AccountPolicy -> DC=Chongong,DC=local
+Default Domain Policy -> DC=Chongong,DC=local
+Default Domain Controllers Policy -> OU=Domain Controllers,DC=Chongong,DC=local
+P05-SRV-AuditPlus -> OU=Servers,OU=ManagedComputers,DC=Chongong,DC=local
+P05-SRV-Audit -> OU=Servers,OU=ManagedComputers,DC=Chongong,DC=local
+P05-SRV-Firewall -> OU=Servers,OU=ManagedComputers,DC=Chongong,DC=local
+P05-WS-AuditPlus -> OU=Workstations,OU=ManagedComputers,DC=Chongong,DC=local
+P05-WS-Audit -> OU=Workstations,OU=ManagedComputers,DC=Chongong,DC=local
+P05-WS-Firewall -> OU=Workstations,OU=ManagedComputers,DC=Chongong,DC=local
+P05-WS-SessionSecurity -> OU=Workstations,OU=ManagedComputers,DC=Chongong,DC=local
+P05-WS-LocalAdministrators -> OU=Workstations,OU=ManagedComputers,DC=Chongong,DC=local
+P05-WS-Tier0LogonDeny -> OU=Workstations,OU=ManagedComputers,DC=Chongong,DC=local

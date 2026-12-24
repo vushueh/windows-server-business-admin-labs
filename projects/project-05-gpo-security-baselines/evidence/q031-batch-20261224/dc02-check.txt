@@ -1,0 +1,18 @@
+2026-12-24T16:07:56.9884643-07:00
+P05-SRV-AuditPlus sysvolSame=True status=AllSettingsEnabled ds=2/2
+P05-Test-AdminCleanup sysvolSame=True status=AllSettingsEnabled ds=1/1
+P05-WS-Firewall sysvolSame=True status=AllSettingsEnabled ds=21/21
+Default Domain Policy sysvolSame=True status=AllSettingsEnabled ds=4/4
+P05-WS-Audit sysvolSame=True status=AllSettingsEnabled ds=6/6
+P05-WS-AuditPlus sysvolSame=True status=AllSettingsEnabled ds=2/2
+P05-Test-AuditAll sysvolSame=True status=AllSettingsEnabled ds=2/2
+P05-WS-LocalAdministrators sysvolSame=True status=AllSettingsEnabled ds=3/3
+P05-Test-Collector sysvolSame=True status=AllSettingsDisabled ds=7/7
+P05-SRV-Audit sysvolSame=True status=AllSettingsEnabled ds=6/6
+Default Domain Controllers Policy sysvolSame=True status=AllSettingsEnabled ds=4/4
+P05-WS-SessionSecurity sysvolSame=True status=AllSettingsEnabled ds=9/9
+P05-SRV-Firewall sysvolSame=True status=AllSettingsEnabled ds=21/21
+P05-Domain-AccountPolicy sysvolSame=True status=UserSettingsDisabled ds=1/1
+P05-WS-Tier0LogonDeny sysvolSame=True status=AllSettingsEnabled ds=3/3
+P05-WS-UsbBlock sysvolSame=True status=AllSettingsEnabled ds=7/7
+gPLink containersDiffering=0 linksOnDC02=12
