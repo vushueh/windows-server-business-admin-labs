@@ -1,0 +1,34 @@
+# Closeout audit and follow-up: December 23, 2026 (lab-clock date)
+
+A second review of the published work found that some original requirements were narrowed without being listed as exceptions. It was right. This records the gaps and what was done next.
+
+## Original requirements not met
+
+The October design proposed some of these reductions, but they were not accepted as exceptions. That design file is kept locally, not published.
+
+| Phase | Originally required | Delivered | State |
+| --- | --- | --- | --- |
+| 3 | 15-minute lockout | 30 minutes, the domain's existing value | Kept on purpose; 15 would be weaker |
+| 4 | Success and failure for all audit categories | Windows default categories plus selected additions; no privilege use or object access | Open |
+| 5 | Allow Remote Desktop from management (Tailscale) only | Inbound block with local rules merged; no source restriction | Open |
+| 6 | Remove unauthorized local administrators; disable USB | Administrator group only added; no removable-device rule | Open |
+| 7 | Tier 0 accounts refused at sign-in | Deny right effective; no refused sign-in observed | Open |
+| 8 | Proven rollback | Client subcategories outside the nine captured first were restored to Windows defaults, not a captured state; no untouched control computer | Cannot be proved from the captured data |
+| 9 | Policies received in production | Links verified; no production computer's receipt verified | Open |
+| 10 | gpresult proof | Text for both test computers and the PDC; HTML for the test server; none from production | Partly closed |
+
+## Closed in this follow-up
+
+| Item | Result |
+| --- | --- |
+| Replica DC | All 11 policies' SYSVOL files identical on both DCs; versions and status match on DC02 |
+| Phase 2 backup payloads | Both sets of default-policy backups match the live SYSVOL files byte for byte. The catalog shows a November 1 system-state backup. No restore was performed |
+| HTML gpresult | [Server report](srv-6-gpresult.html), showing the winning policy for each setting |
+| Leftovers | Two expired October scheduled tasks exported and removed; the disabled test policy's startup entry cleared; temporary folder removed |
+
+<img src="../screenshots/p05-phase10-server-gpresult-html.png" alt="HTML Group Policy result from the test server" width="900">
+
+## Other notes
+
+- The Phase 9 sign-in notice screenshot is identical to the Phase 8 one, so it is not independent proof. The [Phase 9 text report](ws-4-production-links.txt) is.
+- Of the production workstations, only `DESKTOP-QVM6OQN` has authenticated to DC01 recently, shortly before the links were made.

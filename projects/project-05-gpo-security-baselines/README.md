@@ -1,6 +1,6 @@
 # Project 05 — Group Policy Security Baselines
 
-**Status:** Complete with listed exceptions on December 23, 2026 (lab-clock date).
+**Status:** Delivered with reduced scope on December 23, 2026 (lab-clock date); awaiting my acceptance of the gaps in the [closeout audit](evidence/q031-staged-20261223/closeout-audit.md).
 
 ## Why This Matters
 
@@ -19,13 +19,13 @@ I wanted separate, verifiable account, server and workstation policies without e
 |1|Audit Current GPO State|Complete|Both DCs, OUs, inheritance and account values audited (November 2026).|
 |2|GPO Backup|Complete|Both default policies and PDC system state backed up (November 1). Payloads are private; no restore was performed.|
 |3|Create Domain Account Policy GPO|Complete|Linked at the root; effective values unchanged.|
-|4|Create Server Audit Policy GPO|Complete|Applied and rolled back on a member server.|
-|5|Create Firewall Baseline GPO|Complete|Blocked-port logging seen on the server, not captured on the client.|
-|6|Create Workstation Restriction GPOs|Complete|Lock limit, notice and local administrators verified; the lock itself not timed.|
-|7|Create Tier0 Logon Restriction GPO|Complete|Deny rights verified as settings; a refused logon not exercised.|
+|4|Create Server Audit Policy GPO|In Progress|Selected categories applied and rolled back; not all original categories.|
+|5|Create Firewall Baseline GPO|In Progress|No Remote Desktop source restriction. Blocked-port logging seen on the server, not captured on the client.|
+|6|Create Workstation Restriction GPOs|In Progress|No USB restriction or administrator removal. Lock limit, notice and local administrators verified; the lock itself not timed.|
+|7|Create Tier0 Logon Restriction GPO|In Progress|Deny rights verified as settings; a refused logon not exercised.|
 |8|Stage and Test|Complete|Apply and rollback on both test computers.|
 |9|Link to Production OUs|Complete|Eight links; receipt checked on the two test computers only.|
-|10|Verify with gpresult|Complete|Text gpresult from the server, client and PDC.|
+|10|Verify with gpresult|In Progress|Text from server, client and PDC; HTML from the server; nothing from production.|
 |11|Document + Push|Complete|This README, the test record and policy exports.|
 
 ## Policies
