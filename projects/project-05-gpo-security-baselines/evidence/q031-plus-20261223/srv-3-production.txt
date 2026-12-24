@@ -1,3 +1,5 @@
+captured=2026-12-24T10:16:24.1724087-07:00
+computer=Q031-SRV-TEST
 --- gpos
 P05-SRV-AuditPlus
 P05-SRV-Audit
@@ -66,4 +68,4 @@ User / Device Claims=No Auditing
 User Account Management=Success and Failure
 --- events
 share5140=2
-privilege4673_4674=3
+privilege4673_4674=2

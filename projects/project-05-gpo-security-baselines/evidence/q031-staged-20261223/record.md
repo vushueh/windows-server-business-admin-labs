@@ -35,7 +35,7 @@ Sign-in screen after rollback, no notice:
 
 ## Production links (Phase 9)
 
-Leonel approved the links in chat after the affected computers were listed. Eight policies were linked ([link output](production-links.txt)):
+Leonel approved the links in chat after the affected computers were listed. Eight policies were linked ([link output](production-links.txt); two auditing links were [added later](../q031-plus-20261223/record.md)):
 
 - `P05-WS-*` (five) on `OU=Workstations,OU=ManagedComputers`
 - `P05-SRV-Audit`, `P05-SRV-Firewall` on `OU=Servers,OU=ManagedComputers`
