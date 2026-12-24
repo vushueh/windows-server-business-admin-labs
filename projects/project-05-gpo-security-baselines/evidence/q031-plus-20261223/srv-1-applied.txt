@@ -1,0 +1,69 @@
+--- gpos
+P05-SRV-AuditPlus
+P05-SRV-Audit
+P05-SRV-Firewall
+P05-Domain-AccountPolicy
+Default Domain Policy
+--- audit
+Account Lockout=Success and Failure
+Application Generated=No Auditing
+Application Group Management=No Auditing
+Audit Policy Change=Success and Failure
+Authentication Policy Change=Success
+Authorization Policy Change=No Auditing
+Central Policy Staging=No Auditing
+Certification Services=No Auditing
+Computer Account Management=Success
+Credential Validation=Success
+Detailed Directory Service Replication=No Auditing
+Detailed File Share=No Auditing
+Directory Service Access=Success
+Directory Service Changes=No Auditing
+Directory Service Replication=No Auditing
+Distribution Group Management=No Auditing
+DPAPI Activity=No Auditing
+File Share=Success and Failure
+File System=No Auditing
+Filtering Platform Connection=No Auditing
+Filtering Platform Packet Drop=No Auditing
+Filtering Platform Policy Change=No Auditing
+Group Membership=No Auditing
+Handle Manipulation=No Auditing
+IPsec Driver=No Auditing
+IPsec Extended Mode=No Auditing
+IPsec Main Mode=No Auditing
+IPsec Quick Mode=No Auditing
+Kerberos Authentication Service=Success
+Kerberos Service Ticket Operations=Success
+Kernel Object=No Auditing
+Logoff=Success
+Logon=Success and Failure
+MPSSVC Rule-Level Policy Change=No Auditing
+Network Policy Server=Success and Failure
+Non Sensitive Privilege Use=No Auditing
+Other Account Logon Events=No Auditing
+Other Account Management Events=No Auditing
+Other Logon/Logoff Events=No Auditing
+Other Object Access Events=No Auditing
+Other Policy Change Events=No Auditing
+Other Privilege Use Events=No Auditing
+Other System Events=Success and Failure
+Plug and Play Events=No Auditing
+Process Creation=Success
+Process Termination=No Auditing
+Registry=No Auditing
+Removable Storage=Success and Failure
+RPC Events=No Auditing
+SAM=No Auditing
+Security Group Management=Success and Failure
+Security State Change=Success
+Security System Extension=No Auditing
+Sensitive Privilege Use=Success and Failure
+Special Logon=Success
+System Integrity=Success and Failure
+Token Right Adjusted Events=No Auditing
+User / Device Claims=No Auditing
+User Account Management=Success and Failure
+--- events
+share5140=1
+privilege4673_4674=11

@@ -17,6 +17,10 @@ The October design proposed some of these reductions, but they were not accepted
 | 9 | Policies received in production | Links verified; no production computer's receipt verified | Open |
 | 10 | gpresult proof | Text for both test computers and the PDC; HTML for the test server; none from production | Partly closed |
 
+## Later the same day
+
+A USB block and extra audit categories were [built and tested on the two test computers](../q031-plus-20261223/record.md). They are not linked in production, so the Phase 4 and Phase 6 gaps remain open there.
+
 ## Closed in this follow-up
 
 | Item | Result |
