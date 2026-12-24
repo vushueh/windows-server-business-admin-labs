@@ -1,0 +1,100 @@
+state=Off
+file report-20261224031833.txt
+file report-20261224032146.txt
+file report-20261224033545.txt
+file report-20261224034428.txt
+file report-20261224040201.txt
+2026-12-24T04:02:54.5550107Z
+name=DESKTOP-PGMHP9F domain=Chongong.local joined=True os=Microsoft Windows 10 Enterprise Evaluation build=19045
+True
+
+Microsoft (R) Windows (R) Operating System Group Policy Result tool v2.0
+c Microsoft Corporation. All rights reserved.
+
+Created on ?12/?23/?2026 at 9:02:56 PM
+
+
+
+RSOP data for  on DESKTOP-PGMHP9F : Logging Mode
+-------------------------------------------------
+
+OS Configuration:            Member Workstation
+OS Version:                  10.0.19045
+Site Name:                   Default-First-Site-Name
+Roaming Profile:             
+Local Profile:               
+Connected over a slow link?: No
+
+
+COMPUTER SETTINGS
+------------------
+    CN=DESKTOP-PGMHP9F,OU=P05-Staging,OU=Workstations,OU=ManagedComputers,DC=Chongong,DC=local
+    Last time Group Policy was applied: 12/23/2026 at 9:02:01 PM
+    Group Policy was applied from:      WIN-DC02.Chongong.local
+    Group Policy slow link threshold:   500 kbps
+    Domain Name:                        CHONGONG
+    Domain Type:                        Windows 2008 or later
+
+    Applied Group Policy Objects
+    -----------------------------
+        P05-Test-Collector
+        P05-WS-Audit
+        P05-WS-Firewall
+        P05-WS-SessionSecurity
+        P05-WS-LocalAdministrators
+        P05-WS-Tier0LogonDeny
+        P05-Domain-AccountPolicy
+        Default Domain Policy
+
+    The following GPOs were not applied because they were filtered out
+    -------------------------------------------------------------------
+        Local Group Policy
+            Filtering:  Not Applied (Empty)
+
+    The computer is a part of the following security groups
+    -------------------------------------------------------
+        BUILTIN\Administrators
+        Everyone
+        BUILTIN\Users
+        NT AUTHORITY\NETWORK
+        NT AUTHORITY\Authenticated Users
+        This Organization
+        DESKTOP-PGMHP9F$
+        Domain Computers
+        Authentication authority asserted identity
+        System Mandatory Level
+        
+Account Lockout=Success and Failure
+Audit Policy Change=Success and Failure
+Authentication Policy Change=Success
+Computer Account Management=Success
+Credential Validation=Success
+Directory Service Access=Success
+Kerberos Authentication Service=Success
+Kerberos Service Ticket Operations=Success
+Logoff=Success
+Logon=Success and Failure
+Network Policy Server=Success and Failure
+Other System Events=Success and Failure
+Process Creation=Success
+Security Group Management=Success and Failure
+Security State Change=Success
+Special Logon=Success
+System Integrity=Success and Failure
+User Account Management=Success and Failure
+event4688_whoami=2
+Domain enabled=True in=Block out=Allow localRules=True logBlocked=True logKB=16384
+Private enabled=True in=Block out=Allow localRules=True logBlocked=True logKB=16384
+Public enabled=True in=Block out=Allow localRules=True logBlocked=True logKB=16384
+dropLines4444=no log file
+InactivityTimeoutSecs=600
+legalnoticecaption=Chongong.local - Authorized Use Only
+legalnoticetext=This computer is part of the Chongong.local lab domain and is for authorized users only. Disconnect now if you are not an authorized user. Activity on this system may be reviewed by the administrator for operational and security purposes.
+SCENoApplyLegacyAuditPolicy=1
+WinNT://DESKTOP-PGMHP9F/Administrator
+WinNT://DESKTOP-PGMHP9F/Chongong
+WinNT://CHONGONG/Domain Admins
+WinNT://CHONGONG/GG-WorkstationAdmins
+SeDenyInteractiveLogonRight = Guest,*S-1-5-21-3193592578-3103812925-2486053872-1136
+SeDenyRemoteInteractiveLogonRight = *S-1-5-21-3193592578-3103812925-2486053872-1136
+(no line above for a right means nobody holds it)

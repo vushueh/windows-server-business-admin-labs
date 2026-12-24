@@ -1,0 +1,80 @@
+2026-12-24T03:34:44.9399692Z
+name=Q031-SRV-TEST domain=Chongong.local joined=True os=Microsoft Windows Server 2022 Standard Evaluation build=20348
+True
+
+Microsoft (R) Windows (R) Operating System Group Policy Result tool v2.0
+c Microsoft Corporation. All rights reserved.
+
+Created on ?12/?23/?2026 at 8:34:45 PM
+
+
+RSOP data for  on Q031-SRV-TEST : Logging Mode
+-----------------------------------------------
+
+OS Configuration:            Member Server
+OS Version:                  10.0.20348
+Site Name:                   Default-First-Site-Name
+Roaming Profile:             
+Local Profile:               
+Connected over a slow link?: No
+
+
+COMPUTER SETTINGS
+------------------
+    
+    Last time Group Policy was applied: 12/23/2026 at 8:34:34 PM
+    Group Policy was applied from:      WIN-DC02.Chongong.local
+    Group Policy slow link threshold:   500 kbps
+    Domain Name:                        CHONGONG
+    Domain Type:                        Windows 2008 or later
+
+    Applied Group Policy Objects
+    -----------------------------
+        Default Domain Policy
+
+    The following GPOs were not applied because they were filtered out
+    -------------------------------------------------------------------
+        Local Group Policy
+            Filtering:  Not Applied (Empty)
+
+    The computer is a part of the following security groups
+    -------------------------------------------------------
+        BUILTIN\Administrators
+        Everyone
+        BUILTIN\Users
+        NT AUTHORITY\NETWORK
+        NT AUTHORITY\Authenticated Users
+        This Organization
+        Q031-SRV-TEST$
+        Domain Computers
+        Authentication authority asserted identity
+        System Mandatory Level
+        Account Lockout=Success
+Audit Policy Change=Success
+Authentication Policy Change=Success
+Computer Account Management=Success
+Credential Validation=Success
+Directory Service Access=Success
+Kerberos Authentication Service=Success
+Kerberos Service Ticket Operations=Success
+Logoff=Success
+Logon=Success and Failure
+Network Policy Server=Success and Failure
+Other System Events=Success and Failure
+Security Group Management=Success
+Security State Change=Success
+Special Logon=Success
+System Integrity=Success and Failure
+User Account Management=Success
+event4688_whoami=0
+Domain enabled=True in=Block out=Allow localRules=True logBlocked=False logKB=4096
+Private enabled=True in=Block out=Allow localRules=True logBlocked=False logKB=4096
+Public enabled=True in=Block out=Allow localRules=True logBlocked=False logKB=4096
+dropLines4444=6
+InactivityTimeoutSecs=
+legalnoticecaption=
+legalnoticetext=
+SCENoApplyLegacyAuditPolicy=
+WinNT://Q031-SRV-TEST/Administrator
+WinNT://CHONGONG/Domain Admins
+(no line above for a right means nobody holds it)

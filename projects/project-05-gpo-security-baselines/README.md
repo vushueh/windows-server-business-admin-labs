@@ -1,126 +1,92 @@
 # Project 05 — Group Policy Security Baselines
 
-**Status:** ⬜ Planned (requires Project 02 complete)
-**Skill:** `/winserver-p05` — written when this project starts
+**Status:** Complete with listed exceptions on December 23, 2026 (lab-clock date).
 
-## Objective
+## Why This Matters
 
-Build and deploy a complete set of custom GPOs that enforce security baselines across
-all OUs. Replace reliance on the Default Domain Policy with purpose-built GPOs scoped
-correctly to domain, servers, and workstations.
-
-**Why fifth:** Project 02 builds the OU structure. Project 05 fills it with security policy.
-Every GPO must be created and tested before workstations and servers join in later projects —
-GPO gets applied at domain join, not after.
+I wanted separate, verifiable account, server and workstation policies without editing the two default domain policies, and proof that the right computer receives the right settings and that they can be taken off again.
 
 ## Portfolio Summary
 
-**Situation:** Only Default Domain Policy and Default Domain Controllers Policy exist.
-No custom GPOs for audit, firewall, workstation restrictions, or tiered admin logon control.
-Security settings are undocumented and unverified across servers and workstations.
+**Situation:** The domain had only the two default policies. **Task:** Build a custom baseline, test it on staged computers, link it to production and verify with gpresult. **Action:** I authored eight policies, tested them on a member server and a Windows 10 client, rolled them back, then linked them to the production OUs and domain root. **Result:** The links are in place, the test client received them, and the default policies are unchanged. Testing also caught an audit design flaw that would have switched off other auditing, including Network Policy Server.
 
-**Task:** Build a complete custom GPO set, stage in test OU before production link, and
-prove every policy with gpresult. Replace ad-hoc security with repeatable, documented baselines.
+## Phase Status
 
-**Action:** _(completed when project runs)_
+| # | Phase | Status | Proof or limit |
+|---|---|---|---|
+|1|Audit Current GPO State|Complete|Both DCs, OUs, inheritance and account values audited (November 2026).|
+|2|GPO Backup|Complete|Both default policies and PDC system state backed up (November 1). Payloads are private; no restore was performed.|
+|3|Create Domain Account Policy GPO|Complete|Linked at the root; effective values unchanged.|
+|4|Create Server Audit Policy GPO|Complete|Applied and rolled back on a member server.|
+|5|Create Firewall Baseline GPO|Complete|Blocked-port logging seen on the server, not captured on the client.|
+|6|Create Workstation Restriction GPOs|Complete|Lock limit, notice and local administrators verified; the lock itself not timed.|
+|7|Create Tier0 Logon Restriction GPO|Complete|Deny rights verified as settings; a refused logon not exercised.|
+|8|Stage and Test|Complete|Apply and rollback on both test computers.|
+|9|Link to Production OUs|Complete|Eight links; receipt checked on the test client only.|
+|10|Verify with gpresult|Complete|Text gpresult from the server, client and PDC.|
+|11|Document + Push|Complete|This README, the test record and policy exports.|
 
-**Result:** _(completed when project runs)_
+## Policies
 
-## Environment Context
+| Policy | Linked to |
+|---|---|
+|P05-Domain-AccountPolicy|Domain root, order 1|
+|P05-SRV-Audit, P05-SRV-Firewall|ManagedComputers\Servers|
+|P05-WS-Audit, P05-WS-Firewall, P05-WS-SessionSecurity, P05-WS-LocalAdministrators, P05-WS-Tier0LogonDeny|ManagedComputers\Workstations|
 
-- DC: WIN-PRQD8TJG04M (PDC); WIN-DC02 replica pending
-- OU structure: built in P02 — _Admin, ManagedComputers\Servers, ManagedComputers\Workstations, ManagedUsers
-- Existing GPO gap: only Default Domain Policy + Default Domain Controllers Policy exist
+The Windows Firewall policy keeps local rules, so existing management access still works.
 
-## GPO Architecture
+## Phases 1 and 2: audit and backup
 
-| GPO Name | Scope/Link | Purpose |
-|----------|-----------|---------|
-| Domain-AccountPolicy | Domain root | Password length 14, complexity, history, lockout threshold 5 |
-| Servers-AuditPolicy | ManagedComputers\Servers | Logon, account mgmt, privilege use, object access |
-| Servers-FirewallBaseline | ManagedComputers\Servers | DefaultInboundAction=Block, allow management only |
-| Workstations-LocalAdminRestriction | ManagedComputers\Workstations | Remove standard users from local admins |
-| Workstations-AuditPolicy | ManagedComputers\Workstations | Logon, removable storage, process creation |
-| Workstations-UserRestrictions | ManagedComputers\Workstations | Screen lock 10min, disable USB, logon banner |
-| Admins-TierZeroRestriction | _Admin\Tier0-DomainAdmins | Deny logon to workstations for adm-* accounts |
+I read back every link and permission on both domain controllers and backed up the defaults before authoring anything. On December 23 I chose to run the live tests without new backups or VM checkpoints.
 
-## Phases
+## Phase 3: account policy
 
-| # | Phase | Key Action |
-|---|-------|------------|
-| 1 | Audit Current GPO State | Document all existing GPOs, links, and inheritance |
-| 2 | GPO Backup | Backup Default Domain Policy and Default Domain Controllers Policy |
-| 3 | Create Domain Account Policy GPO | Domain-AccountPolicy at domain root; contains password + lockout settings |
-| 4 | Create Server Audit Policy GPO | Enable success+failure for all audit categories on servers |
-| 5 | Create Firewall Baseline GPO | DefaultInboundAction=Block on servers; allow RDP from Tailscale only |
-| 6 | Create Workstation Restriction GPOs | Local admin restriction, screen lock, logon banner |
-| 7 | Create Tier 0 Logon Restriction GPO | Deny adm-* accounts from logging into workstations |
-| 8 | Stage and Test | Link GPOs to test OU first, verify before domain-wide link |
-| 9 | Link to Production OUs | Link verified GPOs to correct OUs |
-| 10 | Verify with gpresult | Confirm RSoP on servers and workstations shows expected settings |
-| 11 | Document + Push | All GPO configs exported, STAR summary written |
+Password length 14, complexity, history 24, lockout after 5 attempts for 30 minutes.
 
-## Phase Detail
+<img src="evidence/screenshots/p05-phase3-account-policy.png" alt="Account policy settings and root link" width="900">
 
-### Phase 3 — Domain Account Policy
-```powershell
-# Domain account policies for domain users must be linked at the domain root.
-# OU-linked password/lockout GPOs do not set the domain account policy.
-New-GPO -Name "Domain-AccountPolicy"
-New-GPLink -Name "Domain-AccountPolicy" -Target "DC=Chongong,DC=local" -LinkEnabled Yes
-Set-GPLink -Name "Domain-AccountPolicy" -Target "DC=Chongong,DC=local" -Order 1
-# Settings: MinPasswordLength=14, PasswordComplexity=Enabled, PasswordHistory=24,
-#           LockoutThreshold=5, LockoutDuration=15min, LockoutObservationWindow=15min
-```
+## Phase 4: audit
 
-Do not stage domain account policy by linking it to a test OU; that would not test the
-domain password/lockout policy for domain accounts. Back up the current domain GPOs first,
-verify exact settings in GPMC, and apply during an approved maintenance window.
+Each audit policy carries the Windows default categories plus the additions, because an applied audit policy turns off every category it does not list.
 
-### Phase 4 — Audit Policy (via GPO, not auditpol directly)
-```
-GPO Path: Computer Configuration → Policies → Windows Settings → Security Settings →
-          Advanced Audit Policy Configuration → Audit Policies
-Categories: Logon/Logoff, Account Management, Privilege Use, Object Access, Policy Change
-Setting: Success + Failure on all categories
-```
+<img src="evidence/screenshots/p05-phase4-server-audit-policy.png" alt="Server audit policy settings" width="900">
 
-### Phase 5 — Firewall Baseline
-```powershell
-# Verify DefaultInboundAction via GPO result
-Get-NetFirewallProfile | Select-Object Name, DefaultInboundAction
-# Target: Block on Domain, Private, Public profiles
-```
+## Phase 5: firewall
 
-### Phase 7 — Tier 0 Restriction
-```
-GPO Path: Computer Configuration → Policies → Windows Settings → Security Settings →
-          Local Policies → User Rights Assignment
-Setting: "Deny log on locally" → add GG-Tier0-Admins
-Setting: "Deny log on through Remote Desktop Services" → add GG-Tier0-Admins
-Link: Computers\Workstations OU only
-```
+All profiles on, inbound blocked, dropped packets logged.
 
-### Phase 10 — Verify RSoP
-```powershell
-# Run on server after gpupdate
-gpresult /R /Scope Computer
-gpresult /H C:\Audit\gpo-rsop-server.html
+<img src="evidence/screenshots/p05-phase5-firewall-policy.png" alt="Workstation firewall policy settings" width="900">
 
-# Check specific setting applied
-Get-GPResultantSetOfPolicy -ReportType Html -Path C:\Audit\gpo-rsop.html
-```
+## Phase 6: workstation restrictions
 
-## Verification Commands
+Ten-minute inactivity lock, logon notice, and `GG-WorkstationAdmins` added to local Administrators. No existing member is removed, and no removable-device restriction is included.
+
+<img src="evidence/screenshots/p05-phase6-session-security-policy.png" alt="Lock limit and logon notice settings" width="900">
+
+<img src="evidence/screenshots/p05-phase6-local-admins-policy.png" alt="Local administrators preference" width="900">
+
+## Phase 7: Tier 0 logon restriction
+
+`GG-Tier0-Admins` is denied local and Remote Desktop logon on workstations; the existing Guest entry is preserved.
+
+<img src="evidence/screenshots/p05-phase7-tier0-deny-policy.png" alt="Deny logon rights" width="900">
+
+## Phases 8 to 10: test, link, verify
+
+The [test record](evidence/q031-staged-20261223/record.md) has the before, applied and rollback results, the production links, what was not tested and how to roll back.
+
+## Phase 11: exports and re-verification
+
+Policy exports are in [gpo-reports](evidence/q031-staged-20261223/gpo-reports/). Scripts: [authoring](scripts/New-P05StagedPolicies.ps1), [state capture](scripts/Get-P05EffectiveState.ps1).
 
 ```powershell
-# List all GPOs and links
-Get-GPO -All | Select-Object DisplayName, GpoStatus
-Get-GPInheritance -Target "DC=Chongong,DC=local"
-
-# Confirm password policy
+Get-GPInheritance -Target "OU=Workstations,OU=ManagedComputers,DC=Chongong,DC=local"
 Get-ADDefaultDomainPasswordPolicy
-
-# Confirm audit settings applied
-auditpol /get /category:* /r | ConvertFrom-Csv
+gpresult /r /scope computer
+auditpol /get /category:*
 ```
+
+## How We Worked Together
+
+Leonel set the scope and approved the production links. Claude Code ran the live work and wrote the documentation; Codex reviewed the authoring script.

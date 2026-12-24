@@ -1,0 +1,34 @@
+before len=14 complex=True hist=24 lock=5 dur=00:30:00 obs=00:30:00 max=90.00:00:00 min=1.00:00:00 rev=False
+after  len=14 complex=True hist=24 lock=5 dur=00:30:00 obs=00:30:00 max=90.00:00:00 min=1.00:00:00 rev=False
+
+--- DC=Chongong,DC=local
+1 P05-Domain-AccountPolicy
+2 Default Domain Policy
+--- OU=Workstations,OU=ManagedComputers,DC=Chongong,DC=local
+1 P05-WS-Audit
+2 P05-WS-Firewall
+3 P05-WS-SessionSecurity
+4 P05-WS-LocalAdministrators
+5 P05-WS-Tier0LogonDeny
+1 P05-Domain-AccountPolicy
+2 Default Domain Policy
+--- OU=Servers,OU=ManagedComputers,DC=Chongong,DC=local
+1 P05-SRV-Audit
+2 P05-SRV-Firewall
+1 P05-Domain-AccountPolicy
+2 Default Domain Policy
+--- OU=Domain Controllers,DC=Chongong,DC=local
+1 Default Domain Controllers Policy
+1 P05-Domain-AccountPolicy
+2 Default Domain Policy
+--- DC applied
+    Applied Group Policy Objects
+    -----------------------------
+        Default Domain Controllers Policy
+        P05-Domain-AccountPolicy
+        Default Domain Policy
+        Local Group Policy
+
+--- versions
+Default Domain Policy mod=2026-06-22
+Default Domain Controllers Policy mod=2025-08-21
