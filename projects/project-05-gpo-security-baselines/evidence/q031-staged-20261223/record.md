@@ -73,6 +73,6 @@ The eight production links above are in place. Both default policies are unchang
 2. On each computer that applied them: restore the audit settings, remove `GG-WorkstationAdmins` from local Administrators, and reset the two deny-logon rights. Unlinking does none of this.
 3. Confirm with `gpresult /r /scope computer` and `auditpol /get /category:*`.
 
-## Finding to follow up
+## Finding followed up
 
-From VLAN 40, 192.168.20.11 did not answer on the tested domain ports while 192.168.20.12 did. The client's first DNS server is .11, so it could not find the domain until DNS was pointed at .12. Cause not diagnosed.
+From VLAN 40, 192.168.20.11 did not answer while 192.168.20.12 did. The client listed .11 as its first DNS server, so it could not find the domain until DNS was pointed at .12. The cause was a stale static route on DC01, fixed and verified later the same day; a DNS record gap found afterwards was also fixed. See the [diagnosis note](../../../../docs/dc01-vlan40-route-diagnosis-20261223.md). That check also showed `Q031-SRV-TEST` receiving the server policies and the account policy through the production links.
