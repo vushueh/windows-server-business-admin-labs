@@ -19,7 +19,7 @@ The October design proposed some of these reductions, but they were not accepted
 
 ## Later the same day
 
-A USB block and extra audit categories were [built and tested on the two test computers](../q031-plus-20261223/record.md). They are not linked in production, so the Phase 4 and Phase 6 gaps remain open there.
+A USB block and extra audit categories were [built and tested on the two test computers](../q031-plus-20261223/record.md). The two auditing policies are now linked in production and were received by both test computers. Phase 4 still does not cover every original audit category. The USB block is not linked, so that Phase 6 gap remains.
 
 ## Closed in this follow-up
 

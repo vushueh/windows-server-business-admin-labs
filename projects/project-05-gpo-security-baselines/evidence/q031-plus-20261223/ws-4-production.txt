@@ -1,0 +1,163 @@
+rounds=1 state=Off
+report=report-20261224170346.txt start=20261224170321
+2026-12-24T17:04:40.0514074Z
+name=DESKTOP-PGMHP9F domain=Chongong.local joined=True os=Microsoft Windows 10 Enterprise Evaluation build=19045
+True
+
+Microsoft (R) Windows (R) Operating System Group Policy Result tool v2.0
+c Microsoft Corporation. All rights reserved.
+
+Created on ?12/?24/?2026 at 10:04:41 AM
+
+
+
+RSOP data for  on DESKTOP-PGMHP9F : Logging Mode
+-------------------------------------------------
+
+OS Configuration:            Member Workstation
+OS Version:                  10.0.19045
+Site Name:                   Default-First-Site-Name
+Roaming Profile:             
+Local Profile:               
+Connected over a slow link?: No
+
+
+COMPUTER SETTINGS
+------------------
+    CN=DESKTOP-PGMHP9F,OU=P05-Staging,OU=Workstations,OU=ManagedComputers,DC=Chongong,DC=local
+    Last time Group Policy was applied: 12/24/2026 at 10:03:46 AM
+    Group Policy was applied from:      WIN-DC02.Chongong.local
+    Group Policy slow link threshold:   500 kbps
+    Domain Name:                        CHONGONG
+    Domain Type:                        Windows 2008 or later
+
+    Applied Group Policy Objects
+    -----------------------------
+        P05-Test-Collector
+        P05-WS-AuditPlus
+        P05-WS-Audit
+        P05-WS-Firewall
+        P05-WS-SessionSecurity
+        P05-WS-LocalAdministrators
+        P05-WS-Tier0LogonDeny
+        P05-Domain-AccountPolicy
+        Default Domain Policy
+
+    The following GPOs were not applied because they were filtered out
+    -------------------------------------------------------------------
+        Local Group Policy
+            Filtering:  Not Applied (Empty)
+
+    The computer is a part of the following security groups
+    -------------------------------------------------------
+        BUILTIN\Administrators
+        Everyone
+        BUILTIN\Users
+        NT AUTHORITY\NETWORK
+        NT AUTHORITY\Authenticated Users
+        This Organization
+        DESKTOP-PGMHP9F$
+        Domain Computers
+        Authentication authority asserted identity
+        System Mandatory Level
+        
+Account Lockout=Success and Failure
+Audit Policy Change=Success and Failure
+Authentication Policy Change=Success
+Computer Account Management=Success
+Credential Validation=Success
+Directory Service Access=Success
+Kerberos Authentication Service=Success
+Kerberos Service Ticket Operations=Success
+Logoff=Success
+Logon=Success and Failure
+Network Policy Server=Success and Failure
+Other System Events=Success and Failure
+Process Creation=Success
+Removable Storage=Success and Failure
+Security Group Management=Success and Failure
+Security State Change=Success
+Sensitive Privilege Use=Success and Failure
+Special Logon=Success
+System Integrity=Success and Failure
+User Account Management=Success and Failure
+event4688_whoami=2
+Domain enabled=True in=Block out=Allow localRules=True logBlocked=True logKB=16384
+Private enabled=True in=Block out=Allow localRules=True logBlocked=True logKB=16384
+Public enabled=True in=Block out=Allow localRules=True logBlocked=True logKB=16384
+dropLines4444=no log file
+InactivityTimeoutSecs=600
+legalnoticecaption=Chongong.local - Authorized Use Only
+legalnoticetext=This computer is part of the Chongong.local lab domain and is for authorized users only. Disconnect now if you are not an authorized user. Activity on this system may be reviewed by the administrator for operational and security purposes.
+SCENoApplyLegacyAuditPolicy=1
+WinNT://DESKTOP-PGMHP9F/Administrator
+WinNT://DESKTOP-PGMHP9F/Chongong
+WinNT://CHONGONG/Domain Admins
+WinNT://CHONGONG/GG-WorkstationAdmins
+SeDenyInteractiveLogonRight = Guest,*S-1-5-21-3193592578-3103812925-2486053872-1136
+SeDenyRemoteInteractiveLogonRight = *S-1-5-21-3193592578-3103812925-2486053872-1136
+(no line above for a right means nobody holds it)
+--- removable storage policy
+none
+--- full audit
+Access Rights=No Auditing
+Account Lockout=Success and Failure
+Application Generated=No Auditing
+Application Group Management=No Auditing
+Audit Policy Change=Success and Failure
+Authentication Policy Change=Success
+Authorization Policy Change=No Auditing
+Central Policy Staging=No Auditing
+Certification Services=No Auditing
+Computer Account Management=Success
+Credential Validation=Success
+Detailed Directory Service Replication=No Auditing
+Detailed File Share=No Auditing
+Directory Service Access=Success
+Directory Service Changes=No Auditing
+Directory Service Replication=No Auditing
+Distribution Group Management=No Auditing
+DPAPI Activity=No Auditing
+File Share=No Auditing
+File System=No Auditing
+Filtering Platform Connection=No Auditing
+Filtering Platform Packet Drop=No Auditing
+Filtering Platform Policy Change=No Auditing
+Group Membership=No Auditing
+Handle Manipulation=No Auditing
+IPsec Driver=No Auditing
+IPsec Extended Mode=No Auditing
+IPsec Main Mode=No Auditing
+IPsec Quick Mode=No Auditing
+Kerberos Authentication Service=Success
+Kerberos Service Ticket Operations=Success
+Kernel Object=No Auditing
+Logoff=Success
+Logon=Success and Failure
+MPSSVC Rule-Level Policy Change=No Auditing
+Network Policy Server=Success and Failure
+Non Sensitive Privilege Use=No Auditing
+Other Account Logon Events=No Auditing
+Other Account Management Events=No Auditing
+Other Logon/Logoff Events=No Auditing
+Other Object Access Events=No Auditing
+Other Policy Change Events=No Auditing
+Other Privilege Use Events=No Auditing
+Other System Events=Success and Failure
+Plug and Play Events=No Auditing
+Process Creation=Success
+Process Termination=No Auditing
+Registry=No Auditing
+Removable Storage=Success and Failure
+RPC Events=No Auditing
+SAM=No Auditing
+Security Group Management=Success and Failure
+Security State Change=Success
+Security System Extension=No Auditing
+Sensitive Privilege Use=Success and Failure
+Special Logon=Success
+System Integrity=Success and Failure
+Token Right Adjusted Events=No Auditing
+User / Device Claims=No Auditing
+User Account Management=Success and Failure
+--- end
