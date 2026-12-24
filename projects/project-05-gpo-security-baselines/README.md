@@ -10,6 +10,8 @@ I wanted separate, verifiable account, server and workstation policies without e
 
 **Situation:** The domain had only the two default policies. **Task:** Build a custom baseline, test it on staged computers, link it to production and verify with gpresult. **Action:** I authored eight policies, tested them on a member server and a Windows 10 client, rolled them back, then linked them to the production OUs and domain root. **Result:** The links are in place, the test client received them, and the default policies are unchanged. Testing also caught an audit design flaw that would have switched off other auditing, including Network Policy Server.
 
+**Follow-up, fixed the same day:** the test client on VLAN 40 could not reach the primary domain controller. A stale route caused it; see the [diagnosis and fix](../../docs/dc01-vlan40-route-diagnosis-20261223.md).
+
 ## Phase Status
 
 | # | Phase | Status | Proof or limit |
@@ -22,7 +24,7 @@ I wanted separate, verifiable account, server and workstation policies without e
 |6|Create Workstation Restriction GPOs|Complete|Lock limit, notice and local administrators verified; the lock itself not timed.|
 |7|Create Tier0 Logon Restriction GPO|Complete|Deny rights verified as settings; a refused logon not exercised.|
 |8|Stage and Test|Complete|Apply and rollback on both test computers.|
-|9|Link to Production OUs|Complete|Eight links; receipt checked on the test client only.|
+|9|Link to Production OUs|Complete|Eight links; receipt checked on the two test computers only.|
 |10|Verify with gpresult|Complete|Text gpresult from the server, client and PDC.|
 |11|Document + Push|Complete|This README, the test record and policy exports.|
 
