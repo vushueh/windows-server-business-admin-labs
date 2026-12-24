@@ -42,7 +42,7 @@ On the test client only, I created the folder and granted `NT SERVICE\mpssvc` fu
 
 **Not fixed in production.** Production workstations receive the logging setting; whether each has the folder has not been checked.
 
-## Firewall log fix (built and tested, not in production)
+## Firewall log fix
 
 `P05-WS-FirewallLogFolder` runs [a startup script](../../scripts/Set-FirewallLogFolder.ps1) that creates the folder and grants the firewall service access. It was linked only to the `P05-Staging` OU ([output](firewall-log-fix-test.txt), [export](gpo-reports/P05-WS-FirewallLogFolder.xml)).
 
@@ -53,3 +53,7 @@ On the test client only, I created the folder and granted `NT SERVICE\mpssvc` fu
 | Unlinked, folder removed, restarted | Folder stayed absent |
 
 For production: the log starts one restart after the script first runs. Windows Fast Startup can skip startup scripts on "Shut down", so use Restart; this was not tested on a real PC. Unlinking the policy does not delete the folder.
+
+### Linked in production
+
+After the staged test I approved linking `P05-WS-FirewallLogFolder` to the Workstations OU (order 7). The test client received it through that link: folder created on the first restart, blocked probe logged on the second ([output](firewall-log-fix-production.txt)). The test client now keeps the folder. No real production computer has been checked. To roll back, unlink the policy.

@@ -1,0 +1,43 @@
+# Production link: first restart
+mode=none state=Off
+probe=from DC01 to 192.168.40.20 at 2026-12-24T16:53:22.4769176-07:00: 4445(allow rule)=open 4444(no rule)=blocked
+report=report-20261224235305.txt
+boot=2026-12-24T16:52:45.3371750-07:00
+--- applied
+CN=DESKTOP-PGMHP9F,OU=P05-Staging,OU=Workstations,OU=ManagedComputers,DC=Chongong,DC=local
+P05-Test-Collector
+P05-WS-AuditPlus
+P05-WS-Audit
+P05-WS-Firewall
+P05-WS-SessionSecurity
+P05-WS-LocalAdministrators
+P05-WS-Tier0LogonDeny
+P05-WS-FirewallLogFolder
+P05-Domain-AccountPolicy
+folderExists=True
+C:\Windows\System32\LogFiles\Firewall NT SERVICE\mpssvc:(OI)(F)
+dropsSinceBoot4444=0
+allowRuleLeft=0 mode=none
+
+# Second restart
+mode=none state=Off
+probe=from DC01 to 192.168.40.20 at 2026-12-24T16:56:48.0032398-07:00: 4445(allow rule)=open 4444(no rule)=blocked
+report=report-20261224235637.txt
+boot=2026-12-24T16:56:18.5000000-07:00
+--- applied
+CN=DESKTOP-PGMHP9F,OU=P05-Staging,OU=Workstations,OU=ManagedComputers,DC=Chongong,DC=local
+P05-Test-Collector
+P05-WS-AuditPlus
+P05-WS-Audit
+P05-WS-Firewall
+P05-WS-SessionSecurity
+P05-WS-LocalAdministrators
+P05-WS-Tier0LogonDeny
+P05-WS-FirewallLogFolder
+P05-Domain-AccountPolicy
+folderExists=True
+C:\Windows\System32\LogFiles\Firewall NT SERVICE\mpssvc:(OI)(F)
+file pfirewall.log 628
+file pfirewall.log.old 0
+dropsSinceBoot4444=1
+allowRuleLeft=0 mode=none
