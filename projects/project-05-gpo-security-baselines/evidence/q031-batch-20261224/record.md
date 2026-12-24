@@ -41,3 +41,15 @@ The client has no `C:\Windows\System32\LogFiles\Firewall` folder; the server doe
 On the test client only, I created the folder and granted `NT SERVICE\mpssvc` full control. After the next restart `pfirewall.log` existed and held the blocked probes to port 4444. I then removed the folder, returning the client to its earlier state ([output](firewall-log-diagnosis.txt)).
 
 **Not fixed in production.** Production workstations receive the logging setting; whether each has the folder has not been checked.
+
+## Firewall log fix (built and tested, not in production)
+
+`P05-WS-FirewallLogFolder` runs [a startup script](../../scripts/Set-FirewallLogFolder.ps1) that creates the folder and grants the firewall service access. It was linked only to the `P05-Staging` OU ([output](firewall-log-fix-test.txt), [export](gpo-reports/P05-WS-FirewallLogFolder.xml)).
+
+| Step | Result |
+| --- | --- |
+| First restart | Folder created with the service permission; no log yet |
+| Second restart | `pfirewall.log` recorded the blocked probe |
+| Unlinked, folder removed, restarted | Folder stayed absent |
+
+For production: the log starts one restart after the script first runs. Windows Fast Startup can skip startup scripts on "Shut down", so use Restart; this was not tested on a real PC. Unlinking the policy does not delete the folder.
