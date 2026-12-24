@@ -1,6 +1,6 @@
 # USB block and extra auditing: test run, December 23, 2026 (lab-clock date)
 
-Three new policies close part of the [closeout audit](../q031-staged-20261223/closeout-audit.md) gaps. Each was linked only to a `P05-Staging` OU, tested, then unlinked. **None is linked in production.**
+Three new policies close part of the [closeout audit](../q031-staged-20261223/closeout-audit.md) gaps. Each was linked only to a `P05-Staging` OU, tested, then unlinked. After that test, the two auditing policies were linked in production (below). **The USB block is not linked anywhere.**
 
 | Policy | Adds |
 | --- | --- |
@@ -19,6 +19,18 @@ Three new policies close part of the [closeout audit](../q031-staged-20261223/cl
 | Cleanup | Test harness unlinked and disabled, test client moved back, both test computers off ([state](final-state.txt)) |
 
 **Not tested:** no USB drive or phone was connected, so actual blocking is not proven. No removable-storage audit event was generated. Other removable media types (CD, floppy, tape) are not covered. Privilege use auditing can be noisy.
+
+## Production auditing
+
+`P05-WS-AuditPlus` is linked to the Workstations OU and `P05-SRV-AuditPlus` to the Servers OU, both at link order 1.
+
+| Check | Result |
+| --- | --- |
+| Test server | Received the policy through the production link; same audit settings as in the staged test ([text](srv-3-production.txt)) |
+| Test client | Received it too; same audit settings, no USB block ([text](ws-4-production.txt)) |
+| Cleanup | Test computers off, client back in Workstations, test harness unlinked ([state](final-state-production.txt)) |
+
+Receipt on real production computers has not been checked. To roll back, unlink the two policies; test computers returned to their earlier audit settings after unlinking.
 
 ## Screenshots
 
