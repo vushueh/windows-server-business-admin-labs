@@ -45,3 +45,7 @@ Server audit additions:
 Test client after rollback:
 
 <img src="../screenshots/p05-phase10-client-gpresult-html.png" alt="HTML Group Policy result from the test client" width="900">
+
+## Accepted closeout - December 24, 2026
+
+The [owner's reduced-scope acceptance and final re-audit](../../project-closeout.md) supersede any earlier pending closeout wording. The staged extra-audit server before and rollback text reports are identical. This does not establish full original server or client rollback. The date-stamped test-server and test-client report supports receipt through the production-parent link arrangement, not actual production computer receipt. The USB policy is unlinked and was verified by complete normalized XML comparison; physical rejection and a removable-storage event remain untested. See the [combined ten-link rollback boundary](../../project-closeout.md#rollback-and-revival). No new live action is authorized by closure.
