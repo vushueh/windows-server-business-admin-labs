@@ -13,7 +13,7 @@
 | 4 Create Server Audit Policy GPO | Deferred: baseline and AuditPlus application and event evidence retained. | Before extending categories, approve a per-role success/failure matrix and capture full existing production-specific audit state; stage and prove the missing categories, including broader Object Access and Privilege Use, with negative case and exact rollback. |
 | 5 Create Firewall Baseline GPO | Deferred: default inbound block, local rule merge, server dropped-packet evidence. | Before claiming source-only management hardening, approve RDP source/Tailscale restriction and an eligible test client; prove allowed management, denied client probe and recovery. |
 | 6 Create Workstation Restriction GPOs | Complete, accepted by me later on December 24: [screen lock, USB refusal and administrator removal on a real PC](evidence/q031-real-pc-20261224/record.md). Approved workstation administrators: `Administrator`, `Chongong`, `Domain Admins`, `GG-WorkstationAdmins`. | Accepted gaps: removal is of a named account only and its policy is not linked; no USB audit event; phones, cameras and optical media not tested; USB block not linked. |
-| 7 Create Tier0 Logon Restriction GPO | Deferred: effective local and RDP deny settings on the test client. | Approve controlled test identity, recovery path and positive/negative login exercise; verify both local and RDP denial, then restore evidence. Production-specific existing deny-right holders were not captured universally. |
+| 7 Create Tier0 Logon Restriction GPO | Complete, accepted by me later on December 24: [local and Remote Desktop refusal on a real PC](evidence/q031-real-pc-20261224/record.md). The test account was still enabled at closing and needs disabling. | Accepted limit: deny-right holders that existed before were not captured on every computer. |
 | 8 Stage and Test | Deferred: staged before/applied/partial rollback reports; later Plus server exact full before/rollback text equality. | Before declaring full original rollback, qualify the intended Windows 11 client or accept a representative replacement for the new test, capture complete baselines plus an untouched control, execute the deferred negative cases, and verify exact recovery. |
 | 9 Link to Production OUs | Deferred: ten production-parent/domain links and receipt on both test endpoints. | When approved production endpoints are online, capture actual computer receipt/effective settings for both roles without forcing broad refresh; compare pre-existing per-target policy. |
 | 10 Verify with gpresult | Complete, accepted by me later on December 24: [real workstation `gpresult`](evidence/q031-real-pc-20261224/record.md), [saved DC02 check](evidence/q031-batch-20261224/dc02-check.txt), and the earlier test and PDC reports. | Accepted exceptions: no real member server and no per-setting readback on the real PC. |
@@ -49,7 +49,7 @@ After closeout I approved a [test-computer-only batch](evidence/q031-batch-20261
 
 **Administrator removal, later the same day:** a planted test account was [removed on the real PC](evidence/q031-real-pc-20261224/record.md#administrator-removal-phase-6-one-part) and the other four members stayed. The test policy is unlinked again.
 
-**Refused sign-in, later the same day:** a throwaway member of the high-privilege group was [refused at the real PC](evidence/q031-real-pc-20261224/record.md#refused-high-privilege-sign-in-phase-7-local-part). Phase 7 stays Deferred for Remote Desktop.
+**Refused sign-in, later the same day:** a throwaway member of the high-privilege group was [refused at the real PC](evidence/q031-real-pc-20261224/record.md#refused-high-privilege-sign-in-phase-7-local-part). Remote Desktop was still to be tested at that point.
 
 **Refused Remote Desktop sign-in, later the same day:** the same throwaway account was [refused over Remote Desktop](evidence/q031-real-pc-20261224/record.md#refused-remote-desktop-sign-in-phase-7-remote-part) although it was in the PC's Remote Desktop Users group.
 
@@ -73,7 +73,7 @@ I retained the historical eight-link procedure for the first deployment and the 
 
 | Item | Owner and location |
 |---|---|
-| Remaining original Phase 4, 5 and 7–9 tests and prerequisites | Leonel; scope and triggers in this closeout, not an active task |
+| Remaining original Phase 4, 5, 8 and 9 tests and prerequisites | Leonel; scope and triggers in this closeout, not an active task |
 | Windows 11 qualification / temporary test guest recovery history | Leonel and future authorized Windows-client operator; preserved local historical records, no change to the old VM |
 | Replica DC02 comparison limitation | Closed December 24 by the saved DC02 check |
 | Actual production endpoint receipt, baseline preservation and rollback | Leonel; future endpoint-specific validation under Phase 8–10 triggers |
