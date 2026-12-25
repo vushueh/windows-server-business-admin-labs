@@ -20,6 +20,8 @@ I disconnected the remote session, with "lock after session end" unticked, and l
 
 I linked `P05-WS-UsbBlock` to the Workstations OU, filtered so only this PC could apply it, ran `gpupdate /force`, restarted and plugged in a real USB stick. Opening it was refused. I then unlinked the policy and restored its original filter. After a policy update and restart, the stick opened again (my observation, no screenshot).
 
+<img src="../screenshots/p05-phase6-real-pc-usb-gpupdate.png" alt="Policy update completed" width="900">
+
 <img src="../screenshots/p05-phase6-real-pc-usb-denied.png" alt="D drive is not accessible, access is denied" width="702">
 
 Not checked: an audit event for the block, a phone or camera, and writing to the stick.
@@ -27,6 +29,14 @@ Not checked: an audit event for the block, a phone or camera, and writing to the
 ## Administrator removal (Phase 6, one part)
 
 I added the disabled test account `q031-learner` to the PC's local Administrators. In Group Policy Management I filtered `P05-Test-AdminCleanup` to this PC only and linked it to Workstations.
+
+<img src="../screenshots/p05-phase6-real-pc-admin-added.png" alt="Test account added to local Administrators" width="900">
+
+<img src="../screenshots/p05-phase6-real-pc-admin-cleanup-choose-pc.png" alt="Choosing the one computer" width="900">
+
+<img src="../screenshots/p05-phase6-real-pc-admin-cleanup-filtered.png" alt="Filtered to one computer" width="900">
+
+<img src="../screenshots/p05-phase6-real-pc-admin-cleanup-select-gpo.png" alt="Selecting the policy to link" width="900">
 
 <img src="../screenshots/p05-phase6-real-pc-admin-cleanup-linked.png" alt="Test policy linked to Workstations and filtered to one PC" width="900">
 
@@ -42,11 +52,17 @@ This removes one named account only. It does not remove unknown accounts.
 
 ## Refused high-privilege sign-in (Phase 7, local part)
 
-I created the throwaway account `t0-test`, added it to `GG-Tier0-Admins` (which belongs to no other group) and tried to sign in with it on the real PC through Switch user. A read-only check confirmed the group membership. The sign-in was refused:
+I created the throwaway account `t0-test`, added it to `GG-Tier0-Admins` (which belongs to no other group) and tried to sign in with it on the real PC through Switch user. A read-only check confirmed the group membership.
+
+<img src="../screenshots/p05-phase7-real-pc-t0-test-create.png" alt="Creating t0-test" width="440">
+
+<img src="../screenshots/p05-phase7-real-pc-t0-test-group.png" alt="Adding t0-test to the group" width="900">
+
+The sign-in was refused:
 
 <img src="../screenshots/p05-phase7-real-pc-tier0-refused.png" alt="The sign-in method you're trying to use isn't allowed" width="900">
 
-No real administrator account was used. Remote Desktop refusal is not tested yet.
+No real administrator account was used. The Remote Desktop test follows.
 
 ## Refused Remote Desktop sign-in (Phase 7, remote part)
 

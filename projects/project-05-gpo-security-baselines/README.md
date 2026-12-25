@@ -1,197 +1,227 @@
 # Project 05 - Group Policy Security Baselines
 
-**Queue:** Q031 | **Owner:** Windows Server Business Admin Labs | **Closed:** December 24, 2026, 10:26 a.m. Mountain (17:26 UTC) | **Status:** Complete with accepted deferrals | **Risk:** Live-gated
+**Queue:** Q031 | **Owner:** Windows Server Business Admin Labs | **Closed:** December 24, 2026 | **Status:** Complete with accepted deferrals | **Risk:** Live-gated
 
-I accepted the reduced engineering scope, not a claim that every original test passed. My [accepted closeout and revival triggers](project-closeout.md) are the controlling record.
+Ten of the eleven phases are Complete. Phase 9 is Deferred until a real Windows member server joins the domain. The [closeout](project-closeout.md) lists every accepted gap.
 
-## Why This Matters
+## In Plain Words
 
-I wanted separate, verifiable account, server and workstation baselines without editing the two default domain policies. I also wanted to know which computers receive a policy and whether it can be removed safely.
+Group Policy lets me write a rule once on the domain controller, and every computer in the chosen folder follows it. I built security rules this way, tried them on test machines, then on one real Windows 11 PC.
 
-## Portfolio Summary
-
-**Situation:** The domain initially had only the two default policies.
-**Task:** Build custom baselines, test in staged OUs, verify production links and retain evidence.
-**Action:** I authored and tested account, audit, firewall, session and access-control policies. I fixed an initial audit-design problem, staged extra auditing and USB settings, then linked the accepted ten policies.
-**Result:** I verified the ten links and both test computers' policy receipt; two defaults were unchanged on DC01. The USB policy is not linked. I accepted the specifically documented deferrals after an independent re-audit rather than mislabel incomplete tests as passed.
-
-## How To Read This Project
-
-- Start with the phase story and [accepted closeout](project-closeout.md).
-- Technical readers: [staged tests, logs and exports](evidence/q031-staged-20261223/record.md), [AuditPlus and USB evidence](evidence/q031-plus-20261223/record.md), and the [independent audit](evidence/q031-staged-20261223/closeout-audit.md).
-- Future operators: follow the verification and rollback boundaries below, not unattended live execution.
-
-## My Test Boundary
-
-I used a Windows Server 2022 evaluation member server and a Windows 10 evaluation client. The planned Windows 11 test platform was not qualified. I approved production linking only after staged work; that approval is not proof of receipt on other computers. The final read-only re-audit checked the live state on December 24, 10:21–10:23 a.m. Mountain. Test-state and technical exceptions are in the closeout; no additional live change is part of acceptance.
-
-## Phase Status
-
-| # | Phase | Status | Evidence or revival trigger (2026-12-24) |
+| Rule | What it does | Did I see it work on the real PC? | Still applied? |
 |---|---|---|---|
-| 1 | Audit Current GPO State | Complete | Historical two-DC audit and final DC01 readback. |
-| 2 | GPO Backup | Complete | Default-policy backup comparisons and November 1 system-state catalog; no restore test. |
-| 3 | Create Domain Account Policy GPO | Complete | Root order 1; retained 30-minute duration/observation instead of original 15. |
-| 4 | Create Server Audit Policy GPO | Complete (December 24, 2026, owner-accepted) | Baseline and AuditPlus linked; six further categories tested on the test server, four with event proof. Gaps are in the closeout. |
-| 5 | Create Firewall Baseline GPO | Complete (December 24, 2026, owner-accepted) | Client inbound blocking, drop log fixed, and Remote Desktop limited to management computers on one real PC. Gaps are in the closeout. |
-| 6 | Create Workstation Restriction GPOs | Complete (December 24, 2026, owner-accepted) | Screen lock, USB stick refusal and named-administrator removal proven on a real PC. Gaps are in the closeout. |
-| 7 | Create Tier0 Logon Restriction GPO | Complete (December 24, 2026, owner-accepted) | A throwaway high-privilege account was refused at a real PC and over Remote Desktop. |
-| 8 | Stage and Test | Complete (December 24, 2026, owner-accepted) | Remove-and-restore test on both test machines; restored settings identical. Limits are in the closeout. |
-| 9 | Link to Production OUs | Deferred - a real Windows member server joins the domain | PC half done: a real Windows 11 PC received the policies. Remaining: confirm the server policies apply on a real member server. |
-| 10 | Verify with gpresult | Complete (December 24, 2026, owner-accepted) | Real workstation `gpresult` and saved DC02 check. No real member server or per-setting readback was checked. |
-| 11 | Document + Push | Complete | Evidence, exports, two scripts, qualified closeout and navigation; publication tracked by GitHub. |
+| Sign-in notice | Shows "Authorized Use Only" before sign-in | Yes | Yes |
+| Screen lock | Locks an idle PC after 10 minutes | Yes | Yes |
+| Firewall | Blocks unrequested connections and keeps a log | The log exists; blocking was tested on test machines | Yes |
+| High-privilege sign-in block | Keeps the most powerful accounts off ordinary PCs | Yes, at the screen and over Remote Desktop | Yes |
+| Remote Desktop limit | Only my management computers may connect | Yes | Yes, on that one PC |
+| USB block | Refuses USB sticks | Yes | **No**, test only |
+| Admin cleanup | Removes one named account from the administrators | Yes | **No**, test only |
 
-Phase 9 retains their successful partial results; the remaining original work is deferred under my December 24 decision. The original negative-test and proven-rollback completion gate is not represented as passed.
+## What I Did On The Real PC
 
-**Later on December 24:** a [test-computer-only batch](evidence/q031-batch-20261224/record.md) closed some deferred tests (full auditing, client blocking, named-admin removal, batch rollback, DC02 check) and found that the client writes no firewall drop log. A [firewall log folder fix](evidence/q031-batch-20261224/record.md#firewall-log-fix) was then tested and linked to the Workstations OU as `P05-WS-FirewallLogFolder`, making eleven custom links. Phase statuses were unchanged by that batch.
-
-**Real computer:** a physical Windows 11 PC [received the workstation policies](evidence/q031-real-pc-20261224/record.md).
+**1. The PC received the policies.** After a restart the sign-in notice appeared ([policy list](evidence/q031-real-pc-20261224/gpresult-computer.txt)).
 
 <img src="evidence/screenshots/p05-phase10-real-pc-logon-notice.png" alt="Authorized Use Only sign-in notice on the real PC" width="900">
 
-The same PC [locked after being left idle](evidence/q031-real-pc-20261224/record.md#screen-lock-phase-6-one-part) (600-second policy value).
+The firewall log file existed:
 
-A real USB stick was [refused on that PC](evidence/q031-real-pc-20261224/record.md#usb-block-phase-6-one-part) during a temporary test; USB remains unlinked.
+<img src="evidence/screenshots/p05-phase10-real-pc-firewall-log-true.png" alt="Result line reading firewall log: True" width="900">
 
-A planted test administrator was [removed on that PC](evidence/q031-real-pc-20261224/record.md#administrator-removal-phase-6-one-part) by a temporary policy.
+**2. The screen locked by itself** after I left it alone.
 
-Remote Desktop on that PC is now [limited to my management computers](evidence/q031-real-pc-20261224/record.md#remote-desktop-source-restriction-phase-5-one-part) by `P05-WS-RdpSource`.
+<img src="evidence/screenshots/p05-phase6-real-pc-lock-screen.png" alt="Lock screen showing 6:19, Thursday December 24" width="900">
+
+**3. A USB stick was refused.** I linked the USB policy to this PC only, updated policy, restarted and plugged in a stick.
+
+<img src="evidence/screenshots/p05-phase6-real-pc-usb-gpupdate.png" alt="Policy update completed on the real PC" width="900">
+
+<img src="evidence/screenshots/p05-phase6-real-pc-usb-denied.png" alt="D drive is not accessible, access is denied" width="702">
+
+**4. An extra administrator was removed.** I added a disabled test account to the administrators:
+
+<img src="evidence/screenshots/p05-phase6-real-pc-admin-added.png" alt="Test account q031-learner added to local Administrators" width="900">
+
+I limited the cleanup policy to this one PC:
+
+<img src="evidence/screenshots/p05-phase6-real-pc-admin-cleanup-choose-pc.png" alt="Choosing the one computer in security filtering" width="900">
+
+<img src="evidence/screenshots/p05-phase6-real-pc-admin-cleanup-filtered.png" alt="Security filtering showing only the real PC" width="900">
+
+Then I linked it to the Workstations folder:
+
+<img src="evidence/screenshots/p05-phase6-real-pc-admin-cleanup-select-gpo.png" alt="Selecting the test policy to link" width="900">
+
+<img src="evidence/screenshots/p05-phase6-real-pc-admin-cleanup-linked.png" alt="Test policy linked to Workstations" width="900">
+
+After a policy update the test account was gone:
+
+<img src="evidence/screenshots/p05-phase6-real-pc-admin-removed.png" alt="Administrators list before and after the policy update" width="900">
+
+I removed the link and put the filter back:
+
+<img src="evidence/screenshots/p05-phase6-real-pc-admin-cleanup-unlinked.png" alt="No links and Authenticated Users in security filtering" width="900">
+
+**5. A high-privilege account was refused.** I made a throwaway account and put it in the high-privilege group:
+
+<img src="evidence/screenshots/p05-phase7-real-pc-t0-test-create.png" alt="Creating the throwaway account t0-test" width="440">
+
+<img src="evidence/screenshots/p05-phase7-real-pc-t0-test-group.png" alt="Adding t0-test to GG-Tier0-Admins" width="900">
+
+It could not sign in at the PC:
+
+<img src="evidence/screenshots/p05-phase7-real-pc-tier0-refused.png" alt="The sign-in method is not allowed" width="900">
+
+Or over Remote Desktop:
+
+<img src="evidence/screenshots/p05-phase7-real-pc-rdp-refused.png" alt="Remote Desktop sign-in refused" width="900">
+
+I disabled the account afterwards.
+
+**6. Remote Desktop only from my computers.** I tested it with a refused and an allowed source ([record](evidence/q031-real-pc-20261224/record.md#remote-desktop-source-restriction-phase-5-one-part)).
+
+## Why This Matters
+
+I wanted separate, checkable rules for accounts, servers and workstations without editing the two default domain policies. I also wanted to know which computers receive a rule and whether it can be taken back safely.
+
+## Portfolio Summary
+
+**Situation:** The domain had only its two default policies.
+**Task:** Build my own security rules, test them safely and keep proof.
+**Action:** I wrote the policies, tested them on two test machines, linked them, then checked behavior on a real Windows 11 PC.
+**Result:** Twelve custom policy links are in place and the two default policies are unchanged. Ten phases are Complete. The server half of Phase 9 is still to be proven.
+
+## Phase Status
+
+| # | Phase | Status | What it means |
+|---|---|---|---|
+| 1 | Audit Current GPO State | Complete | Recorded what existed first. |
+| 2 | GPO Backup | Complete | Backed up the default policies; no restore test. |
+| 3 | Create Domain Account Policy GPO | Complete | Password and lockout rules. |
+| 4 | Create Server Audit Policy GPO | Complete (accepted by me) | Servers record security events. |
+| 5 | Create Firewall Baseline GPO | Complete (accepted by me) | Firewall on, logged, Remote Desktop limited on one PC. |
+| 6 | Create Workstation Restriction GPOs | Complete (accepted by me) | Screen lock, USB and administrator tests. |
+| 7 | Create Tier0 Logon Restriction GPO | Complete (accepted by me) | High-privilege accounts refused. |
+| 8 | Stage and Test | Complete (accepted by me) | Policies removed and restored on test machines. |
+| 9 | Link to Production OUs | **Deferred** | PC half done. Waiting for a real Windows member server. |
+| 10 | Verify with gpresult | Complete (accepted by me) | Confirmed what a real PC receives. |
+| 11 | Document + Push | Complete | This record. |
 
 ## Phase 1 - Audit Current GPO State
 
-I audited existing policies, their links, permissions, inheritance and account settings before authoring anything. The historical audit covered 19 OUs and the two original policies; the [read-only re-audit](project-closeout.md#final-read-only-verification) confirms the latest DC01 state and explains the DC02 verification limit. I retained sanitized text as the audit proof because it is the meaningful configuration evidence.
+I recorded the existing policies, links, permissions and account settings before changing anything ([closeout readback](project-closeout.md#final-read-only-verification)).
 
 ## Phase 2 - GPO Backup
 
-I backed up the default GPOs and completed a PDC system-state backup on November 1. A later check reported that the default-policy backup sets match live SYSVOL files; the [audit](evidence/q031-staged-20261223/closeout-audit.md) records that comparison. Backup payloads remain private, no restore was performed, and I approved the December 23 tests without a fresh VM backup or checkpoint. I use text rather than screenshots of private backup content.
+I backed up the two default policies and took a system-state backup of the domain controller. I did not run a restore. The backup files are private.
 
 ## Phase 3 - Create Domain Account Policy GPO
 
-I linked a custom account policy at the domain root, at order 1, rather than editing the defaults. I kept the existing 14-character minimum, complexity, history of 24 and five-attempt threshold with 30-minute duration and observation. The [account policy export](evidence/q031-staged-20261223/gpo-reports/P05-Domain-AccountPolicy.xml) and [closeout](project-closeout.md) preserve the original 15-minute difference as an accepted stronger existing value.
-
-### Account policy proof
-
-<p><strong>Proof:</strong> The existing screenshot illustrates the custom account policy settings.</p>
+I linked my own account policy instead of editing the default: 14-character complex passwords, 24 remembered, lockout after 5 tries for 30 minutes ([export](evidence/q031-staged-20261223/gpo-reports/P05-Domain-AccountPolicy.xml)).
 
 <img src="evidence/screenshots/p05-phase3-account-policy.png" alt="Custom account policy settings" width="900">
 
 ## Phase 4 - Create Server Audit Policy GPO
 
-I used Advanced Audit Policy Configuration and verified process creation on the staged server. My first design disabled unlisted categories, so I corrected it to include baseline categories, then added File Share, Removable Storage and Sensitive Privilege Use with AuditPlus. [Server staged evidence](evidence/q031-plus-20261223/record.md) and [test-server receipt](evidence/q031-plus-20261223/srv-3-production.txt) show the additions, not full original category coverage.
+My first design accidentally switched off categories I had not listed, so I corrected it. I linked a baseline and an add-on (AuditPlus). Later I tested [six more categories](phase4-server-audit-draft.md) on the test server: four produced an event, two did not or could not be tested, and none of the six is linked in production.
 
-### Audit policy proof
-
-<p><strong>Proof:</strong> This screenshot shows the authored baseline, not every category or every production endpoint.</p>
+<img src="evidence/screenshots/p05-phase4-server-audit-policy.png" alt="Server audit policy settings report" width="900">
 
 <img src="evidence/screenshots/p05-phase4-server-audit-plus-policy.png" alt="Server AuditPlus settings report" width="900">
 
 ## Phase 5 - Create Firewall Baseline GPO
 
-I set all profiles to enabled with inbound block and dropped-packet logging, retaining local rules to avoid unplanned management lockout. The [server log](evidence/q031-staged-20261223/srv-1-firewall-log.txt) records the blocked TCP probe. Source-restricted RDP and a client block test remain outside the proven scope.
-
-### Firewall policy proof
-
-<p><strong>Proof:</strong> This screenshot shows the firewall policy settings; actual server block evidence is the linked log.</p>
+The firewall is on for all profiles, blocks incoming connections and logs what it drops. Workstations wrote no log at first because a folder was missing; `P05-WS-FirewallLogFolder` [fixed that](evidence/q031-batch-20261224/record.md#firewall-log-fix). On one real PC, `P05-WS-RdpSource` limits Remote Desktop to my management computers. Member servers have no such limit, and any Tailscale device routed through Proxmox can reach the sign-in screen.
 
 <img src="evidence/screenshots/p05-phase5-firewall-policy.png" alt="Workstation firewall policy settings" width="900">
 
 ## Phase 6 - Create Workstation Restriction GPOs
 
-I verified the 600-second inactivity setting, sign-in notice and addition of the workstation-administration group, without removing existing members. I built and staged a removable-storage block, observed the deny values, then removed the staging link and observed the values absent. The [USB test](evidence/q031-plus-20261223/record.md) did not use a real device; I did not prove a timed lock or remove unauthorized administrators, and USB is not linked.
-
-### Workstation policy proof
-
-<p><strong>Proof:</strong> This screenshot shows configured session settings; a timed lock was not observed.</p>
+The screen lock and sign-in notice are linked. The USB block and admin cleanup were proven on the real PC (pictures above) and then unlinked. Not tested: phones, cameras, discs and a USB audit event.
 
 <img src="evidence/screenshots/p05-phase6-session-security-policy.png" alt="Session security settings report" width="900">
 
-### USB policy proof
-
-<p><strong>Proof:</strong> This screenshot shows authored USB settings, not a physically rejected device.</p>
-
 <img src="evidence/screenshots/p05-phase6-usb-block-policy.png" alt="USB block settings report" width="900">
+
+<img src="evidence/screenshots/p05-phase6-local-admins-policy.png" alt="Local administrators settings report" width="900">
 
 ## Phase 7 - Create Tier0 Logon Restriction GPO
 
-I added the Tier 0 group to both local and Remote Desktop deny rights while preserving the observed Guest entry. The [export](evidence/q031-staged-20261223/gpo-reports/P05-WS-Tier0LogonDeny.xml) and [client report](evidence/q031-staged-20261223/ws-2-applied.txt) show those settings, not an actual refused logon. The behavioral test requires a controlled non-production identity and recovery route.
-
-### Deny-right proof
-
-<p><strong>Proof:</strong> This screenshot shows the configured deny rights rather than a refused sign-in.</p>
+The most powerful accounts are denied both local and Remote Desktop sign-in on workstations. A throwaway member of the group was refused both ways (pictures above).
 
 <img src="evidence/screenshots/p05-phase7-tier0-deny-policy.png" alt="Tier 0 deny rights settings report" width="900">
 
 ## Phase 8 - Stage and Test
 
-I compared the before, applied and rollback results on both isolated test targets. The [original staged record](evidence/q031-staged-20261223/record.md) proves the captured settings, but the first client baseline contained only nine audit subcategories and no untouched control was used. I cannot independently reproduce an exact full first-era server comparison from the retained reports either. The later [AuditPlus server before](evidence/q031-plus-20261223/srv-0-before.txt) and [rollback](evidence/q031-plus-20261223/srv-2-rollback.txt) match exactly; that is narrower proof, not retroactive proof of every earlier result.
+On the two test machines I captured settings with the policies, removed them, captured again and put them back. The restored settings were identical ([record](evidence/q031-p8-20261224/record.md)). Two things stay behind after removal: the workstation admin group and the firewall log folder.
 
-### Staged sign-in proof
+The earlier test-client screenshots, with the notice applied and after rollback:
 
-<p><strong>Proof:</strong> The notice screenshot illustrates the staged settings; the Phase 9 copy has identical bytes and is not independent proof.</p>
+<img src="evidence/screenshots/p05-phase8-client-logon-notice-applied.png" alt="Test client sign-in notice" width="900">
 
-<img src="evidence/screenshots/p05-phase8-client-logon-notice-applied.png" alt="Stage test client sign-in notice" width="900">
+<img src="evidence/screenshots/p05-phase8-client-signin-after-rollback.png" alt="Test client sign-in screen after rollback" width="900">
 
 ## Phase 9 - Link to Production OUs
 
-I linked eight policies first, then the two AuditPlus policies at order 1 on their respective parent OUs. The [final link and cleanup record](evidence/q031-plus-20261223/final-state-production.txt) and [final re-audit](project-closeout.md#final-read-only-verification) document ten custom links, USB unlinked and both test VMs off. I separately fixed a stale DC01 route and DNS records during the project under an approved change; the [diagnosis and evidence](../../docs/dc01-vlan40-route-diagnosis-20261223.md) retain that history. Only the test endpoints' receipt is evidenced, and the identical notice image is not counted as an additional screenshot. The configuration readback is the meaningful evidence here.
+The policies are linked to the real folders and a real Windows 11 PC received them. No real Windows member server exists yet, so the server half is Deferred. This older test-client image is identical to the Phase 8 one and is not separate proof.
+
+<img src="evidence/screenshots/p05-phase9-client-logon-notice-production.png" alt="Test client notice after production linking" width="900">
 
 ## Phase 10 - Verify with gpresult
 
-I retained actual text results for both test endpoints and the PDC, plus [server HTML](evidence/q031-staged-20261223/srv-6-gpresult.html) and [client HTML after rollback](evidence/q031-plus-20261223/ws-3-gpresult-after-rollback.html). The [test server](evidence/q031-plus-20261223/srv-3-production.txt) and [test client](evidence/q031-plus-20261223/ws-4-production.txt) received AuditPlus through the production-parent link arrangement. Later on December 24, a [real Windows 11 PC](evidence/q031-real-pc-20261224/record.md) received the workstation policies and the [DC02 check](evidence/q031-batch-20261224/dc02-check.txt) was saved. I accepted the phase as Complete without a real member server or per-setting readback.
+`gpresult` lists which policies a computer received. I saved it for the real PC ([output](evidence/q031-real-pc-20261224/gpresult-computer.txt)), the test machines and the second domain controller ([check](evidence/q031-batch-20261224/dc02-check.txt)). I did not read back every setting on the real PC.
 
-### Resultant policy proof
+<img src="evidence/screenshots/p05-phase10-server-gpresult-html.png" alt="Test server Group Policy result" width="900">
 
-<p><strong>Proof:</strong> This screenshot illustrates the test server's HTML Group Policy result.</p>
-
-<img src="evidence/screenshots/p05-phase10-server-gpresult-html.png" alt="Server HTML Group Policy result" width="900">
+<img src="evidence/screenshots/p05-phase10-client-gpresult-html.png" alt="Test client Group Policy result" width="900">
 
 ## Phase 11 - Document + Push
 
-I kept the [staged exports](evidence/q031-staged-20261223/gpo-reports/), the [plus exports](evidence/q031-plus-20261223/gpo-reports/), the [authoring](scripts/New-P05StagedPolicies.ps1) and [state capture](scripts/Get-P05EffectiveState.ps1) scripts, and the [accepted closeout](project-closeout.md). I used the independent re-audit to correct claims and document exceptions rather than changing the lab again. Documentation-only work is evidenced by the content and publication records.
+The [exports](evidence/q031-staged-20261223/gpo-reports/), [add-on exports](evidence/q031-plus-20261223/gpo-reports/) and scripts ([authoring](scripts/New-P05StagedPolicies.ps1), [state capture](scripts/Get-P05EffectiveState.ps1), [log folder](scripts/Set-FirewallLogFolder.ps1)) are kept here with the [closeout](project-closeout.md).
 
-## What I Proved
+## Test Boundary
 
-- Ten links and the intended DC01 policy configuration, including unchanged default policies, were verified in the final read-only review.
-- Staged application and captured rollback behavior, plus later exact AuditPlus server rollback, are retained. The original full rollback and behavioral negative tests are not universal proof.
-- Test server and test client received the AuditPlus policies; USB remains isolated and unlinked. The latest test-state and cleanup checks are in the closeout.
-- Initial audit design and route/DNS failures were identified and corrected. A real workstation and DC02 were checked later on December 24; a real member server was not.
+The test machines ran Windows Server 2022 and Windows 10. The real PC ran Windows 11. One real PC is not every computer.
 
 ## Technical Evidence
 
 | Evidence | What it supports |
 |---|---|
-| [Accepted closeout](project-closeout.md) | Owner decision, final re-audit, limits and revival triggers |
-| [Initial staged run](evidence/q031-staged-20261223/record.md) | Before, applied, fault, rollback and original eight links |
-| [Plus staged and production-link test](evidence/q031-plus-20261223/record.md) | New audit policies, isolated USB test, two added links |
-| [Independent audit and follow-up](evidence/q031-staged-20261223/closeout-audit.md) | Comparison with original scope; supersession and remaining limits |
-| [DC01 route and DNS fix](../../docs/dc01-vlan40-route-diagnosis-20261223.md) | Separately approved operational repair |
+| [Closeout](project-closeout.md) | Decisions, limits and what is left |
+| [Real PC record](evidence/q031-real-pc-20261224/record.md) | Every real-PC test |
+| [Follow-up test batch](evidence/q031-batch-20261224/record.md) | Full auditing, blocking, admin removal, rollback, DC02 |
+| [Six more audit categories](phase4-server-audit-draft.md) | Server audit test |
+| [Remove and restore](evidence/q031-p8-20261224/record.md) | Phase 8 |
+| [First staged run](evidence/q031-staged-20261223/record.md) and [add-on run](evidence/q031-plus-20261223/record.md) | Original testing and linking |
+| [Independent audit](evidence/q031-staged-20261223/closeout-audit.md) | Why the first closeout was corrected |
+| [DC01 route and DNS fix](../../docs/dc01-vlan40-route-diagnosis-20261223.md) | A separately approved repair |
+
+## Undoing It
+
+Capture current links and settings first and get a change approval. There are twelve custom links, including `P05-WS-FirewallLogFolder` and `P05-WS-RdpSource`. Unlink only the custom policies, never the default ones. Some things stay behind and must be undone by hand. See the [rollback boundary](project-closeout.md#rollback-and-revival).
 
 ## How We Worked Together
 
 ### My Input And How I Helped
 
-I approved the scoped live work, production links and later the reduced-scope closeout on December 24 at 10:26 a.m. Mountain. I accepted the documented untested requirements as deferred, not as completed tests.
+I approved each live change, ran the real-PC steps, took the screenshots and decided which phases to accept.
 
 ### What Codex Did And How
 
-Codex developed and reviewed the implementation and evidence plan, independently checked the closeout against the original requirements and checked live read-only state. The [audit and closeout](evidence/q031-staged-20261223/closeout-audit.md) record the evidence limits, including the earlier misleading status.
+Codex planned and reviewed the first implementation and independently checked the first closeout against the original requirements.
 
 ### What Claude Did And How
 
-Claude Code operated the staged live work, corrected the first audit design, applied the approved production links and documented the resulting evidence. The [test records](evidence/q031-staged-20261223/record.md) and [follow-up](evidence/q031-plus-20261223/record.md) retain the results.
+Claude Code ran the staged work, fixed the audit design and the firewall log, built the follow-up tests, guided me on the real PC and wrote up the results.
 
 ### How We Communicated And Completed The Project
 
-I gave explicit approvals for the live windows and the final decision in chat. The agents reconciled the technical records with the independent verification and published the accepted documentation. No successor work was authorized by that reconciliation.
+I gave approvals in chat. Results and corrections were recorded in the evidence linked above.
 
 ### Pushback And How We Resolved It
 
-The independent review found that several original requirements had been narrowed and should not be labeled Complete. I accepted the known reduced scope after reviewing the corrections and requested closure. I preserved those gaps with named revival triggers rather than silently declaring them tested.
-
-## Reproduce Or Re-Verify
-
-Use an authorized domain-reader context. Read-only checks include `Get-GPO -All`, `Get-GPInheritance` for the domain root and server/workstation OUs, `Get-ADDefaultDomainPasswordPolicy`, and `Get-GPOReport -ReportType Xml`. On an already authorized eligible test endpoint, the retained reports use `gpresult /r /scope computer` and `auditpol /get /category:*`. Do not start an off VM, force policy refresh, alter user rights or unlink GPOs under this read-only path. Use the [current rollback boundary](project-closeout.md#rollback-and-revival) and obtain a separate change-window approval before any mutation.
+A review found the first "Complete" label overstated the testing. I accepted it, kept the gaps visible and later tested most of them.
 
 ## What Happens Next
 
-I closed Q031 with accepted deferrals. Q032 - File Server, NTFS, and Access Governance is the immediate planned successor in the [authoritative queue](https://github.com/vushueh/family-projects-ai-playbook/blob/main/docs/homelab-goals.yaml). This handoff does not start or authorize Q032.
+Revisit Phase 9 when a real Windows member server joins the domain. Q032 - File Server, NTFS, and Access Governance is next in the [queue](https://github.com/vushueh/family-projects-ai-playbook/blob/main/docs/homelab-goals.yaml); this does not start it.

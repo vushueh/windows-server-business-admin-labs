@@ -99,7 +99,7 @@ across all family repositories.
 | Q007 | [DNS failure-triage simulation](projects/project-03-dns-engineering/q007-dns-failure-triage-simulation/) | Project 03 reusable break/fix proof | ✅ Complete — isolated wrong-record fault, repair, repeated retest, NXDOMAIN, cleanup, and Windows runbook passed on 2026-07-15 |
 | Q011 | [Isolated RHEL 10.2 baseline on Hyper-V](projects/project-08-hyperv-operations/q011-isolated-rhel-baseline/) | Historical Project 08 platform proof; canonical Linux record moved to [`enterprise-linux-administration-labs`](https://github.com/vushueh/enterprise-linux-administration-labs/tree/main/projects/q011-isolated-rhel-baseline) (private until publication review) | ✅ Complete — this public mirror is frozen pending the new repository's publication gate |
 | Q012 | [RHEL systemd break-fix lab](https://github.com/vushueh/enterprise-linux-administration-labs/tree/main/projects/q012-systemd-breakfix-lab) (private until publication review) | Linux portfolio project using the Windows-owned Hyper-V boundary | ✅ Complete — clone, fault, repair, checkpoint restore, merge, and final platform isolation verified on 2026-07-22 |
-| Q031 | [Group Policy Security Baselines](projects/project-05-gpo-security-baselines/) | P05 | ✅ Complete with accepted deferrals; original untested scope retained |
+| Q031 | [Group Policy Security Baselines](projects/project-05-gpo-security-baselines/) | P05 | ✅ Complete with accepted deferrals: 10 of 11 phases; server half of Phase 9 waits for a real member server |
 
 ### Additional Windows Simulations And Capstone
 
@@ -118,7 +118,7 @@ across all family repositories.
 | [02](projects/project-02-ad-architecture/) | **Active Directory Architecture** | Managed OUs, delegated admin, AGDLP groups, replica DC | Completed before the forced queue | ✅ Complete — 2026-07-03 |
 | [03](projects/project-03-dns-engineering/) | **AD DNS and Name Resolution Engineering** | AD-integrated DNS, Route10 `localdomain` forwarding, split DNS, secondary DNS | Q007 follow-on simulation | ✅ Core project complete — 2026-07-03 |
 | [04](projects/project-04-dhcp-ipam/) | **DHCP/IPAM Integration and Windows Client Validation** | Route10/OPNsense DHCP authority, AD DNS client validation, Hyper-V addressing | Completed before the forced queue | ✅ Complete — 2026-07-03 |
-| [05](projects/project-05-gpo-security-baselines/) | **Group Policy Security Baselines** | Firewall GPO, audit policy, DefaultInboundAction | Q031 | ✅ Complete with accepted deferrals — 2026-12-24 ([closeout](projects/project-05-gpo-security-baselines/project-closeout.md)) |
+| [05](projects/project-05-gpo-security-baselines/) | **Group Policy Security Baselines** | Firewall GPO, audit policy, DefaultInboundAction | Q031 | ✅ Complete — 2026-12-24; Phase 9 server half deferred ([closeout](projects/project-05-gpo-security-baselines/project-closeout.md)) |
 | [06](projects/project-06-file-server-access-governance/) | **File Server, NTFS, and Access Governance** | Dept shares, AGDLP, auditing | Q032 | ⬜ Planned |
 | [07](projects/project-07-windows-client-lifecycle/) | **Windows Client Lifecycle** | Domain join, RSAT, workstation hardening | Q033 | ⬜ Planned |
 | [08](projects/project-08-hyperv-operations/) | **Hyper-V Operations** | VM inventory, RDS farm migration, virtual switch, backup; retains the historical Hyper-V platform record for [Q011](projects/project-08-hyperv-operations/q011-isolated-rhel-baseline/) | Q034 plus early Q011 execution proof | 🟡 Q011 complete and migrated to the Linux portfolio; full P08 still planned |

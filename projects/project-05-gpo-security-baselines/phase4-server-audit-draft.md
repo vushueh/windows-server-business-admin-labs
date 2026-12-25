@@ -1,10 +1,12 @@
-# Phase 4: member server audit list (draft)
+# Phase 4: member server audit list
+
+**In short:** six extra things a server could record. Four were seen working on the test server. None is linked in production. I accepted Phase 4 with those gaps.
 
 **Status:** tested on the test server December 24, 2026, then removed. Not linked in production.
 
 Scope: an ordinary member server with no file, web or database role. "Today" is from the [test server capture](evidence/q031-batch-20261224/srv-0-control-before.txt).
 
-## Proposed additions
+## The six additions (as planned before the test)
 
 | Subcategory | Today | Proposed | What it records | Test |
 | --- | --- | --- | --- | --- |
