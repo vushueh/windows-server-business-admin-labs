@@ -37,7 +37,7 @@ I used a Windows Server 2022 evaluation member server and a Windows 10 evaluatio
 | 6 | Create Workstation Restriction GPOs | Complete (December 24, 2026, owner-accepted) | Screen lock, USB stick refusal and named-administrator removal proven on a real PC. Gaps are in the closeout. |
 | 7 | Create Tier0 Logon Restriction GPO | Complete (December 24, 2026, owner-accepted) | A throwaway high-privilege account was refused at a real PC and over Remote Desktop. |
 | 8 | Stage and Test | Complete (December 24, 2026, owner-accepted) | Remove-and-restore test on both test machines; restored settings identical. Limits are in the closeout. |
-| 9 | Link to Production OUs | Deferred - production endpoint receipt approved and endpoints online | Confirm actual effective policy on named production computers without forcing broad refresh. |
+| 9 | Link to Production OUs | Deferred - a real Windows member server joins the domain | PC half done: a real Windows 11 PC received the policies. Remaining: confirm the server policies apply on a real member server. |
 | 10 | Verify with gpresult | Complete (December 24, 2026, owner-accepted) | Real workstation `gpresult` and saved DC02 check. No real member server or per-setting readback was checked. |
 | 11 | Document + Push | Complete | Evidence, exports, two scripts, qualified closeout and navigation; publication tracked by GitHub. |
 
