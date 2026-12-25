@@ -1,0 +1,25 @@
+PS> gpresult /scope computer /r   (administrator window, DESKTOP-QVM6OQN, 12/24/2026 5:59 PM; group list omitted)
+
+OS Configuration:            Member Workstation
+OS Version:                  10.0.22000
+
+COMPUTER SETTINGS
+    Last time Group Policy was applied: 12/24/2026 at 5:54:06 PM
+    Group Policy was applied from:      WIN-PRQD8TJG04M.Chongong.local
+    Domain Name:                        CHONGONG
+
+    Applied Group Policy Objects
+        P05-WS-AuditPlus
+        P05-WS-Audit
+        P05-WS-Firewall
+        P05-WS-SessionSecurity
+        P05-WS-LocalAdministrators
+        P05-WS-Tier0LogonDeny
+        P05-WS-FirewallLogFolder
+        P05-Domain-AccountPolicy
+        Default Domain Policy
+
+    Filtered out
+        Local Group Policy: Not Applied (Empty)
+
+Separate check on the same PC:  Test-Path ...\LogFiles\Firewall\pfirewall.log  ->  True
