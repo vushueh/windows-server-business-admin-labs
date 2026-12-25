@@ -1,6 +1,6 @@
 # Phase 4: member server audit list (draft)
 
-**Status:** draft awaiting my approval (December 24, 2026). Nothing has been changed.
+**Status:** tested on the test server December 24, 2026, then removed. Not linked in production.
 
 Scope: an ordinary member server with no file, web or database role. "Today" is from the [test server capture](evidence/q031-batch-20261224/srv-0-control-before.txt).
 
@@ -35,3 +35,18 @@ Not proposed: recording command lines with process creation, because command lin
 4. Unlink and confirm the settings match the "before" capture.
 
 Production linking is a separate decision.
+
+## Results
+
+I approved testing this list. `P05-Test-SrvAudit` was linked only to the server test OU ([output](evidence/q031-p4-20261224/test-output.txt)). Each action was run before and after linking.
+
+| Subcategory | Setting applied | Event without the policy | Event with it |
+| --- | --- | --- | --- |
+| Security System Extension | Yes | None | 4697 |
+| Other Object Access Events | Yes | None | 4698 |
+| MPSSVC Rule-Level Policy Change | Yes | None | 4946 |
+| Authorization Policy Change | Yes | None | 4704 |
+| Plug and Play Events | Yes | None | **None**: attaching a virtual disk logged no 6416 |
+| Other Logon/Logoff Events | Yes | Not tested | Not tested: needs a signed-in desktop session |
+
+After unlinking, all 59 subcategory settings matched the "before" capture ([before](evidence/q031-p4-20261224/audit-before.txt), [applied](evidence/q031-p4-20261224/audit-applied.txt), [after](evidence/q031-p4-20261224/audit-after.txt)). A failed password sign-in was not tested. The test server is off again.
