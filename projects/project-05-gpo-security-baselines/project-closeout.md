@@ -53,6 +53,8 @@ After closeout I approved a [test-computer-only batch](evidence/q031-batch-20261
 
 **Refused Remote Desktop sign-in, later the same day:** the same throwaway account was [refused over Remote Desktop](evidence/q031-real-pc-20261224/record.md#refused-remote-desktop-sign-in-phase-7-remote-part) although it was in the PC's Remote Desktop Users group.
 
+**Remote Desktop restriction, later the same day:** `P05-WS-RdpSource` was [linked for the one real PC and tested](evidence/q031-real-pc-20261224/record.md#remote-desktop-source-restriction-phase-5-one-part) with a refused and an allowed source. A rollback must include it.
+
 ## Rollback and revival
 
 I retained the historical eight-link procedure for the first deployment and the separate two-link AuditPlus procedure. They together account for ten custom active links. If a new change window later requires rollback, first capture exact current links/order, GPO settings, target membership and complete effective audit/user-right/firewall/registry baseline per approved endpoint; use backups and a verified recovery path. Explicitly identify all ten custom links (or the intended subset) and preserve the two default policies and their intended links/order. Unlink only the approved custom policy scope, not the default GPOs. Audit settings, security group membership and user rights can persist after unlinking; restore exact captured differences per target rather than applying generic Windows defaults or blindly removing a pre-existing group. Verify allowed and denied behavior, RSoP and effective settings and retain before, applied and restored evidence. The USB policy has no active link to remove. This is a rollback planning boundary, not an executed recovery or permission to perform one.
