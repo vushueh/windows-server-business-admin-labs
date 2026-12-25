@@ -32,7 +32,7 @@ I used a Windows Server 2022 evaluation member server and a Windows 10 evaluatio
 | 1 | Audit Current GPO State | Complete | Historical two-DC audit and final DC01 readback. |
 | 2 | GPO Backup | Complete | Default-policy backup comparisons and November 1 system-state catalog; no restore test. |
 | 3 | Create Domain Account Policy GPO | Complete | Root order 1; retained 30-minute duration/observation instead of original 15. |
-| 4 | Create Server Audit Policy GPO | Deferred - broader category coverage approved | Approve a revised per-role policy matrix; capture each target's existing audit settings; stage and prove remaining categories and negative cases. |
+| 4 | Create Server Audit Policy GPO | Complete (December 24, 2026, owner-accepted) | Baseline and AuditPlus linked; six further categories tested on the test server, four with event proof. Gaps are in the closeout. |
 | 5 | Create Firewall Baseline GPO | Complete (December 24, 2026, owner-accepted) | Client inbound blocking, drop log fixed, and Remote Desktop limited to management computers on one real PC. Gaps are in the closeout. |
 | 6 | Create Workstation Restriction GPOs | Complete (December 24, 2026, owner-accepted) | Screen lock, USB stick refusal and named-administrator removal proven on a real PC. Gaps are in the closeout. |
 | 7 | Create Tier0 Logon Restriction GPO | Complete (December 24, 2026, owner-accepted) | A throwaway high-privilege account was refused at a real PC and over Remote Desktop. |
@@ -41,7 +41,7 @@ I used a Windows Server 2022 evaluation member server and a Windows 10 evaluatio
 | 10 | Verify with gpresult | Complete (December 24, 2026, owner-accepted) | Real workstation `gpresult` and saved DC02 check. No real member server or per-setting readback was checked. |
 | 11 | Document + Push | Complete | Evidence, exports, two scripts, qualified closeout and navigation; publication tracked by GitHub. |
 
-Phases 4, 8 and 9 retain their successful partial results; the remaining original work is deferred under my December 24 decision. The original negative-test and proven-rollback completion gate is not represented as passed.
+Phases 8 and 9 retain their successful partial results; the remaining original work is deferred under my December 24 decision. The original negative-test and proven-rollback completion gate is not represented as passed.
 
 **Later on December 24:** a [test-computer-only batch](evidence/q031-batch-20261224/record.md) closed some deferred tests (full auditing, client blocking, named-admin removal, batch rollback, DC02 check) and found that the client writes no firewall drop log. A [firewall log folder fix](evidence/q031-batch-20261224/record.md#firewall-log-fix) was then tested and linked to the Workstations OU as `P05-WS-FirewallLogFolder`, making eleven custom links. Phase statuses were unchanged by that batch.
 
