@@ -18,7 +18,7 @@ I disconnected the remote session, with "lock after session end" unticked, and l
 
 ## USB block (Phase 6, one part)
 
-I linked `P05-WS-UsbBlock` to the Workstations OU, filtered so only this PC could apply it, ran `gpupdate /force`, restarted and plugged in a real USB stick. Opening it was refused. I then unlinked the policy and restored its original filter.
+I linked `P05-WS-UsbBlock` to the Workstations OU, filtered so only this PC could apply it, ran `gpupdate /force`, restarted and plugged in a real USB stick. Opening it was refused. I then unlinked the policy and restored its original filter. After a policy update and restart, the stick opened again (my observation, no screenshot).
 
 <img src="../screenshots/p05-phase6-real-pc-usb-denied.png" alt="D drive is not accessible, access is denied" width="702">
 
