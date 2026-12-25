@@ -9,3 +9,9 @@ I restarted a physical Windows 11 domain PC twice over remote control and ran `g
 The firewall log existed. It was not checked before the fix, so this does not show that the fix created it.
 
 Not shown: the effective value of each setting, a before-and-after comparison on this PC, or receipt on a real member server.
+
+## Screen lock (Phase 6, one part)
+
+I disconnected the remote session, with "lock after session end" unticked, and left the PC alone. It showed the lock screen. `InactivityTimeoutSecs` read `600` on the PC. I did not time the moment it locked.
+
+<img src="../screenshots/p05-phase6-real-pc-lock-screen.png" alt="Lock screen showing 6:19, Thursday December 24" width="900">
