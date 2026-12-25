@@ -45,6 +45,8 @@ Phases 4–10 retain their successful partial results; the remaining original wo
 
 **Later on December 24:** a [test-computer-only batch](evidence/q031-batch-20261224/record.md) closed some deferred tests (full auditing, client blocking, named-admin removal, batch rollback, DC02 check) and found that the client writes no firewall drop log. A [firewall log folder fix](evidence/q031-batch-20261224/record.md#firewall-log-fix) was then tested and linked to the Workstations OU as `P05-WS-FirewallLogFolder`, making eleven custom links. Phase statuses are unchanged.
 
+**Real computer:** a physical Windows 11 PC [received the workstation policies](evidence/q031-real-pc-20261224/record.md).
+
 ## Phase 1 - Audit Current GPO State
 
 I audited existing policies, their links, permissions, inheritance and account settings before authoring anything. The historical audit covered 19 OUs and the two original policies; the [read-only re-audit](project-closeout.md#final-read-only-verification) confirms the latest DC01 state and explains the DC02 verification limit. I retained sanitized text as the audit proof because it is the meaningful configuration evidence.
