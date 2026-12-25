@@ -23,3 +23,19 @@ I linked `P05-WS-UsbBlock` to the Workstations OU, filtered so only this PC coul
 <img src="../screenshots/p05-phase6-real-pc-usb-denied.png" alt="D drive is not accessible, access is denied" width="702">
 
 Not checked: an audit event for the block, a phone or camera, and writing to the stick.
+
+## Administrator removal (Phase 6, one part)
+
+I added the disabled test account `q031-learner` to the PC's local Administrators. In Group Policy Management I filtered `P05-Test-AdminCleanup` to this PC only and linked it to Workstations.
+
+<img src="../screenshots/p05-phase6-real-pc-admin-cleanup-linked.png" alt="Test policy linked to Workstations and filtered to one PC" width="900">
+
+After `gpupdate /force` the test account was gone and the four other members remained (`Administrator`, `Chongong`, `Domain Admins`, `GG-WorkstationAdmins`).
+
+<img src="../screenshots/p05-phase6-real-pc-admin-removed.png" alt="Administrators list before and after the policy update" width="900">
+
+I then deleted the link and restored the filter to Authenticated Users. A read-only check from DC01 confirmed no link, the original filter and the test account still disabled.
+
+<img src="../screenshots/p05-phase6-real-pc-admin-cleanup-unlinked.png" alt="No links and Authenticated Users in security filtering" width="900">
+
+This removes one named account only. It does not remove unknown accounts.
