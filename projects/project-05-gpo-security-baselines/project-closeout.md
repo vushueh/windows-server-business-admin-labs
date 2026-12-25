@@ -12,7 +12,7 @@
 | 3 Create Domain Account Policy GPO | Complete: root order 1, password length 14, complexity on, history 24, lockout 5, duration/observation 30 minutes. | Original 15-minute duration/observation intentionally superseded by acceptance of the existing stronger 30-minute values. |
 | 4 Create Server Audit Policy GPO | Deferred: baseline and AuditPlus application and event evidence retained. | Before extending categories, approve a per-role success/failure matrix and capture full existing production-specific audit state; stage and prove the missing categories, including broader Object Access and Privilege Use, with negative case and exact rollback. |
 | 5 Create Firewall Baseline GPO | Deferred: default inbound block, local rule merge, server dropped-packet evidence. | Before claiming source-only management hardening, approve RDP source/Tailscale restriction and an eligible test client; prove allowed management, denied client probe and recovery. |
-| 6 Create Workstation Restriction GPOs | Deferred: configured 600-second timeout, notice, group addition; USB policy built and settings-only staged trial completed. | Approve a qualified test client and authorized administrator membership matrix; prove timed lock, removal of unauthorized local administrators without breaking recovery, and physical removable-device block/event; assess uncovered media classes. Separate approval to link USB, currently unlinked. |
+| 6 Create Workstation Restriction GPOs | Complete, accepted by me later on December 24: [screen lock, USB refusal and administrator removal on a real PC](evidence/q031-real-pc-20261224/record.md). Approved workstation administrators: `Administrator`, `Chongong`, `Domain Admins`, `GG-WorkstationAdmins`. | Accepted gaps: removal is of a named account only and its policy is not linked; no USB audit event; phones, cameras and optical media not tested; USB block not linked. |
 | 7 Create Tier0 Logon Restriction GPO | Deferred: effective local and RDP deny settings on the test client. | Approve controlled test identity, recovery path and positive/negative login exercise; verify both local and RDP denial, then restore evidence. Production-specific existing deny-right holders were not captured universally. |
 | 8 Stage and Test | Deferred: staged before/applied/partial rollback reports; later Plus server exact full before/rollback text equality. | Before declaring full original rollback, qualify the intended Windows 11 client or accept a representative replacement for the new test, capture complete baselines plus an untouched control, execute the deferred negative cases, and verify exact recovery. |
 | 9 Link to Production OUs | Deferred: ten production-parent/domain links and receipt on both test endpoints. | When approved production endpoints are online, capture actual computer receipt/effective settings for both roles without forcing broad refresh; compare pre-existing per-target policy. |
@@ -43,9 +43,9 @@ After closeout I approved a [test-computer-only batch](evidence/q031-batch-20261
 
 **Real computer, later the same day:** a physical Windows 11 PC [received all eight workstation-applicable policies](evidence/q031-real-pc-20261224/record.md). This replaces "no real production computer was checked" above. Effective values and a real member server remain unchecked.
 
-**Screen lock, later the same day:** the real PC [locked after being left idle](evidence/q031-real-pc-20261224/record.md#screen-lock-phase-6-one-part), with the 600-second value in place. Phase 6 stays Deferred for administrator removal and the USB block.
+**Screen lock, later the same day:** the real PC [locked after being left idle](evidence/q031-real-pc-20261224/record.md#screen-lock-phase-6-one-part), with the 600-second value in place. Phase 6 was still waiting on administrator removal and the USB block at that point.
 
-**USB block, later the same day:** a real stick was [refused on the real PC](evidence/q031-real-pc-20261224/record.md#usb-block-phase-6-one-part) with the policy filtered to that PC only. It is unlinked again. Phase 6 stays Deferred for administrator removal.
+**USB block, later the same day:** a real stick was [refused on the real PC](evidence/q031-real-pc-20261224/record.md#usb-block-phase-6-one-part) with the policy filtered to that PC only. It is unlinked again. Phase 6 was still waiting on administrator removal at that point.
 
 **Administrator removal, later the same day:** a planted test account was [removed on the real PC](evidence/q031-real-pc-20261224/record.md#administrator-removal-phase-6-one-part) and the other four members stayed. The test policy is unlinked again.
 
@@ -69,7 +69,7 @@ I retained the historical eight-link procedure for the first deployment and the 
 
 | Item | Owner and location |
 |---|---|
-| Remaining original Phase 4–9 tests and prerequisites | Leonel; scope and triggers in this closeout, not an active task |
+| Remaining original Phase 4, 5 and 7–9 tests and prerequisites | Leonel; scope and triggers in this closeout, not an active task |
 | Windows 11 qualification / temporary test guest recovery history | Leonel and future authorized Windows-client operator; preserved local historical records, no change to the old VM |
 | Replica DC02 comparison limitation | Closed December 24 by the saved DC02 check |
 | Actual production endpoint receipt, baseline preservation and rollback | Leonel; future endpoint-specific validation under Phase 8–10 triggers |
