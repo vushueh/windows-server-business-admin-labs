@@ -1,0 +1,84 @@
+# Run 1
+srv state=Running ip=192.168.40.143 acl=37
+gpupdate done
+before lines=59
+=== before events
+right add=0 remove=0
+event4697=0
+event4698=0
+event4946=0
+event4704=0
+event6416=0
+disk attached and removed; left=False
+event6416_last3min=0
+linked
+
+gpupdate done
+--- changed by policy
+6c6
+< Authorization Policy Change=No Auditing
+---
+> Authorization Policy Change=Success
+34c34
+< MPSSVC Rule-Level Policy Change=No Auditing
+---
+> MPSSVC Rule-Level Policy Change=Success and Failure
+39,40c39,40
+< Other Logon/Logoff Events=No Auditing
+< Other Object Access Events=No Auditing
+---
+> Other Logon/Logoff Events=Success and Failure
+> Other Object Access Events=Success and Failure
+44c44
+< Plug and Play Events=No Auditing
+---
+> Plug and Play Events=Success
+53c53
+< Security System Extension=No Auditing
+---
+> Security System Extension=Success and Failure
+=== applied events
+right add=0 remove=0
+event4697=1
+event4698=1
+event4946=1
+event4704=0
+event6416=0
+disk attached and removed; left=False
+event6416_last3min=0
+--- failed sign-in (unknown user, no password)
+q031-nouser@192.168.40.143: Permission denied (publickey).
+event4625_recent=0
+linked=False
+
+gpupdate done
+--- difference before vs after unlink
+identical
+=== off
+server=Off switch= acl=8 task=0
+
+[exited with code 0]
+
+# Run 2 (privilege right and longer device window)
+srv state=Running ip=192.168.40.143 acl=37
+gpupdate done
+=== before
+right add=0 remove=0
+event4704=0
+disk attached and removed; left=False
+event6416_last5min=0
+linked
+
+gpupdate done
+=== applied
+right add=0 remove=0
+event4704=1
+disk attached and removed; left=False
+event6416_last5min=0
+linked=False
+
+gpupdate done
+rollback identical (59 lines)
+server=Off switch= acl=8 task=0
+
+[exited with code 0]
