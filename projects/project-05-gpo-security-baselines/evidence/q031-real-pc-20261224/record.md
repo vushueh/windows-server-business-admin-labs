@@ -54,7 +54,7 @@ Remote Desktop was already on for the real PC (and stays on). I added `t0-test` 
 
 <img src="../screenshots/p05-phase7-real-pc-rdp-refused.png" alt="Remote Desktop sign-in refused for lack of the right" width="900">
 
-The group listing showed `CHONGONG\t0-test` before the cleanup and no members after it. My own account still worked on the PC. The test account still had to be disabled when this was written.
+The group listing showed `CHONGONG\t0-test` before the cleanup and no members after it. My own account still worked on the PC. The test account was disabled later the same day (read-only check).
 
 ## Remote Desktop source restriction (Phase 5, one part)
 
@@ -73,4 +73,4 @@ The group listing showed `CHONGONG\t0-test` before the cleanup and no members af
 | Policy without the domain controller | Refused | Reached |
 | Domain controller's real address added | Reached | Reached |
 
-Limits: allowing `192.168.10.35` admits any Tailscale device using that route. These are network address rules, and home addresses can change unless reserved. The MacBook was not tested, UDP was not probed, and removing the policy as a rollback was not exercised.
+Limits: allowing `192.168.10.35` admits any Tailscale device using that route. These are network address rules, and home addresses can change unless reserved. I later connected from the MacBook successfully (my report, no screenshot). UDP was not probed, and removing the policy as a rollback was not exercised.
