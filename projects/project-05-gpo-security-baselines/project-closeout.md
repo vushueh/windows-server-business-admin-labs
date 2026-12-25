@@ -14,7 +14,7 @@
 
 | Phase | Accepted disposition and retained proof | Unmet portion / revival trigger |
 |---|---|---|
-| 1 Audit Current GPO State | Complete: historical audit and DC01 readback, dated local audit retained privately. | Independent DC02 check remains a limitation of Phase 10. |
+| 1 Audit Current GPO State | Complete: historical audit and DC01 readback, dated local audit retained privately. | Independent DC02 check: closed later on December 24 by the [saved check](evidence/q031-batch-20261224/dc02-check.txt). |
 | 2 GPO Backup | Complete: both default-policy backup sets were documented as matching live SYSVOL; November 1 system-state catalog. | Restore not run or claimed; payloads private. No additional December 23 VM snapshot or backup was made under my approval. |
 | 3 Create Domain Account Policy GPO | Complete: root order 1, password length 14, complexity on, history 24, lockout 5, duration/observation 30 minutes. | Original 15-minute duration/observation intentionally superseded by acceptance of the existing stronger 30-minute values. |
 | 4 Create Server Audit Policy GPO | Complete, accepted by me later on December 24: the linked baseline and AuditPlus, plus [a tested list of six more categories](phase4-server-audit-draft.md) with exact rollback. | Accepted gaps: no event proof for Plug and Play or Other Logon/Logoff; no failed password sign-in test; the six additions are not linked in production. |
@@ -66,7 +66,8 @@ I retained the historical eight-link procedure for the first deployment and the 
 - [x] Owner acceptance recorded; current open technical limits carried forward below, not deleted.
 - [x] Public evidence review separates credentials from internal topology metadata. Existing reviewed material includes internal names, addresses, usernames and security identifiers (SIDs); this accepted portfolio retains them and is not an anonymized security report. No new credential or private material is added.
 - [x] Owner README and [projects index](../README.md) and [repository index](../../README.md) reconciled to the accepted scope.
-- [ ] Downstream canonical family tracker, referenced repo navigation and vault updates are separate coordinated publication steps. Actual completion is verified by their own merged heads/readbacks; this owner file does not assert unpublished results.
+- [x] Family trackers updated and merged.
+- [ ] Vault notes are a separate step and were not updated.
 - [x] STAR summary and five-part collaboration record included; Q032 remains an unauthorized planned successor.
 
 ## Carried-forward decisions

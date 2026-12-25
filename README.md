@@ -191,5 +191,5 @@ across all family repositories.
 The forced queue is owned by `../docs/homelab-goals.yaml`. This repo supplies
 Q007 DNS triage, the completed retained Q011 Hyper-V RHEL baseline, Q003-Q004 recovery proof, Q031-Q041 Windows P05-P12 and
 related simulations, Q079 P13 identity integration, and Q086 onboarding
-capstone. P05 cannot begin before B1/W2/B3 gates close. `/goal next` selects
+capstone. P05 closed on December 24, 2026; only the server half of its Phase 9 is deferred. `/goal next` selects
 the project; all AD/GPO/DNS/DHCP mutations still need Leonel's dated approval.

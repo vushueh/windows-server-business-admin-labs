@@ -11,9 +11,9 @@ Group Policy lets me write a rule once on the domain controller, and every compu
 | Rule | What it does | Did I see it work on the real PC? | Still applied? |
 |---|---|---|---|
 | Sign-in notice | Shows "Authorized Use Only" before sign-in | Yes | Yes |
-| Screen lock | Locks an idle PC after 10 minutes | Yes | Yes |
+| Screen lock | 10-minute idle lock setting | Yes, it locked (I did not time it) | Yes |
 | Firewall | Blocks unrequested connections and keeps a log | The log exists; blocking was tested on test machines | Yes |
-| High-privilege sign-in block | Keeps the most powerful accounts off ordinary PCs | Yes, at the screen and over Remote Desktop | Yes |
+| High-privilege sign-in block | Stops members of `GG-Tier0-Admins` signing in to workstations | Yes, at the screen and over Remote Desktop | Yes |
 | Remote Desktop limit | Only my management computers may connect | Yes | Yes, on that one PC |
 | USB block | Refuses USB sticks | Yes | **No**, test only |
 | Admin cleanup | Removes one named account from the administrators | Yes | **No**, test only |
@@ -98,10 +98,10 @@ I wanted separate, checkable rules for accounts, servers and workstations withou
 | 1 | Audit Current GPO State | Complete | Recorded what existed first. |
 | 2 | GPO Backup | Complete | Backed up the default policies; no restore test. |
 | 3 | Create Domain Account Policy GPO | Complete | Password and lockout rules. |
-| 4 | Create Server Audit Policy GPO | Complete (accepted by me) | Servers record security events. |
+| 4 | Create Server Audit Policy GPO | Complete (accepted by me) | Linked for servers; confirmed on the test server only. |
 | 5 | Create Firewall Baseline GPO | Complete (accepted by me) | Firewall on, logged, Remote Desktop limited on one PC. |
 | 6 | Create Workstation Restriction GPOs | Complete (accepted by me) | Screen lock, USB and administrator tests. |
-| 7 | Create Tier0 Logon Restriction GPO | Complete (accepted by me) | High-privilege accounts refused. |
+| 7 | Create Tier0 Logon Restriction GPO | Complete (accepted by me) | A `GG-Tier0-Admins` member was refused. |
 | 8 | Stage and Test | Complete (accepted by me) | Policies removed and restored on test machines. |
 | 9 | Link to Production OUs | **Deferred** | PC half done. Waiting for a real Windows member server. |
 | 10 | Verify with gpresult | Complete (accepted by me) | Confirmed what a real PC receives. |
@@ -147,7 +147,7 @@ The screen lock and sign-in notice are linked. The USB block and admin cleanup w
 
 ## Phase 7 - Create Tier0 Logon Restriction GPO
 
-The most powerful accounts are denied both local and Remote Desktop sign-in on workstations. A throwaway member of the group was refused both ways (pictures above).
+Members of `GG-Tier0-Admins` are denied both local and Remote Desktop sign-in on workstations. Other administrators outside that group are not blocked by this rule. A throwaway member of the group was refused both ways (pictures above).
 
 <img src="evidence/screenshots/p05-phase7-tier0-deny-policy.png" alt="Tier 0 deny rights settings report" width="900">
 
