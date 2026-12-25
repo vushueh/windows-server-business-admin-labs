@@ -3,6 +3,13 @@
 **Repo:** windows-server-business-admin-labs | **Closed:** December 24, 2026, 10:26 a.m. Mountain (17:26 UTC) | **Closed by:** Leonel's explicit owner acceptance, documented by Codex
 **Disposition:** Complete with accepted deferrals. I accepted the reduced scope in chat and directed documentation and closure. This is not a claim that the original eleven-phase project passed every test, that its original completion gate was met, or that every production endpoint is protected by the new policies. No new live work was authorized by the closeout.
 
+## Short version
+
+- Ten phases are Complete. Phase 9 is Deferred: it needs a real Windows member server.
+- Twelve custom policy links are in place. The USB block and the test policies are not linked.
+- A real Windows 11 PC received the policies and refused what it should ([pictures](README.md#what-i-did-on-the-real-pc)).
+- The accepted gaps are in the table below. The later sections are the dated history.
+
 ## Scope and evidence reconciliation
 
 | Phase | Accepted disposition and retained proof | Unmet portion / revival trigger |
@@ -35,29 +42,20 @@ On December 24, 2026, approximately 10:21–10:23 a.m. Mountain (17:21–17:23 U
 
 This closes the documentation and decision gate only. There is no live security-change authorization here.
 
-## Follow-up test batch - December 24, 2026
+## Later work on December 24
 
-After closeout I approved a [test-computer-only batch](evidence/q031-batch-20261224/record.md). It proved full-category auditing on both test computers, client inbound blocking, removal of a named unauthorized administrator, an exact rollback of the batch's changes with a server control, and DC02 policy file and link equality (this replaces the DC02 limitation above). It found that the client writes no firewall drop log. The phase dispositions do not change: nothing new is linked in production and the other items stay deferred.
-
-**Added later the same day:** I approved linking `P05-WS-FirewallLogFolder` to the Workstations OU to fix the missing drop log, so there are now eleven custom links. A rollback must include it. The test client received it; no real production computer was checked.
-
-**Real computer, later the same day:** a physical Windows 11 PC [received all eight workstation-applicable policies](evidence/q031-real-pc-20261224/record.md). This replaces "no real production computer was checked" above. Effective values and a real member server remain unchecked.
-
-**Screen lock, later the same day:** the real PC [locked after being left idle](evidence/q031-real-pc-20261224/record.md#screen-lock-phase-6-one-part), with the 600-second value in place. Phase 6 was still waiting on administrator removal and the USB block at that point.
-
-**USB block, later the same day:** a real stick was [refused on the real PC](evidence/q031-real-pc-20261224/record.md#usb-block-phase-6-one-part) with the policy filtered to that PC only. It is unlinked again. Phase 6 was still waiting on administrator removal at that point.
-
-**Administrator removal, later the same day:** a planted test account was [removed on the real PC](evidence/q031-real-pc-20261224/record.md#administrator-removal-phase-6-one-part) and the other four members stayed. The test policy is unlinked again.
-
-**Refused sign-in, later the same day:** a throwaway member of the high-privilege group was [refused at the real PC](evidence/q031-real-pc-20261224/record.md#refused-high-privilege-sign-in-phase-7-local-part). Remote Desktop was still to be tested at that point.
-
-**Refused Remote Desktop sign-in, later the same day:** the same throwaway account was [refused over Remote Desktop](evidence/q031-real-pc-20261224/record.md#refused-remote-desktop-sign-in-phase-7-remote-part) although it was in the PC's Remote Desktop Users group.
-
-**Remote Desktop restriction, later the same day:** `P05-WS-RdpSource` was [linked for the one real PC and tested](evidence/q031-real-pc-20261224/record.md#remote-desktop-source-restriction-phase-5-one-part) with a refused and an allowed source. A rollback must include it.
+| What | Result | Record |
+|---|---|---|
+| Test-computer batch | Full auditing, client blocking, admin removal, rollback and DC02 equality passed; found the missing client log | [batch](evidence/q031-batch-20261224/record.md) |
+| Firewall log folder fix | Linked, making eleven custom links | [fix](evidence/q031-batch-20261224/record.md#firewall-log-fix) |
+| Real PC | Policies received; screen lock, USB refusal, admin removal and both sign-in refusals seen | [real PC](evidence/q031-real-pc-20261224/record.md) |
+| Remote Desktop limit | Linked for one PC, making twelve custom links | [test](evidence/q031-real-pc-20261224/record.md#remote-desktop-source-restriction-phase-5-one-part) |
+| Server audit additions | Tested on the test server, then unlinked | [list](phase4-server-audit-draft.md) |
+| Remove and restore | Restored settings identical on both test machines | [record](evidence/q031-p8-20261224/record.md) |
 
 ## Rollback and revival
 
-I retained the historical eight-link procedure for the first deployment and the separate two-link AuditPlus procedure. They together account for ten custom active links. If a new change window later requires rollback, first capture exact current links/order, GPO settings, target membership and complete effective audit/user-right/firewall/registry baseline per approved endpoint; use backups and a verified recovery path. Explicitly identify all ten custom links (or the intended subset) and preserve the two default policies and their intended links/order. Unlink only the approved custom policy scope, not the default GPOs. Audit settings, security group membership and user rights can persist after unlinking; restore exact captured differences per target rather than applying generic Windows defaults or blindly removing a pre-existing group. Verify allowed and denied behavior, RSoP and effective settings and retain before, applied and restored evidence. The USB policy has no active link to remove. This is a rollback planning boundary, not an executed recovery or permission to perform one.
+I retained the historical eight-link procedure for the first deployment and the separate two-link AuditPlus procedure. They together account for ten custom active links. Two more links were added later (`P05-WS-FirewallLogFolder` and `P05-WS-RdpSource`), so there are now twelve. If a new change window later requires rollback, first capture exact current links/order, GPO settings, target membership and complete effective audit/user-right/firewall/registry baseline per approved endpoint; use backups and a verified recovery path. Explicitly identify all ten custom links (or the intended subset) and preserve the two default policies and their intended links/order. Unlink only the approved custom policy scope, not the default GPOs. Audit settings, security group membership and user rights can persist after unlinking; restore exact captured differences per target rather than applying generic Windows defaults or blindly removing a pre-existing group. Verify allowed and denied behavior, RSoP and effective settings and retain before, applied and restored evidence. The USB policy has no active link to remove. This is a rollback planning boundary, not an executed recovery or permission to perform one.
 
 ## Closeout checklist
 
@@ -78,7 +76,7 @@ I retained the historical eight-link procedure for the first deployment and the 
 | Remaining original Phase 9 tests and prerequisites | Leonel; scope and triggers in this closeout, not an active task |
 | Windows 11 qualification / temporary test guest recovery history | Leonel and future authorized Windows-client operator; preserved local historical records, no change to the old VM |
 | Replica DC02 comparison limitation | Closed December 24 by the saved DC02 check |
-| Actual production endpoint receipt, baseline preservation and rollback | Leonel; future endpoint-specific validation under Phase 8–10 triggers |
+| Receipt and effective settings on a real member server | Leonel; Phase 9 trigger |
 | Existing privacy exposure | Leonel; review internal identifiers if choosing an anonymized future publication, no secret values included here |
 
 ## STAR summary
@@ -86,7 +84,7 @@ I retained the historical eight-link procedure for the first deployment and the 
 **Situation:** I had a live directory with only default domain policies and a need for staged security baselines.
 **Task:** I wanted independent verification of custom GPOs, policy behavior and recovery.
 **Action:** I staged and corrected custom policies, fixed audit coverage and a domain reachability issue, applied the authorized links, preserved test evidence and requested a re-audit.
-**Result:** The accepted ten-link baseline is documented and verified on DC01, with test receipt and defined deferrals. I accepted the reduced scope on December 24, rather than representing unperformed tests as complete.
+**Result:** Twelve custom links, ten Complete phases and one Deferred phase, with real-PC proof and each remaining gap written down.
 
 ## How We Worked Together
 
@@ -112,4 +110,4 @@ The prior status of Complete was challenged because the original scope was narro
 
 ## What Happens Next
 
-I closed Q031 with accepted deferrals. Q032 - File Server, NTFS, and Access Governance remains planned and unstarted in the [authoritative queue](https://github.com/vushueh/family-projects-ai-playbook/blob/main/docs/homelab-goals.yaml). The handoff does not start or authorize that work.
+I closed Q031 with accepted deferrals; only the server half of Phase 9 remains. Q032 - File Server, NTFS, and Access Governance remains planned and unstarted in the [authoritative queue](https://github.com/vushueh/family-projects-ai-playbook/blob/main/docs/homelab-goals.yaml). The handoff does not start or authorize that work.

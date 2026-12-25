@@ -24,7 +24,7 @@ the central YAML registry.
 | Q007 | [DNS failure-triage simulation](project-03-dns-engineering/q007-dns-failure-triage-simulation/) | P03 follow-on break/fix proof | ✅ Complete — isolated wrong-record fault, repair, repeated retest, NXDOMAIN, cleanup, and reusable runbook passed |
 | Q011 | [Isolated RHEL 10.2 baseline on Hyper-V](project-08-hyperv-operations/q011-isolated-rhel-baseline/) | Frozen historical P08 mirror; [canonical Linux record](https://github.com/vushueh/enterprise-linux-administration-labs/tree/main/projects/q011-isolated-rhel-baseline) (private until publication review) | ✅ Complete — mirror retained until the new repository becomes public |
 | Q012 | [RHEL systemd break-fix lab](https://github.com/vushueh/enterprise-linux-administration-labs/tree/main/projects/q012-systemd-breakfix-lab) (private until publication review) | Linux portfolio project with a Windows-owned Hyper-V platform boundary | 🟡 Design complete — live clone/baseline approval pending |
-| Q031 | [Group Policy Security Baselines](project-05-gpo-security-baselines/) | P05 | ✅ Complete with accepted deferrals; original untested scope retained |
+| Q031 | [Group Policy Security Baselines](project-05-gpo-security-baselines/) | P05 | ✅ Complete with accepted deferrals: 10 of 11 phases; server half of Phase 9 waits for a real member server |
 
 Later Windows portfolio queue positions are P05/Q031, P06/Q032, P07/Q033,
 P08/Q034, P09/Q035, P10/Q036, full P11/Q037, P12/Q041, and P13/Q079.
@@ -68,7 +68,7 @@ without touching the other families.
 | [project-02-ad-architecture](project-02-ad-architecture/) | Managed OU design, delegated admin, tiered accounts, AGDLP groups, service accounts, replica DC | ✅ Complete — 2026-07-03 |
 | [project-03-dns-engineering](project-03-dns-engineering/) | AD-integrated DNS, Route10 `localdomain` forwarding, split DNS, secondary DNS, broken DNS troubleshooting | ✅ Complete — 2026-07-03 |
 | [project-04-dhcp-ipam](project-04-dhcp-ipam/) | Route10/OPNsense DHCP authority validation, AD DNS client behavior, Hyper-V VM addressing, optional Windows DHCP design | ✅ Complete — 2026-07-03 |
-| [project-05-gpo-security-baselines](project-05-gpo-security-baselines/) | Password/lockout policy, Windows Firewall GPO, audit policy, logon restrictions | ✅ Complete with accepted deferrals — 2026-12-24 ([closeout](project-05-gpo-security-baselines/project-closeout.md)) |
+| [project-05-gpo-security-baselines](project-05-gpo-security-baselines/) | Password/lockout policy, Windows Firewall GPO, audit policy, logon restrictions | ✅ Complete — 2026-12-24; Phase 9 server half deferred ([closeout](project-05-gpo-security-baselines/project-closeout.md)) |
 | [project-06-file-server-access-governance](project-06-file-server-access-governance/) | Department shares, AGDLP groups, auditing, access reviews, ransomware-resistant structure | ⬜ Planned |
 | [project-07-windows-client-lifecycle](project-07-windows-client-lifecycle/) | Domain join, RSAT, local admin control, baseline GPOs, test users, workstation hardening | ⬜ Planned |
 | [project-08-hyperv-operations](project-08-hyperv-operations/) | Virtual switch design, VLANs, checkpoints policy, VM inventory, backup, recovery; historical Q011 and Q012 Hyper-V platform proof | 🟡 Q011 migrated and Q012 completed in the Linux portfolio; full P08 planned |
