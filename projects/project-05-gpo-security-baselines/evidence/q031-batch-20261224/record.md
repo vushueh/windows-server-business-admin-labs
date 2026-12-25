@@ -57,3 +57,5 @@ For production: the log starts one restart after the script first runs. Windows 
 ### Linked in production
 
 After the staged test I approved linking `P05-WS-FirewallLogFolder` to the Workstations OU (order 7). The test client received it through that link: folder created on the first restart, blocked probe logged on the second ([output](firewall-log-fix-production.txt)). The test client now keeps the folder. No real production computer has been checked. To roll back, unlink the policy.
+
+After linking, DC02 showed the same policy files and links as DC01 for this policy, with no container differences (13 links).
