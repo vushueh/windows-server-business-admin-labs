@@ -73,4 +73,4 @@ The group listing showed `CHONGONG\t0-test` before the cleanup and no members af
 | Policy without the domain controller | Refused | Reached |
 | Domain controller's real address added | Reached | Reached |
 
-Limits: allowing `192.168.10.35` admits any Tailscale device using that route. These are network address rules, and home addresses can change unless reserved. The MacBook was not tested, UDP was not probed, and removing the policy as a rollback was not exercised.
+Limits: allowing `192.168.10.35` admits any Tailscale device using that route. These are network address rules, and home addresses can change unless reserved. I later connected from the MacBook successfully (my report, no screenshot). UDP was not probed, and removing the policy as a rollback was not exercised.
