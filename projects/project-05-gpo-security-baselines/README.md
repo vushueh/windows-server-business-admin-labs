@@ -38,12 +38,12 @@ I used a Windows Server 2022 evaluation member server and a Windows 10 evaluatio
 | 7 | Create Tier0 Logon Restriction GPO | Deferred - approved controlled sign-in test and recovery path available | Use a disposable authorized test identity and prove local/RDP denial and recovery without risking production admin access. |
 | 8 | Stage and Test | Deferred - qualified test targets, complete baselines and untouched control available | Capture full per-role baseline, prove all missing negative tests and exact rollback, including Windows 11 where in scope. |
 | 9 | Link to Production OUs | Deferred - production endpoint receipt approved and endpoints online | Confirm actual effective policy on named production computers without forcing broad refresh. |
-| 10 | Verify with gpresult | Deferred - approved production RSoP and replica readback available | Capture production RSoP and effective settings on each role, and independently verify DC02. |
+| 10 | Verify with gpresult | Complete (December 24, 2026, owner-accepted) | Real workstation `gpresult` and saved DC02 check. No real member server or per-setting readback was checked. |
 | 11 | Document + Push | Complete | Evidence, exports, two scripts, qualified closeout and navigation; publication tracked by GitHub. |
 
-Phases 4–10 retain their successful partial results; the remaining original work is deferred under my December 24 decision. The original negative-test and proven-rollback completion gate is not represented as passed.
+Phases 4–9 retain their successful partial results; the remaining original work is deferred under my December 24 decision. The original negative-test and proven-rollback completion gate is not represented as passed.
 
-**Later on December 24:** a [test-computer-only batch](evidence/q031-batch-20261224/record.md) closed some deferred tests (full auditing, client blocking, named-admin removal, batch rollback, DC02 check) and found that the client writes no firewall drop log. A [firewall log folder fix](evidence/q031-batch-20261224/record.md#firewall-log-fix) was then tested and linked to the Workstations OU as `P05-WS-FirewallLogFolder`, making eleven custom links. Phase statuses are unchanged.
+**Later on December 24:** a [test-computer-only batch](evidence/q031-batch-20261224/record.md) closed some deferred tests (full auditing, client blocking, named-admin removal, batch rollback, DC02 check) and found that the client writes no firewall drop log. A [firewall log folder fix](evidence/q031-batch-20261224/record.md#firewall-log-fix) was then tested and linked to the Workstations OU as `P05-WS-FirewallLogFolder`, making eleven custom links. Phase statuses were unchanged by that batch.
 
 **Real computer:** a physical Windows 11 PC [received the workstation policies](evidence/q031-real-pc-20261224/record.md).
 
@@ -129,7 +129,7 @@ I linked eight policies first, then the two AuditPlus policies at order 1 on the
 
 ## Phase 10 - Verify with gpresult
 
-I retained actual text results for both test endpoints and the PDC, plus [server HTML](evidence/q031-staged-20261223/srv-6-gpresult.html) and [client HTML after rollback](evidence/q031-plus-20261223/ws-3-gpresult-after-rollback.html). The [test server](evidence/q031-plus-20261223/srv-3-production.txt) and [test client](evidence/q031-plus-20261223/ws-4-production.txt) received AuditPlus through the production-parent link arrangement. I did not check receipt on a real production computer.
+I retained actual text results for both test endpoints and the PDC, plus [server HTML](evidence/q031-staged-20261223/srv-6-gpresult.html) and [client HTML after rollback](evidence/q031-plus-20261223/ws-3-gpresult-after-rollback.html). The [test server](evidence/q031-plus-20261223/srv-3-production.txt) and [test client](evidence/q031-plus-20261223/ws-4-production.txt) received AuditPlus through the production-parent link arrangement. Later on December 24, a [real Windows 11 PC](evidence/q031-real-pc-20261224/record.md) received the workstation policies and the [DC02 check](evidence/q031-batch-20261224/dc02-check.txt) was saved. I accepted the phase as Complete without a real member server or per-setting readback.
 
 ### Resultant policy proof
 
@@ -146,7 +146,7 @@ I kept the [staged exports](evidence/q031-staged-20261223/gpo-reports/), the [pl
 - Ten links and the intended DC01 policy configuration, including unchanged default policies, were verified in the final read-only review.
 - Staged application and captured rollback behavior, plus later exact AuditPlus server rollback, are retained. The original full rollback and behavioral negative tests are not universal proof.
 - Test server and test client received the AuditPlus policies; USB remains isolated and unlinked. The latest test-state and cleanup checks are in the closeout.
-- Initial audit design and route/DNS failures were identified and corrected. The actual production endpoint and independent DC02 checks remain deferred.
+- Initial audit design and route/DNS failures were identified and corrected. A real workstation and DC02 were checked later on December 24; a real member server was not.
 
 ## Technical Evidence
 

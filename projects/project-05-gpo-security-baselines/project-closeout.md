@@ -16,7 +16,7 @@
 | 7 Create Tier0 Logon Restriction GPO | Deferred: effective local and RDP deny settings on the test client. | Approve controlled test identity, recovery path and positive/negative login exercise; verify both local and RDP denial, then restore evidence. Production-specific existing deny-right holders were not captured universally. |
 | 8 Stage and Test | Deferred: staged before/applied/partial rollback reports; later Plus server exact full before/rollback text equality. | Before declaring full original rollback, qualify the intended Windows 11 client or accept a representative replacement for the new test, capture complete baselines plus an untouched control, execute the deferred negative cases, and verify exact recovery. |
 | 9 Link to Production OUs | Deferred: ten production-parent/domain links and receipt on both test endpoints. | When approved production endpoints are online, capture actual computer receipt/effective settings for both roles without forcing broad refresh; compare pre-existing per-target policy. |
-| 10 Verify with gpresult | Deferred: both test machines and PDC text, both test machines HTML; final DC01 read-only re-audit. | With scoped authorization and reachable actual endpoints, capture real production RSoP (resultant set of policy) and independently validate DC02 policy/links/replication. |
+| 10 Verify with gpresult | Complete, accepted by me later on December 24: [real workstation `gpresult`](evidence/q031-real-pc-20261224/record.md), [saved DC02 check](evidence/q031-batch-20261224/dc02-check.txt), and the earlier test and PDC reports. | Accepted exceptions: no real member server and no per-setting readback on the real PC. |
 | 11 Document + Push | Complete: story, exact evidence, summaries, exports and authored scripts; scoped GitHub documentation publication authorized. | Publication status is verified from the merge records, not from an inferred push. |
 
 All deferred work is owner-held until a new explicit scope decision, before any live action. It is not removed from the project history; later work must not claim these tests were already passed. Each trigger above is specific to the deferred evidence and does not itself authorize changes.
@@ -63,9 +63,9 @@ I retained the historical eight-link procedure for the first deployment and the 
 
 | Item | Owner and location |
 |---|---|
-| Remaining original Phase 4–10 tests and prerequisites | Leonel; scope and triggers in this closeout, not an active task |
+| Remaining original Phase 4–9 tests and prerequisites | Leonel; scope and triggers in this closeout, not an active task |
 | Windows 11 qualification / temporary test guest recovery history | Leonel and future authorized Windows-client operator; preserved local historical records, no change to the old VM |
-| Replica DC02 comparison limitation | Leonel; independent readback only in a future scoped check if needed for Phase 10 |
+| Replica DC02 comparison limitation | Closed December 24 by the saved DC02 check |
 | Actual production endpoint receipt, baseline preservation and rollback | Leonel; future endpoint-specific validation under Phase 8–10 triggers |
 | Existing privacy exposure | Leonel; review internal identifiers if choosing an anonymized future publication, no secret values included here |
 
