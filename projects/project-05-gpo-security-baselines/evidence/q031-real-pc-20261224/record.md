@@ -47,3 +47,11 @@ I created the throwaway account `t0-test`, added it to `GG-Tier0-Admins` (which 
 <img src="../screenshots/p05-phase7-real-pc-tier0-refused.png" alt="The sign-in method you're trying to use isn't allowed" width="900">
 
 No real administrator account was used. Remote Desktop refusal is not tested yet.
+
+## Refused Remote Desktop sign-in (Phase 7, remote part)
+
+I turned on Remote Desktop on the real PC, added `t0-test` to its local Remote Desktop Users group so the account would otherwise be allowed, and connected from another computer. The sign-in was refused:
+
+<img src="../screenshots/p05-phase7-real-pc-rdp-refused.png" alt="Remote Desktop sign-in refused for lack of the right" width="900">
+
+The group listing showed `CHONGONG\t0-test` before the cleanup and no members after it. My own account still worked on the PC. The test account still had to be disabled when this was written.
