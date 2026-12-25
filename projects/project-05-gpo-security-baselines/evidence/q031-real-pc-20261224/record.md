@@ -39,3 +39,11 @@ I then deleted the link and restored the filter to Authenticated Users. A read-o
 <img src="../screenshots/p05-phase6-real-pc-admin-cleanup-unlinked.png" alt="No links and Authenticated Users in security filtering" width="900">
 
 This removes one named account only. It does not remove unknown accounts.
+
+## Refused high-privilege sign-in (Phase 7, local part)
+
+I created the throwaway account `t0-test`, added it to `GG-Tier0-Admins` (which belongs to no other group) and tried to sign in with it on the real PC through Switch user. A read-only check confirmed the group membership. The sign-in was refused:
+
+<img src="../screenshots/p05-phase7-real-pc-tier0-refused.png" alt="The sign-in method you're trying to use isn't allowed" width="900">
+
+No real administrator account was used. Remote Desktop refusal is not tested yet.
