@@ -15,3 +15,11 @@ Not shown: the effective value of each setting, a before-and-after comparison on
 I disconnected the remote session, with "lock after session end" unticked, and left the PC alone. It showed the lock screen. `InactivityTimeoutSecs` read `600` on the PC. I did not time the moment it locked.
 
 <img src="../screenshots/p05-phase6-real-pc-lock-screen.png" alt="Lock screen showing 6:19, Thursday December 24" width="900">
+
+## USB block (Phase 6, one part)
+
+I linked `P05-WS-UsbBlock` to the Workstations OU, filtered so only this PC could apply it, ran `gpupdate /force`, restarted and plugged in a real USB stick. Opening it was refused. I then unlinked the policy and restored its original filter.
+
+<img src="../screenshots/p05-phase6-real-pc-usb-denied.png" alt="D drive is not accessible, access is denied" width="702">
+
+Not checked: an audit event for the block, a phone or camera, and writing to the stick.

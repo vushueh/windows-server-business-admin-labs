@@ -51,6 +51,8 @@ Phases 4–9 retain their successful partial results; the remaining original wor
 
 The same PC [locked after being left idle](evidence/q031-real-pc-20261224/record.md#screen-lock-phase-6-one-part) (600-second policy value).
 
+A real USB stick was [refused on that PC](evidence/q031-real-pc-20261224/record.md#usb-block-phase-6-one-part) during a temporary test; USB remains unlinked.
+
 ## Phase 1 - Audit Current GPO State
 
 I audited existing policies, their links, permissions, inheritance and account settings before authoring anything. The historical audit covered 19 OUs and the two original policies; the [read-only re-audit](project-closeout.md#final-read-only-verification) confirms the latest DC01 state and explains the DC02 verification limit. I retained sanitized text as the audit proof because it is the meaningful configuration evidence.
