@@ -47,6 +47,8 @@ Phases 4–10 retain their successful partial results; the remaining original wo
 
 **Real computer:** a physical Windows 11 PC [received the workstation policies](evidence/q031-real-pc-20261224/record.md).
 
+<img src="evidence/screenshots/p05-phase10-real-pc-logon-notice.png" alt="Authorized Use Only sign-in notice on the real PC" width="900">
+
 ## Phase 1 - Audit Current GPO State
 
 I audited existing policies, their links, permissions, inheritance and account settings before authoring anything. The historical audit covered 19 OUs and the two original policies; the [read-only re-audit](project-closeout.md#final-read-only-verification) confirms the latest DC01 state and explains the DC02 verification limit. I retained sanitized text as the audit proof because it is the meaningful configuration evidence.
