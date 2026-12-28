@@ -46,7 +46,9 @@ below. Last updated: 2026-07-04.
   (169.254.83.107) — cosmetic per replication health, not root-caused
 - Administrator password rotation recommended (shared in chat 2026-06-23 and
   2026-07-02)
-- RDS/IIS still on the DC — migration is P08
+- RDS/IIS roles still on the DC, but no RDS deployment exists; removal is Q040
+- One shared member server, WIN-FS01: read `shared-server/README.md` before planning P06–P13,
+  Q038–Q040 or Q086. No new Windows Server without a written reason and Leonel's yes
 
 ## Current status source
 

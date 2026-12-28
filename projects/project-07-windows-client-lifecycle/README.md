@@ -26,11 +26,30 @@ the admin model, drive maps, and offboarding process work exactly as designed.
 
 **Result:** _(completed when project runs)_
 
+## How This Project Runs
+
+**Where it runs:** WIN-WS01, one Windows 11 PC as a virtual machine. It uses the folders on WIN-FS01. No new Windows Server is needed; see [One Shared Windows Server](../../shared-server/README.md).
+
+### Part 1: Claude Prepares
+
+- Check first whether a Windows 11 machine I already have can be used, and build WIN-WS01 only if not.
+- Prepare the drive-map policy, test people and the offboarding script, and try the script in plan mode.
+
+### Part 2: I Practise, With Claude Guiding
+
+- I set up Windows, join it to the domain and install the admin tools.
+- I sign in as each kind of person and compare what they can open.
+- I run the onboarding and the offboarding by hand.
+
+**My practical case:** A new Finance person starts on Monday and needs a working account, PC and drive. On Friday another person leaves, and I must close their access within the hour and prove it.
+
+Every step that changes a live system still waits for my yes. Before and after the work, the [server check](../../shared-server/README.md#the-check-that-protects-earlier-projects) shows that earlier projects still work.
+
 ## Environment Context
 
-- Dedicated lab workstation VM: WIN-WS01 (Hyper-V VM — Windows 11 Pro/Enterprise, 2 vCPU, 4GB RAM, 60GB disk)
+- Dedicated lab workstation VM: WIN-WS01 (Hyper-V VM — Windows 11 Pro/Enterprise, 2 vCPU, 4GB RAM, 80GB disk, virtual TPM and Secure Boot on; Windows 11 needs at least 64GB)
 - Existing AD already shows several DESKTOP-* domain-joined clients. Those are useful for discovery, but WIN-WS01 is still needed as the controlled test client for screenshots, GPO testing, RSAT, offboarding drills, and repeatable evidence.
-- OU target: Computers\Workstations
+- OU target: `OU=Workstations,OU=ManagedComputers,DC=Chongong,DC=local`
 - GPOs applied at join: Workstations-LocalAdminRestriction, Workstations-AuditPolicy, Workstations-UserRestrictions (from P05)
 - Test users: standard user `leonel`, Tier 2 admin `ws-leonel`, Tier 1 `srv-leonel` (should NOT be local admin here)
 
@@ -40,7 +59,7 @@ the admin model, drive maps, and offboarding process work exactly as designed.
 |----------|----------------|
 | Standard user `leonel` logs in | No local admin, screen locks after 10min, drive maps to shares |
 | ws-leonel logs in | Local admin on workstation, can run elevated tasks |
-| adm-leonel tries to log in | Blocked by GPO (Deny logon to workstations for Tier0) |
+| A test account in the Tier 0 group tries to log in | Blocked by GPO (Deny logon to workstations for Tier0). My real `adm-leonel` password is never typed on a workstation |
 | srv-leonel tries to log in | Not blocked (Tier1), but should not have local admin |
 | Map \\WIN-FS01\Finance | Succeeds only if leonel is in GG-Finance-Users |
 
@@ -48,9 +67,9 @@ the admin model, drive maps, and offboarding process work exactly as designed.
 
 | # | Phase | Key Action |
 |---|-------|------------|
-| 1 | Create WIN-WS01 VM | Hyper-V VM: Windows 11, 2 vCPU, 4GB RAM, 60GB |
+| 1 | Create WIN-WS01 VM | Hyper-V VM: Windows 11, 2 vCPU, 4GB RAM, 80GB, virtual TPM, Secure Boot |
 | 2 | Pre-join Preparation | Set DNS to 192.168.20.11, verify reachability |
-| 3 | Domain Join | Join WIN-WS01 to Chongong.local, place in Computers\Workstations OU |
+| 3 | Domain Join | Join WIN-WS01 to Chongong.local, place in ManagedComputers\Workstations OU |
 | 4 | Install RSAT | Install all Remote Server Administration Tools via PowerShell |
 | 5 | GPO Verification | Run gpresult on WIN-WS01 — confirm all workstation GPOs applied |
 | 6 | Tiered Login Tests | Test all 4 account tiers — confirm correct access and blocks |
@@ -84,13 +103,21 @@ IT share: Map I: to \\WIN-FS01\IT — Item-level targeting: GG-IT-Admins
 
 ### Phase 9 — Offboarding Simulation
 ```powershell
+# Only shows what it would do. Set $Apply to $true to change anything.
+$Apply = $false
+$WhatIfPreference = -not $Apply
+
 # Use a disposable account for the simulation, not Leonel's daily user.
 $User = "test-offboard"
+$Mark = "Disposable P07 test account"
 
-if (-not (Get-ADUser -Filter "SamAccountName -eq '$User'")) {
+$Found = Get-ADUser -Filter "SamAccountName -eq '$User'" -Properties Description
+if ($Found -and $Found.Description -ne $Mark) { throw "$User is not my test account. Stopping." }
+if (-not $Found) {
   New-ADUser -Name $User -SamAccountName $User `
-    -Path "OU=IT,OU=ManagedUsers,DC=Chongong,DC=local" -Enabled $true `
+    -Path "OU=IT,OU=ManagedUsers,DC=Chongong,DC=local" -Enabled $true -Description $Mark `
     -AccountPassword (Read-Host -AsSecureString "Temporary password for $User")
+  if (-not $Apply) { return }   # there is no account yet to show the other steps on
 }
 
 # Capture group memberships for rollback/audit before removing access.
@@ -121,7 +148,7 @@ gpresult /R /Scope:Computer
 gpresult /R /Scope:User
 
 # Confirm Tier0 blocked
-# Log in as adm-leonel at WIN-WS01 console → should receive "logon restriction" error
+# Log in with the Tier 0 test account at WIN-WS01 → should receive "logon restriction" error
 
 # Confirm drive maps visible
 net use

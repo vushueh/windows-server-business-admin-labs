@@ -43,6 +43,26 @@ Execute all five restore tests to prove recovery works. Write DR runbooks with r
 
 **Result:** _(completed when project runs)_
 
+## How This Project Runs
+
+**Where it runs:** each computer backs up itself. WIN-FS01 gets one backup schedule for all its projects. No new Windows Server is needed; see [One Shared Windows Server](../../shared-server/README.md).
+
+### Part 1: Claude Prepares
+
+- Check where backups can go, so that no backup stays only on the machine it protects.
+- Prepare isolated copies for the restore tests.
+- Write the recovery steps with empty places for the real times.
+
+### Part 2: I Practise, With Claude Guiding
+
+- I start a backup and read its result.
+- I do each restore test myself and time it.
+- I write the real times into the recovery guide.
+
+**My practical case:** First a department loses a folder. Then the whole file server is gone. I bring both back, and I can say how long it took and how much work was lost.
+
+Every step that changes a live system still waits for my yes. Before and after the work, the [server check](../../shared-server/README.md#the-check-that-protects-earlier-projects) shows that earlier projects still work.
+
 ## Backup Targets
 
 | What | Tool | Frequency | Location |
@@ -61,7 +81,7 @@ Execute all five restore tests to prove recovery works. Write DR runbooks with r
 | Restore disposable deleted AD user | AD Recycle Bin works |
 | Restore single file from shadow copy | WIN-FS01 VSS works |
 | Restore disposable test GPO from backup | GPO rollback runbook works |
-| Restore DC system state (bare metal) | Full DC recovery possible |
+| Restore DC system state on an isolated copy of WIN-DC02 | A domain controller can be recovered. A bare metal restore is a different test |
 | Restore Hyper-V VM from export | VM recovery possible |
 
 ## Phases
@@ -71,13 +91,13 @@ Execute all five restore tests to prove recovery works. Write DR runbooks with r
 | 1 | Verify AD Recycle Bin | Confirm enabled (should be from P02); test delete and restore |
 | 2 | Install Windows Server Backup | Install on WIN-PRQD8TJG04M, WIN-DC02, WIN-FS01 |
 | 3 | Configure System State Backup | Daily system state backup on both DCs |
-| 4 | Configure File Server Backup | Daily data volume backup on WIN-FS01 to network share |
+| 4 | Configure File Server Backup | One daily backup on WIN-FS01 to a network share: shares, Windows and every project's settings |
 | 5 | Configure VM Export | Weekly Hyper-V VM export for all critical VMs |
 | 6 | Test 1: AD Recycle Bin | Create disposable restore-test user → delete → restore via ADAC → confirm intact |
 | 7 | Test 2: File Restore | Delete a file from WIN-FS01 → restore from shadow copy |
 | 8 | Test 3: GPO Restore | Fault an existing disposable test GPO → restore its exact backup ID → verify link and RSoP |
-| 9 | Test 4: DC System State | Lab exercise: restore system state on WIN-DC02 (not PDC) |
-| 10 | Test 5: VM Restore | Restore WIN-WS01 export as isolated test copy; do not delete the working VM |
+| 9 | Test 4: DC System State | Start an exported copy of WIN-DC02 with no network, and restore its system state there. The working WIN-DC02 is not touched |
+| 10 | Test 5: VM Restore | Restore WIN-WS01, then WIN-FS01, as isolated test copies; do not delete the working VMs. Run the server check on the WIN-FS01 copy |
 | 11 | DR Runbook | Write recovery procedures for each scenario, including time estimates |
 | 12 | Document + Push | Backup config, test results, DR runbook committed |
 
@@ -88,12 +108,17 @@ Execute all five restore tests to prove recovery works. Write DR runbooks with r
 # Install Windows Server Backup feature
 Install-WindowsFeature Windows-Server-Backup
 
-# Create daily system state backup job
-$Policy = New-WBPolicy
-$Target = New-WBBackupTarget -VolumePath D:
-Add-WBBackupTarget -Policy $Policy -Target $Target
+# A computer has only ONE backup schedule, and Set-WBPolicy replaces it.
+# Always continue with the existing one, because P08 may already back up virtual machines here.
+Get-WBPolicy                          # look first, and save this output
+$Policy = Get-WBPolicy -Editable
+if (-not $Policy) {
+  $Policy = New-WBPolicy
+  Add-WBBackupTarget -Policy $Policy -Target (New-WBBackupTarget -VolumePath D:)
+  Set-WBSchedule -Policy $Policy -Schedule 02:00   # 2am daily
+}
 Add-WBSystemState -Policy $Policy
-Set-WBSchedule -Policy $Policy -Schedule 02:00   # 2am daily
+$Policy                               # read it: everything from before must still be listed
 Set-WBPolicy -Policy $Policy
 ```
 
@@ -125,7 +150,12 @@ default policy may be used as the restore target.
 
 ### Phase 11 — DR Runbook Template
 ```
-Scenario: DC failure (WIN-PRQD8TJG04M goes offline)
+Scenario A: the whole physical host is lost
+WIN-PRQD8TJG04M is also the Hyper-V host, so WIN-DC02 and WIN-FS01 are lost with it.
+Recovery starts from backups kept on another machine: repair or replace the host, restore
+one domain controller, then WIN-FS01. Without such a backup, the domain cannot be recovered.
+
+Scenario B: only the domain service on WIN-PRQD8TJG04M fails, and the host still runs
 Estimated recovery time: <document after test>
 
 Step 1: WIN-DC02 continues serving AD DS/DNS for normal queries if it is healthy

@@ -93,12 +93,12 @@ Flag: any pool running as a named domain account needs documentation.
 ```
 RISK: RDS Session Host co-located on PDC
 SEVERITY: High
-MITIGATION: Project 08 — create WIN-RDS01 (Session Host) + optional WIN-RDWEB01 (Gateway/Web/Broker/Licensing)
-DO NOT TOUCH NOW: Removing Session Host without a target server breaks the farm.
+MITIGATION: Remove the unused roles in Q040, after the Project 08 rehearsal. No RDS deployment exists, so no new server is built.
+DO NOT TOUCH NOW: The removal needs its own approval, backup and maintenance window.
 
 RISK: IIS on PDC  
 SEVERITY: High
-MITIGATION: IIS migrates with RDS to WIN-RDS01/WIN-RDWEB01 in Project 08.
+MITIGATION: IIS leaves with the RDS roles in Q040, if nothing else uses it.
 DO NOT TOUCH NOW: Stopping IIS may break RDS Web Access.
 
 radius-service: [fill in from NPS export search above]

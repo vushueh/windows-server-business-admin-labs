@@ -17,6 +17,26 @@ servers, cloud accounts, and security monitoring across ALL homelab families.
 **Action:** _(completed when project runs)_
 **Result:** _(completed when project runs)_
 
+## How This Project Runs
+
+**Where it runs:** the servers I already have. RADIUS (NPS) stays on WIN-PRQD8TJG04M. No new Windows Server is needed; see [One Shared Windows Server](../../shared-server/README.md).
+
+### Part 1: Claude Prepares
+
+- Read the current RADIUS settings and save them outside this repository, because they hold secrets.
+- Prepare the groups and one test device in the network simulator.
+- Check that every device has a local account that works without the domain.
+
+### Part 2: I Practise, With Claude Guiding
+
+- I connect one simulated switch, then one real one, and sign in with my domain account.
+- I sign in as a read-only person and see that changes are refused.
+- I test the local account before I move to the next device.
+
+**My practical case:** RADIUS does not answer, and I must reach a switch now. I get in with the local account, find the fault, and prove that the domain sign-in works again.
+
+Every step that changes a live system still waits for my yes. Before and after the work, the [server check](../../shared-server/README.md#the-check-that-protects-earlier-projects) shows that earlier projects still work.
+
 ## Imported Reference
 
 The former `homelab-projects` repo had a full AD/SSSD Linux VM integration
@@ -70,7 +90,7 @@ contain secrets.
 ## Test Scenario (Capstone Proof)
 
 User `leonel` signs in with one AD identity and can:
-- Log into Windows Server GUI and PowerShell
+- Sign in to WIN-WS01, the domain PC. Server administration uses `srv-leonel` instead
 - Access department file shares by group membership
 - SSH into Cisco routers in CML (privilege 15) via NPS/RADIUS
 - SSH into physical R1 and SW1 (privilege 15) via NPS/RADIUS
@@ -88,8 +108,8 @@ User `leonel` signs in with one AD identity and can:
 5. Expand NPS/RADIUS to physical Cisco gear after fallback is verified
 6. Deploy SSSD on Proxmox Linux VMs
 7. Configure OPNsense RADIUS admin auth
-8. Deploy Wazuh agent on WIN-PRQD8TJG04M for event forwarding
-9. Verify Entra sync includes NPS/RADIUS groups
+8. Confirm the Wazuh agents from Project 10 send the new sign-in events
+9. Verify Entra sync carries the licence groups from P12, and that the NPS/RADIUS groups stay on-premises
 10. End-to-end test: one user, all systems
-11. Break/fix: take AD/NPS offline — verify fallback on every system
+11. Break/fix: point one test device at a RADIUS address that does not answer, and verify its fallback. Repeat for each device. AD and NPS stay on for everyone else
 12. Document + push to GitHub

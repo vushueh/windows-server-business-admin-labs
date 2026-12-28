@@ -37,7 +37,7 @@ audit policy, tested DR, and hybrid identity.
 |-----------|----|----------|-------|
 | WIN-PRQD8TJG04M | 192.168.20.11 | Physical / Hyper-V Host | Original PDC/FSMO holder for Chongong.local; runs Windows Server VMs |
 | WIN-DC02 | 192.168.20.12 | Hyper-V VM | Replica DC, DNS, Global Catalog |
-| WIN-FS01 | TBD (Project 06) | Hyper-V VM | File Server |
+| WIN-FS01 | No network yet (Project 06) | Hyper-V VM | Shared server for P06 and later; see `shared-server/README.md` |
 | WIN-WS01 | TBD (Project 07) | Hyper-V VM | Test workstation |
 | OPNsense | 192.168.20.x | Hyper-V VM | Firewall — RADIUS auth in Project 13 |
 
@@ -171,10 +171,11 @@ Import-NpsConfiguration -Path C:\Backup\nps-config.xml
 Get-VM | Select-Object Name, State, MemoryAssigned, CPUUsage
 
 # Create VM
-New-VM -Name "WIN-FS01" -MemoryStartupBytes 4GB -SwitchName "vSwitch-Internal" -NewVHDPath "D:\VMs\WIN-FS01.vhdx" -NewVHDSizeBytes 60GB
+# WIN-FS01 exists already. No new Windows Server without a reason and approval: shared-server/README.md
+New-VM -Name "<name>" -MemoryStartupBytes 4GB -Generation 2 -NewVHDPath "D:\Hyper-V\<name>\<name>.vhdx" -NewVHDSizeBytes 80GB
 
 # Create checkpoint
-Checkpoint-VM -Name "WIN-DC02" -SnapshotName "Before-Project02"
+Checkpoint-VM -Name "Q032-TEST" -SnapshotName "Before-test"   # never a domain controller
 ```
 
 ---

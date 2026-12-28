@@ -72,6 +72,13 @@ through the GUI while no SSH key existed; that constraint is gone now that the k
 does.)
 Never: Codex does not execute live server commands.
 
+## One Shared Server
+
+Do not plan or build a new Windows Server for a project. Read `shared-server/README.md`
+first: later projects add to WIN-FS01, and a new server needs a written reason and
+Leonel's yes. Prepare the infrastructure, then guide Leonel through the practical part one
+step at a time. Run `shared-server/Test-SharedServer.ps1` before and after each change.
+
 ## Critical Safety Rules
 
 - **NEVER modify Default Domain Policy or Default Domain Controllers Policy** without explicit approval

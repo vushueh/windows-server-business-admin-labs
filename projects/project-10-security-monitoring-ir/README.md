@@ -6,7 +6,7 @@
 ## Objective
 
 Deploy Windows Event Forwarding (WEF) to centralize security logs from all servers.
-Install Wazuh agent on WIN-PRQD8TJG04M to forward AD and Windows telemetry to the
+Collect them on WIN-FS01, and use Wazuh agents to send AD and Windows telemetry to the
 Wazuh SIEM (in the Blue Team homelab). Build and execute incident response playbooks
 for account lockout and privilege escalation scenarios.
 
@@ -27,10 +27,32 @@ and build + test IR playbooks for the two most common AD security incidents.
 
 **Result:** _(completed when project runs)_
 
+## How This Project Runs
+
+**Where it runs:** WIN-FS01 collects the events. WIN-WS01 is used for the tests. No new Windows Server is needed; see [One Shared Windows Server](../../shared-server/README.md).
+
+### Part 1: Claude Prepares
+
+- Read what is logged today and how fast the logs grow, and set size limits.
+- Write the subscription and the policy, and test the collector on the throwaway copy.
+- Prepare a test account and both playbooks.
+
+### Part 2: I Practise, With Claude Guiding
+
+- I turn on the collector and watch the first events arrive from the domain controllers.
+- I build the two saved views: lockouts and group changes.
+- I follow the lockout playbook from start to finish.
+
+**My practical case:** Somebody phones: "my account is locked again." I find which computer keeps sending the old password, decide whether it is an attack or a forgotten phone, fix it and write the incident report.
+
+Every step that changes a live system still waits for my yes. Before and after the work, the [server check](../../shared-server/README.md#the-check-that-protects-earlier-projects) shows that earlier projects still work.
+
 ## Environment Context
 
-- Log source servers: WIN-PRQD8TJG04M (PDC), WIN-DC02, WIN-FS01, WIN-RDS01, WIN-WS01
-- WEF collector: WIN-PRQD8TJG04M (also the DC — acceptable for lab scale)
+- Log source servers: WIN-PRQD8TJG04M (PDC), WIN-DC02, WIN-FS01, WIN-WS01
+- WEF collector: WIN-FS01. The logs then survive if a domain controller is the machine in trouble
+- Read on December 28, 2026: a Wazuh agent already runs on WIN-PRQD8TJG04M. Phase 6 checks it and adds the missing computers
+- Collected events are kept on the log disk, not on the disk with the shares
 - Wazuh SIEM: existing Wazuh server in Blue Team family (cross-family integration)
 - Key event IDs to capture first: 4624, 4625, 4634, 4648, 4740, 4728, 4732, 4756, 7045, 4697
 - Telemetry expansion after baseline: process creation 4688 with command line, PowerShell 4103/4104, and optional Sysmon on WIN-WS01 before wider rollout
@@ -67,28 +89,30 @@ event volume is understood in Wazuh.
 | # | Phase | Key Action |
 |---|-------|------------|
 | 1 | Audit Current Event Collection | Document what is logged today, where, and for how long |
-| 2 | Configure WEF Subscriptions | Create source-initiated subscriptions for all member servers |
-| 3 | Configure WEF GPO | Push WinRM and WEF settings to all servers via GPO |
-| 4 | Verify Event Forwarding | Confirm forwarded events appear in Windows Logs\Forwarded Events |
+| 2 | Configure WEF Subscriptions | Create source-initiated subscriptions. Allow both `Domain Computers` and `Domain Controllers`, or the two DCs are left out |
+| 3 | Configure WEF GPO | Push WinRM and WEF settings by a new GPO to both DCs, WIN-FS01 and WIN-WS01. Let `NETWORK SERVICE` read the Security log on each |
+| 4 | Verify Event Forwarding | Confirm events from each of the four computers appear in Windows Logs\Forwarded Events |
 | 5 | Custom Event Views | Build saved event viewer queries for key security event IDs |
-| 6 | Wazuh Agent Install | Install Wazuh agent on WIN-PRQD8TJG04M, point to Wazuh server |
+| 6 | Wazuh Agent Install | Check the agent on WIN-PRQD8TJG04M, then add WIN-DC02, WIN-FS01 and WIN-WS01 |
 | 7 | Wazuh AD Rules | Confirm Wazuh receives and alerts on 4740, 4728, 4625 events |
 | 8 | Account Lockout IR Playbook | Write and execute step-by-step: detect → identify source → remediate |
 | 9 | Privilege Escalation IR Playbook | Write and execute: detect group change → investigate → remediate |
 | 10 | Process and PowerShell Logging | Enable 4688 command-line logging and PowerShell 4103/4104 through staged GPO |
 | 11 | Sysmon Pilot on WIN-WS01 | Install Sysmon on the controlled client first, then verify event volume in Wazuh |
-| 12 | Windows Defender Review | Audit Defender status across all servers, enable ASR rules |
+| 12 | Windows Defender Review | Audit Defender status across all servers. ASR rules in watch-only mode on WIN-WS01; the rest belongs to Q039 |
 | 13 | Document + Push | Playbooks committed, Wazuh dashboard screenshot, STAR summary |
 
 ## Phase Detail
 
 ### Phase 2 — WEF Subscription (Source-Initiated)
 ```powershell
-# On collector (WIN-PRQD8TJG04M): initialize collector service, then create subscription.
+# On the collector (WIN-FS01): initialize the collector service, then create the subscription.
+# If nothing arrives, check the URL permissions. On newer servers WinRM and the collector run
+# separately, and both need access: https://learn.microsoft.com/en-us/troubleshoot/windows-server/admin-development/events-not-forwarded-by-windows-server-collector
 wecutil qc /q:true
 
 # wecutil cs expects a path to a subscription XML file, not inline XML.
-wecutil cs C:\AdminScripts\WEF\SecurityEvents.xml
+wecutil cs C:\Projects\P10\SecurityEvents.xml
 # SecurityEvents.xml defines:
 #   SubscriptionType: SourceInitiated
 #   EventFilter: Security log IDs 4624,4625,4634,4648,4688,4740,4728,4732,4756,4697
@@ -111,7 +135,7 @@ Computer Configuration -> Policies -> Administrative Templates -> Windows Compon
 ```
 Computer Configuration → Policies → Administrative Templates → Windows Components →
 Event Forwarding → Configure target Subscription Manager:
-  Server=http://WIN-PRQD8TJG04M:5985/wsman/SubscriptionManager/WEC,Refresh=60
+  Server=http://WIN-FS01.Chongong.local:5985/wsman/SubscriptionManager/WEC,Refresh=60
 
 Computer Configuration → Policies → Administrative Templates → Windows Components →
 Event Log Service → Security → Configure log access:
@@ -150,7 +174,7 @@ Get-WinEvent -LogName "ForwardedEvents" -MaxEvents 20 |
   Select-Object TimeCreated, Id, Message | Format-Table -Wrap
 
 # Wazuh agent status
-Get-Service -Name WazuhSvc -ComputerName WIN-PRQD8TJG04M
+Get-Service -Name WazuhSvc -ComputerName WIN-PRQD8TJG04M, WIN-DC02, WIN-FS01, WIN-WS01
 
 # Trigger test lockout with a dedicated enabled test account, not P01 testuser
 # if P01 already disabled/quarantined that account.

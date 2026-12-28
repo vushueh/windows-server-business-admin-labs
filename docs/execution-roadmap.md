@@ -28,6 +28,10 @@ rest of the Windows family can be trusted.
 | 4 | P04 DHCP/IPAM Integration | Windows DHCP role state, AD DNS client behavior, Hyper-V VM addressing, and Route10/OPNsense authority handoff are documented. | Route10 owns the full addressing plan; OPNsense/NetOps topology and Windows clients agree with it. |
 | 5 | P05 GPO Baselines | Audit, firewall, lockout/password, workstation restrictions, and Tier 0 logon restrictions are staged and verified. | SOC/Wazuh has the audit events needed for Windows case studies. |
 
+## One Shared Server
+
+Later projects build on WIN-FS01 instead of asking for a new server each time. Claude prepares each project first, then I do the practical part with guidance. The rules, the project map and the check that protects earlier work are in [One Shared Windows Server](../shared-server/README.md).
+
 ## Rotation Plan
 
 Use this as the working rhythm after the starting base.

@@ -3,7 +3,7 @@
 - **Status:** In Progress
 - **Project / Queue ID:** WIN-P06 / Q032
 - **Owner:** windows-server-business-admin-labs
-- **Scope:** one new file server, WIN-FS01, on the Hyper-V host
+- **Scope:** one new file server, WIN-FS01, on the Hyper-V host. It is also the shared server for later projects
 - **Risk:** the build is isolated. Joining the domain, changing groups or policies, and copying real files each need my separate approval.
 
 ## Why This Matters
@@ -33,6 +33,25 @@ Files should not live on a domain controller. If somebody breaks into a shared f
 WIN-FS01 has no network card. The throwaway copy, Q032-TEST, has one card on an empty private switch, because Windows cannot open even its own shares without a card. Neither can reach my network, the domain or the internet.
 
 No password is stored in any script. Test people got random passwords that lived only in memory, and their accounts were turned off after each run. I left the Microsoft licence screen and the administrator password for the console.
+
+## How This Project Runs
+
+**Where it runs:** WIN-FS01. This project creates it, and later projects build on it. No new Windows Server is needed; see [One Shared Windows Server](../../shared-server/README.md).
+
+### Part 1: Claude Prepares
+
+- The server, its folders, limits and daily copies. Done and tested on the throwaway copy.
+- A script for each remaining step, which only shows a plan until I add `-Apply`.
+
+### Part 2: I Practise, With Claude Guiding
+
+- I sign in for the first time and choose the administrator password.
+- I follow the [approval guide](docs/steps-that-need-approval.md) from B to G: network and updates, groups, domain, department access, change recording and copying files.
+- I save the first result of the server check.
+
+**My practical case:** A Finance person deleted a file and wants it back today. At the same time, HR asks for a list of everybody who can open their folder. I solve both, then find out in the log who deleted the file.
+
+Every step that changes a live system still waits for my yes. Before and after the work, the [server check](../../shared-server/README.md#the-check-that-protects-earlier-projects) shows that earlier projects still work.
 
 ## Who Can Open What
 

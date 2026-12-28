@@ -61,6 +61,10 @@ Start with Projects 01-05 as the foundation: server baseline, AD structure, DNS,
 DHCP/IPAM integration, and GPO baselines. After that, move in smaller cross-family loops so
 each project proves something real in another part of the homelab.
 
+Later projects share one server, WIN-FS01, so I do not build a new one each time.
+Claude prepares each project, then I do the practical part myself:
+[One Shared Windows Server](shared-server/README.md).
+
 Detailed order: [execution-roadmap.md](docs/execution-roadmap.md)
 
 ---
@@ -72,10 +76,9 @@ the Hyper-V host. `WIN-DC02` is now the replica DC and secondary DNS server.
 
 | Component | Platform | IP | Notes |
 |-----------|----------|----|-------|
-| WIN-PRQD8TJG04M | Windows Server 2022 Datacenter | 192.168.20.11 / Tailscale 100.81.197.116 | PDC for Chongong.local, DNS, NPS, RDS farm, IIS, Hyper-V; Windows DHCP scope documented in P04 |
+| WIN-PRQD8TJG04M | Windows Server 2022 Datacenter | 192.168.20.11 / Tailscale 100.81.197.116 | PDC for Chongong.local, DNS, NPS, RDS roles, IIS, Hyper-V; Windows DHCP scope documented in P04 |
 | WIN-DC02 | Windows Server 2022 Standard | 192.168.20.12 | Replica DC, DNS, Global Catalog |
-| WIN-RDS01 | Hyper-V VM | TBD (Project 08) | Migration target: RD Session Host (moving off DC) |
-| WIN-FS01 | Windows Server 2022 Standard evaluation, Hyper-V VM | No network yet (Project 06) | File server, built December 28, 2026; not in the domain |
+| WIN-FS01 | Windows Server 2022 Standard evaluation, Hyper-V VM | No network yet (Project 06) | Shared server for Projects 06 and later, built December 28, 2026; not in the domain |
 | WIN-WS01 | Hyper-V VM | TBD (Project 07) | Domain-joined test workstation |
 | OPNsense | Hyper-V VM | 192.168.20.x | Firewall — will authenticate to NPS (Project 13) |
 | Physical CCNA gear | R1/R2/SW1/SW2 | 192.168.x.x | RADIUS auth in Project 13 |
@@ -121,7 +124,7 @@ across all family repositories.
 | [05](projects/project-05-gpo-security-baselines/) | **Group Policy Security Baselines** | Firewall GPO, audit policy, DefaultInboundAction | Q031 | ✅ Complete — 2026-12-24; Phase 9 server half deferred ([closeout](projects/project-05-gpo-security-baselines/project-closeout.md)) |
 | [06](projects/project-06-file-server-access-governance/) | **File Server, NTFS, and Access Governance** | Dept shares, AGDLP, auditing | Q032 | 🟡 In Progress |
 | [07](projects/project-07-windows-client-lifecycle/) | **Windows Client Lifecycle** | Domain join, RSAT, workstation hardening | Q033 | ⬜ Planned |
-| [08](projects/project-08-hyperv-operations/) | **Hyper-V Operations** | VM inventory, RDS farm migration, virtual switch, backup; retains the historical Hyper-V platform record for [Q011](projects/project-08-hyperv-operations/q011-isolated-rhel-baseline/) | Q034 plus early Q011 execution proof | 🟡 Q011 complete and migrated to the Linux portfolio; full P08 still planned |
+| [08](projects/project-08-hyperv-operations/) | **Hyper-V Operations** | VM inventory, removing the unused RDS roles, virtual switch, backup; retains the historical Hyper-V platform record for [Q011](projects/project-08-hyperv-operations/q011-isolated-rhel-baseline/) | Q034 plus early Q011 execution proof | 🟡 Q011 complete and migrated to the Linux portfolio; full P08 still planned |
 | [09](projects/project-09-powershell-admin-platform/) | **PowerShell Administration Platform** | User provisioning, AD reports, repeatable scripts | Q035 | ⬜ Planned |
 | [10](projects/project-10-security-monitoring-ir/) | **Security Monitoring and Incident Response** | Event forwarding, lockout tracking, Wazuh/SIEM | Q036 | ⬜ Planned |
 | [11](projects/project-11-backup-disaster-recovery/) | **Backup, Restore, and Disaster Recovery** | System state backup, tested runbooks | Q037 full project; Q003/Q004 early proofs | 🟡 Q003/Q004 proofs complete; full P11 planned |
