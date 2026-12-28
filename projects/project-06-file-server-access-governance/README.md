@@ -75,6 +75,10 @@ I first checked whether a spare server could be reused. Two were switched off, b
 
 *WIN-FS01 on December 28, 2026, waiting for a person to read the licence and choose the password.*
 
+![Hyper-V settings of WIN-FS01 and Q032-TEST](screenshots/phase1-02-machines-on-the-host.png)
+
+*Read from the Hyper-V host on December 28, 2026: both machines are off, WIN-FS01 has no network card, and the test copy is on the private switch.*
+
 ## Phase 2: Domain Join
 
 This step waits for me. The installer dates from March 2022, so the server must be updated before it joins. The [approval guide](docs/steps-that-need-approval.md) has the order, the checks and the undo. Joining will also give Project 05 the real member server its last phase is waiting for.
@@ -82,6 +86,10 @@ This step waits for me. The installer dates from March 2022, so the server must 
 ## Phase 3: Install The File Server Role
 
 The file server, quota and backup features were added to the disk before its first start. That avoided connecting it to anything. DFS Namespaces was in the original plan, but one server with seven shares does not need it, so I left it out.
+
+![Roles installed on WIN-FS01](screenshots/phase3-01-installed-roles.png)
+
+*The saved readback from WIN-FS01: its version, disks and installed features.*
 
 ## Phase 4: Create Department Shares
 
@@ -91,17 +99,41 @@ The [setup script](scripts/Set-P06FileServer.ps1) makes seven encrypted shares. 
 
 Each folder drops inherited access and names only SYSTEM, administrators and its own groups. Eight test people then tried to read and write in all seven shares, and [all 112 answers](evidence/isolated-test-results.csv) matched the table. A Finance person could not change permissions, even on a file they had made. This test used local groups with the planned names, so putting people in GG groups and GG groups in DL groups still has to be checked in the domain.
 
+![Access test results](screenshots/phase5-01-access-test-results.png)
+
+*All 139 results by area, and what the HR test person could and could not do.*
+
 ## Phase 6: Shadow Copies
 
 The server keeps a copy at 7 AM and noon for 30 days. In the test, the copy script worked and an administrator restored a deleted file from it. I could not prove that a person can restore their own file: the share listed no old versions, even for a copy made with Microsoft's own tool on another drive. Windows was still waiting at its first-run screens, which may be the reason, so the [open result](evidence/open-previous-versions.txt) is kept and both remaining checks are in the approval guide.
+
+![Shadow copy and backup tests](screenshots/phase6-01-shadow-copy-and-backup-tests.png)
+
+*An administrator got the deleted file back from the copy and from the backup, with the same text.*
+
+![Windows Server Backup restore output](screenshots/phase6-02-restore-output.png)
+
+*The saved output of the restore: six files recovered, none failed.*
 
 ## Phase 7: File Auditing
 
 The folders record attempts to change or delete files. In the test, a delete appeared as [event 4663](evidence/audit-event.txt) with the person and the file name. The real setting will come from a new policy limited to WIN-FS01. The [policy script](scripts/New-P06AuditPolicy.ps1) refuses to link it if any other computer could receive it.
 
+![Delete event 4663](screenshots/phase7-01-delete-event.png)
+
+*The saved event names the test person and the file they deleted.*
+
 ## Phase 8: Quotas And File Screens
 
 Each folder has a hard 10 GB limit and refuses programs and scripts. An 11 GB file was refused as "disk full" while the disk had far more space free, and a small file still saved. A file screen looks only at the name, so it slows down mistakes and simple malware but does not stop a renamed file.
+
+![Limits and file screens on WIN-FS01](screenshots/phase8-01-limits-on-win-fs01.png)
+
+*Read back from WIN-FS01: the size limit in bytes and the active file screen on every folder.*
+
+![Limit and file screen tests](screenshots/phase8-02-limit-tests.png)
+
+*The same limits tried on the test copy, with the hidden-folder test from Phase 9.*
 
 ## Phase 9: Access-Based Enumeration
 
