@@ -1,0 +1,21 @@
+wbadmin 1.0 - Backup command-line tool
+(C) Copyright Microsoft Corporation. All rights reserved.
+
+Retrieving volume information...
+This will back up Data(D:) (Selected Files) to E:.
+The backup operation to E: is starting.
+Creating a shadow copy of the volumes specified for backup...
+Please wait while files to backup for volume Data(D:) are identified. 
+This might take several minutes.
+Creating a shadow copy of the volumes specified for backup...
+Please wait while files to backup for volume Data(D:) are identified. 
+This might take several minutes.
+The backup of volume Data(D:) completed successfully.
+Summary of the backup operation:
+------------------
+
+The backup operation successfully completed.
+The backup of volume Data(D:) completed successfully.
+Log of files successfully backed up:
+C:\Windows\Logs\WindowsServerBackup\Backup-28-12-2026_09-28-36.log
+

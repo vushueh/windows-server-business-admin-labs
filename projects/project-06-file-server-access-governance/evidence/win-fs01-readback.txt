@@ -1,0 +1,117 @@
+
+CsName   WindowsProductName                      OsVersion  OsBuildNumber
+------   ------------------                      ---------  -------------
+WIN-FS01 Windows Server 2022 Standard Evaluation 10.0.20348 20348
+
+DriveLetter FileSystemLabel         Size SizeRemaining
+----------- ---------------         ---- -------------
+            SYSTEM             268435456     237989888
+C           Windows          85607837696   74335031296
+D           Data            214730534912  214086352896
+
+Name
+----
+FileAndStorage-Services
+File-Services
+FS-FileServer
+FS-Resource-Manager
+Storage-Services
+NET-Framework-45-Features
+NET-Framework-45-Core
+NET-WCF-Services45
+NET-WCF-TCP-PortSharing45
+Windows-Defender
+RSAT
+RSAT-Role-Tools
+RSAT-File-Services
+RSAT-FSRM-Mgmt
+System-DataArchiver
+PowerShellRoot
+PowerShell
+Windows-Server-Backup
+WoW64-Support
+XPS-Viewer
+
+Name     Path               EncryptData FolderEnumerationMode
+----     ----               ----------- ---------------------
+ADMIN$   C:\Windows               False          Unrestricted
+Archives D:\Shares\Archives        True           AccessBased
+C$       C:\                      False          Unrestricted
+D$       D:\                      False          Unrestricted
+IPC$                              False          Unrestricted
+Shared   D:\Shares\Shared          True           AccessBased
+
+Path                        Size SoftLimit
+----                        ---- ---------
+D:\Shares\Finance    10737418240     False
+D:\Shares\HR         10737418240     False
+D:\Shares\IT         10737418240     False
+D:\Shares\Management 10737418240     False
+D:\Shares\Sales      10737418240     False
+D:\Shares\Shared     10737418240     False
+D:\Shares\Archives   10737418240     False
+
+Path                 Active IncludeGroup
+----                 ------ ------------
+D:\Shares\Finance      True {P06 Blocked files}
+D:\Shares\HR           True {P06 Blocked files}
+D:\Shares\IT           True {P06 Blocked files}
+D:\Shares\Management   True {P06 Blocked files}
+D:\Shares\Sales        True {P06 Blocked files}
+D:\Shares\Shared       True {P06 Blocked files}
+D:\Shares\Archives     True {P06 Blocked files}
+
+TaskName          State
+--------          -----
+P06 Shadow copies Ready
+
+D:\Shares\Archives
+
+IdentityReference      FileSystemRights IsInherited
+-----------------      ---------------- -----------
+NT AUTHORITY\SYSTEM         FullControl       False
+BUILTIN\Administrators      FullControl       False
+
+D:\Shares\Finance
+
+IdentityReference      FileSystemRights IsInherited
+-----------------      ---------------- -----------
+NT AUTHORITY\SYSTEM         FullControl       False
+BUILTIN\Administrators      FullControl       False
+
+D:\Shares\HR
+
+IdentityReference      FileSystemRights IsInherited
+-----------------      ---------------- -----------
+NT AUTHORITY\SYSTEM         FullControl       False
+BUILTIN\Administrators      FullControl       False
+
+D:\Shares\IT
+
+IdentityReference      FileSystemRights IsInherited
+-----------------      ---------------- -----------
+NT AUTHORITY\SYSTEM         FullControl       False
+BUILTIN\Administrators      FullControl       False
+
+D:\Shares\Management
+
+IdentityReference      FileSystemRights IsInherited
+-----------------      ---------------- -----------
+NT AUTHORITY\SYSTEM         FullControl       False
+BUILTIN\Administrators      FullControl       False
+
+D:\Shares\Sales
+
+IdentityReference      FileSystemRights IsInherited
+-----------------      ---------------- -----------
+NT AUTHORITY\SYSTEM         FullControl       False
+BUILTIN\Administrators      FullControl       False
+
+D:\Shares\Shared
+
+IdentityReference                           FileSystemRights IsInherited
+-----------------                           ---------------- -----------
+NT AUTHORITY\Authenticated Users ReadAndExecute, Synchronize       False
+NT AUTHORITY\SYSTEM                              FullControl       False
+BUILTIN\Administrators                           FullControl       False
+

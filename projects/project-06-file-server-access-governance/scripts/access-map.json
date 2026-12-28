@@ -1,0 +1,14 @@
+{
+  "root": "D:\\Shares",
+  "quotaGB": 10,
+  "blockedExtensions": ["*.exe","*.com","*.scr","*.pif","*.msi","*.dll","*.bat","*.cmd","*.ps1","*.psm1","*.vbs","*.vbe","*.js","*.jse","*.wsf","*.wsh","*.hta","*.lnk"],
+  "shares": [
+    {"name":"Finance","grants":[{"group":"DL-Finance-Share-RW","ntfs":"Modify","share":"Change"},{"group":"DL-Finance-Share-RO","ntfs":"ReadAndExecute","share":"Read"}]},
+    {"name":"HR","grants":[{"group":"DL-HR-Share-RW","ntfs":"Modify","share":"Change"}]},
+    {"name":"IT","grants":[{"group":"DL-IT-Share-Full","ntfs":"FullControl","share":"Full"},{"group":"DL-IT-Share-RW","ntfs":"Modify","share":"Change"}]},
+    {"name":"Management","grants":[{"group":"DL-Management-Share-RW","ntfs":"Modify","share":"Change"}]},
+    {"name":"Sales","grants":[{"group":"DL-Sales-Share-RW","ntfs":"Modify","share":"Change"}]},
+    {"name":"Shared","grants":[{"sid":"S-1-5-11","ntfs":"ReadAndExecute","share":"Read"}]},
+    {"name":"Archives","grants":[]}
+  ]
+}

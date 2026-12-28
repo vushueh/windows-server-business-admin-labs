@@ -1,0 +1,19 @@
+[APPLY] root D:\Shares: administrators and SYSTEM only
+[APPLY] file group 'P06 Blocked files': *.exe *.com *.scr *.pif *.msi *.dll *.bat *.cmd *.ps1 *.psm1 *.vbs *.vbe *.js *.jse *.wsf *.wsh *.hta *.lnk
+[APPLY] D:\Shares\Finance <- administrators only
+[APPLY] share Finance: waits for the domain groups
+[APPLY] D:\Shares\HR <- administrators only
+[APPLY] share HR: waits for the domain groups
+[APPLY] D:\Shares\IT <- administrators only
+[APPLY] share IT: waits for the domain groups
+[APPLY] D:\Shares\Management <- administrators only
+[APPLY] share Management: waits for the domain groups
+[APPLY] D:\Shares\Sales <- administrators only
+[APPLY] share Sales: waits for the domain groups
+[APPLY] D:\Shares\Shared <- S-1-5-11=ReadAndExecute
+[APPLY] share Shared: encrypted, no offline copies, hides folders a person cannot open
+[APPLY] D:\Shares\Archives <- administrators only
+[APPLY] share Archives: encrypted, no offline copies, hides folders a person cannot open
+[APPLY] SMB 1 off, signing required
+[APPLY] shadow copies 07:00 and 12:00 every day, removed after 30 days
+[APPLY] finished stage PreJoin

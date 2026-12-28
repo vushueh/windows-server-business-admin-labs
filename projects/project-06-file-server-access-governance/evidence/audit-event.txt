@@ -1,0 +1,23 @@
+An attempt was made to access an object.
+
+Subject:
+	Security ID:		S-1-5-21-1244390113-2948904737-2056062779-1010
+	Account Name:		q032-hr
+	Account Domain:		Q032-TEST
+	Logon ID:		0x67C95
+
+Object:
+	Object Server:		Security
+	Object Type:		File
+	Object Name:		D:\Shares\HR\by-q032-hr.txt
+	Handle ID:		0x1b30
+	Resource Attributes:	S:AI
+
+Process Information:
+	Process ID:		0x4
+	Process Name:		
+
+Access Request Information:
+	Accesses:		DELETE
+				
+	Access Mask:		0x10000
