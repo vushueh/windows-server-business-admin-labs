@@ -69,7 +69,7 @@ without touching the other families.
 | [project-03-dns-engineering](project-03-dns-engineering/) | AD-integrated DNS, Route10 `localdomain` forwarding, split DNS, secondary DNS, broken DNS troubleshooting | ✅ Complete — 2026-07-03 |
 | [project-04-dhcp-ipam](project-04-dhcp-ipam/) | Route10/OPNsense DHCP authority validation, AD DNS client behavior, Hyper-V VM addressing, optional Windows DHCP design | ✅ Complete — 2026-07-03 |
 | [project-05-gpo-security-baselines](project-05-gpo-security-baselines/) | Password/lockout policy, Windows Firewall GPO, audit policy, logon restrictions | ✅ Complete — 2026-12-24; Phase 9 server half deferred ([closeout](project-05-gpo-security-baselines/project-closeout.md)) |
-| [project-06-file-server-access-governance](project-06-file-server-access-governance/) | Department shares, AGDLP groups, auditing, access reviews, ransomware-resistant structure | ⬜ Planned |
+| [project-06-file-server-access-governance](project-06-file-server-access-governance/) | Department shares, AGDLP groups, auditing, access reviews, ransomware-resistant structure | 🟡 In Progress |
 | [project-07-windows-client-lifecycle](project-07-windows-client-lifecycle/) | Domain join, RSAT, local admin control, baseline GPOs, test users, workstation hardening | ⬜ Planned |
 | [project-08-hyperv-operations](project-08-hyperv-operations/) | Virtual switch design, VLANs, checkpoints policy, VM inventory, backup, recovery; historical Q011 and Q012 Hyper-V platform proof | 🟡 Q011 migrated and Q012 completed in the Linux portfolio; full P08 planned |
 | [project-09-powershell-admin-platform](project-09-powershell-admin-platform/) | User provisioning, AD reports, stale account cleanup, Hyper-V reports, repeatable scripts | ⬜ Planned |

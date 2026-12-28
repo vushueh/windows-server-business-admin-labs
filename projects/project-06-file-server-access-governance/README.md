@@ -1,118 +1,151 @@
-# Project 06 — File Server, NTFS, and Access Governance
+# Project 06: File Server, NTFS, and Access Governance
 
-**Status:** ⬜ Planned (requires Projects 02 and 05 complete)
-**Skill:** `/winserver-p06` — written when this project starts
+- **Status:** In Progress
+- **Project / Queue ID:** WIN-P06 / Q032
+- **Owner:** windows-server-business-admin-labs
+- **Scope:** one new file server, WIN-FS01, on the Hyper-V host
+- **Risk:** the build is isolated. Joining the domain, changing groups or policies, and copying real files each need my separate approval.
 
-## Objective
+## Why This Matters
 
-Build a dedicated file server (WIN-FS01) as a Hyper-V VM, migrate file serving off the DC,
-create department shares with NTFS AGDLP permissions, enable file auditing, and establish
-a repeatable access review process. Implement ransomware-resistant folder structure.
-
-**Why sixth:** The DC currently runs the File Server role (a security risk — a compromised
-share = a compromised DC). WIN-FS01 isolates this risk. AGDLP groups from P02 and GPOs
-from P05 must exist before NTFS permission assignments make sense.
+Files should not live on a domain controller. If somebody breaks into a shared folder there, they are on the machine that controls every account. I want a separate file server where each department opens only its own folder, and where I can prove who has access.
 
 ## Portfolio Summary
 
-**Situation:** File Server role runs on the DC — a compromised share grants DC-level access.
-No department share structure, no AGDLP permissions, no file auditing, no shadow copies.
-Access is undocumented with no review process.
+**Situation:** My main domain controller also has the file server role. There is no department folder structure, no record of file changes, and no access review.
 
-**Task:** Stand up WIN-FS01 as a dedicated VM, move file serving off the DC, implement AGDLP
-permissions, enable auditing and shadow copies, and create a repeatable access review process.
+**Task:** Build a separate file server, give access through groups only, and test the design before it touches the real domain.
 
-**Action:** _(completed when project runs)_
+**Action:** I had the server built by script, with no connection to a real network. The same script was tried on a throwaway copy by eight test people against seven shares.
 
-**Result:** _(completed when project runs)_
+**Result:** WIN-FS01 exists with its folders, limits and daily copies in place. All 139 checks passed on the isolated copy on December 28, 2026. One thing is still open: a person restoring their own file. Nothing in the real domain has changed.
 
-## Environment Context
+## How To Read This Project
 
-- DC: WIN-PRQD8TJG04M (file server role currently on DC — to be offloaded)
-- New file server: WIN-FS01 (Hyper-V VM — created in this project)
-- Groups: GG-Finance-Users, GG-HR-Users, GG-IT-Users, GG-IT-Admins, GG-Management-Users, GG-Sales-Users (created in P02)
-- Domain Local Groups: DL-Finance-Share-RW, DL-HR-Share-RW, DL-IT-Share-RW, DL-IT-Share-Full, DL-Management-Share-RW, DL-Sales-Share-RW (P02)
+| Reader | Start here |
+|---|---|
+| Hiring manager | [Portfolio Summary](#portfolio-summary) and [What I Proved](#what-i-proved) |
+| Technical reviewer | [Phase Status](#phase-status) and [Technical Evidence](#technical-evidence) |
+| Future operator | [Steps that need approval](docs/steps-that-need-approval.md) |
 
-## Target Share Structure
+## My Test Boundary
 
-```
-\\WIN-FS01\
-  ├── Finance\       → DL-Finance-Share-RW (Modify), DL-Finance-Share-RO (ReadOnly)
-  ├── HR\            → DL-HR-Share-RW (Modify)
-  ├── IT\            → DL-IT-Share-Full (Full Control)
-  ├── Management\    → DL-Management-Share-RW (Modify)
-  ├── Sales\         → DL-Sales-Share-RW (Modify)
-  ├── Shared\        → Authenticated Users (Read) — company-wide read share
-  └── Archives\      → Domain Admins only — retired/archived content
-```
+WIN-FS01 has no network card. The throwaway copy, Q032-TEST, has one card on an empty private switch, because Windows cannot open even its own shares without a card. Neither can reach my network, the domain or the internet.
 
-## Ransomware-Resistant Design
+No password is stored in any script. Test people got random passwords that lived only in memory, and their accounts were turned off after each run. I left the Microsoft licence screen and the administrator password for the console.
 
-- Shadow Copies enabled on WIN-FS01 (2× daily snapshots, 30-day retention)
-- Screened file extensions: block .exe, .bat, .ps1 uploads to shares
-- File Server Resource Manager (FSRM) quotas per department share
-- Access-Based Enumeration (ABE) enabled — users only see shares they can access
+## Who Can Open What
 
-## Phases
+| Share | Can change files | Can only read |
+|---|---|---|
+| Finance | DL-Finance-Share-RW | DL-Finance-Share-RO (new, not created yet) |
+| HR | DL-HR-Share-RW | |
+| IT | DL-IT-Share-RW; DL-IT-Share-Full also controls permissions | |
+| Management | DL-Management-Share-RW | |
+| Sales | DL-Sales-Share-RW | |
+| Shared | Administrators | Everyone who signs in |
+| Archives | Administrators | |
 
-| # | Phase | Key Action |
-|---|-------|------------|
-| 1 | Create WIN-FS01 VM | Hyper-V VM: 2 vCPU, 4GB RAM, 80GB OS + 200GB data disk |
-| 2 | Domain Join WIN-FS01 | Join to Chongong.local, move to ManagedComputers\Servers OU |
-| 3 | Install File Server Role | FS-FileServer, FSRM, DFS Namespaces |
-| 4 | Create Department Shares | Finance, HR, IT, Management, Sales, Shared, Archives |
-| 5 | Apply NTFS AGDLP Permissions | Remove inheritance, assign DL-* groups only — no direct user permissions |
-| 6 | Configure Shadow Copies | Enable VSS on data volume, 2× daily schedule |
-| 7 | Enable File Auditing | Object Access GPO linked to ManagedComputers\Servers — log all write/delete |
-| 8 | FSRM Quotas and Screens | 10GB quota per dept, block executable extensions |
-| 9 | Access-Based Enumeration | Enable ABE on all shares |
-| 10 | Access Review Process | PowerShell report: who is in each DL-* group and what share does it grant |
-| 11 | Migrate Files from DC | Move any existing shares from WIN-PRQD8TJG04M to WIN-FS01 |
-| 12 | Document + Push | Share layout, AGDLP map, STAR summary |
+The scripts read this table from one file, [access-map.json](scripts/access-map.json).
 
-## Phase Detail
+## Phase Status
 
-### Phase 5 — NTFS AGDLP Assignment
-```powershell
-# Remove inherited permissions and assign DL-* groups
-$Path = "D:\Shares\Finance"
-$Acl = Get-Acl $Path
-$Acl.SetAccessRuleProtection($true, $false)   # disable inheritance, remove inherited
+"Tested" means it worked on the isolated copy. It is not a claim about the real domain.
 
-# Add explicit admin and system control before adding access groups.
-$Acl.AddAccessRule((New-Object System.Security.AccessControl.FileSystemAccessRule(
-  "BUILTIN\Administrators", "FullControl", "ContainerInherit,ObjectInherit", "None", "Allow")))
-$Acl.AddAccessRule((New-Object System.Security.AccessControl.FileSystemAccessRule(
-  "NT AUTHORITY\SYSTEM", "FullControl", "ContainerInherit,ObjectInherit", "None", "Allow")))
+| Phase | Work | Status |
+|---:|---|---|
+| 1 | Create WIN-FS01 VM | Complete: built December 28, 2026, not signed in yet |
+| 2 | Domain join | Planned, needs approval |
+| 3 | Install file server role | Complete |
+| 4 | Create department shares | Tested; waits for the domain groups |
+| 5 | Apply NTFS permissions | Tested; waits for the domain groups |
+| 6 | Shadow copies | In Progress: two checks wait for the first sign-in |
+| 7 | File auditing | Tested with a local setting; the policy needs approval |
+| 8 | Quotas and file screens | Complete on WIN-FS01; behavior tested on the copy |
+| 9 | Access-based enumeration | Tested |
+| 10 | Access review process | Script written, not run |
+| 11 | Copy files from the domain controller | Planned, needs approval for each share |
+| 12 | Document and publish | In Progress |
 
-# Add DL-Finance-Share-RW: Modify
-$Rule = New-Object System.Security.AccessControl.FileSystemAccessRule(
-  "CHONGONG\DL-Finance-Share-RW", "Modify", "ContainerInherit,ObjectInherit", "None", "Allow")
-$Acl.AddAccessRule($Rule)
-Set-Acl -Path $Path -AclObject $Acl
-```
+## Phase 1: Create WIN-FS01
 
-### Phase 10 — Access Review Report
-```powershell
-# Who can access Finance share?
-Get-ADGroupMember "DL-Finance-Share-RW" | ForEach-Object {
-  if ($_.objectClass -eq "group") { Get-ADGroupMember $_.SamAccountName }
-  else { $_ }
-} | Select-Object Name, SamAccountName | Sort-Object Name
-```
+I first checked whether a spare server could be reused. Two were switched off, but one holds the proof for Project 05 and the other waits for my decision about deleting it, so I chose a new machine. The [build script](scripts/New-P06Vm.ps1) unpacks Windows Server 2022 from an installer whose fingerprint matched my earlier record. It refuses to run if a name or folder already exists. That gave me a clean disk for both the test copy and the real server. WIN-FS01 then set up its own data disk and folders and switched itself off.
 
-## Verification Commands
+![WIN-FS01 waiting at the Microsoft licence screen](screenshots/phase1-01-win-fs01-licence-screen.png)
 
-```powershell
-# Confirm share permissions
-Get-SmbShareAccess -Name Finance
+*WIN-FS01 on December 28, 2026, waiting for a person to read the licence and choose the password.*
 
-# Confirm NTFS (shows inherited vs explicit)
-(Get-Acl "\\WIN-FS01\Finance").Access | Select-Object IdentityReference, FileSystemRights, IsInherited
+## Phase 2: Domain Join
 
-# Confirm shadow copies
-Get-WmiObject Win32_ShadowCopy -ComputerName WIN-FS01
+This step waits for me. The installer dates from March 2022, so the server must be updated before it joins. The [approval guide](docs/steps-that-need-approval.md) has the order, the checks and the undo. Joining will also give Project 05 the real member server its last phase is waiting for.
 
-# Confirm audit policy active
-auditpol /get /subcategory:"File System"
-```
+## Phase 3: Install The File Server Role
+
+The file server, quota and backup features were added to the disk before its first start. That avoided connecting it to anything. DFS Namespaces was in the original plan, but one server with seven shares does not need it, so I left it out.
+
+## Phase 4: Create Department Shares
+
+The [setup script](scripts/Set-P06FileServer.ps1) makes seven encrypted shares. The earlier guide gave share access only to Domain Admins, which would have locked every department out. The script now grants each department group at the share as well as on the folder. On the real server, the department folders stay administrators-only until the domain groups are available.
+
+## Phase 5: Apply NTFS Permissions
+
+Each folder drops inherited access and names only SYSTEM, administrators and its own groups. Eight test people then tried to read and write in all seven shares, and [all 112 answers](evidence/isolated-test-results.csv) matched the table. A Finance person could not change permissions, even on a file they had made. This test used local groups with the planned names, so putting people in GG groups and GG groups in DL groups still has to be checked in the domain.
+
+## Phase 6: Shadow Copies
+
+The server keeps a copy at 7 AM and noon for 30 days. In the test, the copy script worked and an administrator restored a deleted file from it. I could not prove that a person can restore their own file: the share listed no old versions, even for a copy made with Microsoft's own tool on another drive. Windows was still waiting at its first-run screens, which may be the reason, so the [open result](evidence/open-previous-versions.txt) is kept and both remaining checks are in the approval guide.
+
+## Phase 7: File Auditing
+
+The folders record attempts to change or delete files. In the test, a delete appeared as [event 4663](evidence/audit-event.txt) with the person and the file name. The real setting will come from a new policy limited to WIN-FS01. The [policy script](scripts/New-P06AuditPolicy.ps1) refuses to link it if any other computer could receive it.
+
+## Phase 8: Quotas And File Screens
+
+Each folder has a hard 10 GB limit and refuses programs and scripts. An 11 GB file was refused as "disk full" while the disk had far more space free, and a small file still saved. A file screen looks only at the name, so it slows down mistakes and simple malware but does not stop a renamed file.
+
+## Phase 9: Access-Based Enumeration
+
+This hides folders inside a share from people who cannot open them, and the test confirmed it. The original plan said it hides the shares themselves. It does not: a person can still see the name HR, but is refused when they open it.
+
+## Phase 10: Access Review
+
+The [review script](scripts/Get-P06AccessReview.ps1) lists every person, the share they reach and the groups that gave it to them. It flags disabled accounts and anyone added directly instead of through a GG group. It only reads, and it has not been run against the domain yet.
+
+## Phase 11: Copy Files From The Domain Controller
+
+The [copy script](scripts/Copy-P06Share.ps1) never overwrites or deletes, and it compares every file afterwards. I tried it on throwaway folders, where it kept an existing file and reported the clash. Real folders wait until I have seen what is shared today and approved each one.
+
+## Phase 12: Document And Publish
+
+This page, the scripts and the test results are published as the work happens. The project closes only when the steps that need approval are done or formally deferred.
+
+## What I Proved
+
+- Seven shares gave the right answer to eight people: 112 of 112 checks.
+- People were refused where they should be: other departments, blocked file types and oversized files.
+- A deleted file came back from a shadow copy and from a backup, with the same text.
+- Running the setup twice gave the same plan both times.
+
+## What Is Not Proved Yet
+
+- Anything in the real domain, including the group nesting.
+- A person restoring their own file, and the daily copy starting by itself.
+- Access from another computer. The test people used the server itself.
+
+## Technical Evidence
+
+- [All test results](evidence/isolated-test-results.csv), [share access](evidence/share-access.csv) and [folder access](evidence/folder-access.csv)
+- [Backup](evidence/backup.txt) and [restore](evidence/restore.txt) output
+- [Test script](scripts/Test-P06Isolated.ps1)
+- WIN-FS01 as built: [settings read back](evidence/win-fs01-readback.txt) and [what the script did](evidence/win-fs01-apply.txt)
+
+## Reproduce Or Re-Verify
+
+1. Read the header of each file in [scripts](scripts/). Never run the guest scripts on a domain controller; they refuse, but do not rely on it.
+2. On a Hyper-V host, run `New-P06Vm.ps1` with `-Step Base`, then `-Step Seal`, then `-Step Vm -Name Q032-TEST`.
+3. The test copy runs its checks and shuts down. The results are on its disk in `C:\Q032\out`.
+4. To clean up, delete only the Q032-TEST machine, its folder and the `Q032-Private` switch.
+
+## What Happens Next
+
+The next step is mine: the first sign-in on WIN-FS01. The rest follows in the [approval guide](docs/steps-that-need-approval.md), one step at a time.

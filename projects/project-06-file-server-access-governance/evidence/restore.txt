@@ -1,0 +1,21 @@
+wbadmin 1.0 - Backup command-line tool
+(C) Copyright Microsoft Corporation. All rights reserved.
+
+Retrieving volume information...
+You have chosen to recover the file(s) D:\Shares\Finance from the 
+backup created on 12/28/2026 2:28 AM to D:\RestoreTest-0074abb5-878a-4f57-9515-7fffe580ef87.
+Preparing to recover files...
+
+Successfully recovered D:\Shares\Finance to D:\RestoreTest-0074abb5-878a-4f57-9515-7fffe580ef87\.
+The recovery operation completed.
+Summary of the recovery operation:
+--------------------
+
+Recovery of D:\Shares\Finance to D:\RestoreTest-0074abb5-878a-4f57-9515-7fffe580ef87\ successfully completed.
+Total bytes recovered: 63 bytes
+Total files recovered: 6
+Total files failed: 0
+
+Log of files successfully recovered:
+C:\Windows\Logs\WindowsServerBackup\FileRestore-28-12-2026_09-29-08.log
+

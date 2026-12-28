@@ -91,7 +91,7 @@ Never: Codex does not execute live server commands.
 | SSH access | `ssh -i claude_winserver_2022_ed25519 Administrator@100.81.197.116` | Ed25519 key |
 | Domain | Chongong.local / CHONGONG | Windows2016Domain functional level |
 | Joined computers | RADIUS01, GITEA, 5× DESKTOP machines | Already domain-joined |
-| WIN-FS01 | TBD (Project 06) | Hyper-V VM to be created |
+| WIN-FS01 | No network yet (Project 06) | Hyper-V VM built 2026-12-28; off, not signed in, not in the domain |
 | WIN-WS01 | TBD (Project 07) | Hyper-V VM to be created |
 | OPNsense | Hyper-V VM | Will authenticate to NPS (Project 13) |
 

@@ -1,0 +1,3 @@
+share lists: OK 
+person opens it: IO 0x80070002
+first-run screens finished: False

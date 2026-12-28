@@ -2469,3 +2469,20 @@ Codex writes here after every session. Claude reads this to stay in sync.
 - Updated the project README and closeout, both historical test records, independent audit, and owner navigation. The closeout contains every deferred trigger; the accepted 10 links and test-endpoint observations are not claimed as universal production receipt.
 - No domain, VM, backup, access or security changes were made for this documentation closeout. Original full rollback, negative tests, Windows 11 and real production RSoP remain deferred, including independent DC02 readback.
 - The family queue and relevant cross-repo records have their own coordinated status publication. Q032 was not started.
+
+## Session - 2026-12-28 - Q032 started, WIN-FS01 built (Claude Code)
+
+### What I did
+
+- Leonel asked for Q032 to be started and for everything possible to be done without them.
+- Built WIN-FS01 with no network card, and a throwaway copy, Q032-TEST, on the empty private switch Q032-Private.
+- Ran 139 checks on the copy; all passed. A person restoring their own file is still open.
+- Codex reviewed the scripts read-only; 19 findings were fixed before use.
+
+### Cross-family impacts
+
+- None. No domain, policy, DNS, network or existing VM change.
+
+### Open questions
+
+- None. The steps that need Leonel's approval are in the project folder.
