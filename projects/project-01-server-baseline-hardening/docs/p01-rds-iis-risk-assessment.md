@@ -1,5 +1,7 @@
 # Project 01 — Phase 4: RDS / IIS / NPS Risk Assessment
 
+> **Later note, December 28, 2026:** no Remote Desktop deployment exists on this server, so WIN-RDS01 and WIN-RDWEB01 are not built. See [One Shared Windows Server](../../../shared-server/README.md). The record below is unchanged.
+
 **Date:** 2026-06-22
 **Method:** Manual GUI walkthrough on `WIN-PRQD8TJG04M` (Server Manager, ADUC, IIS Manager,
 Network Policy Server), plus one read-only AD query for `__vmware__` (no GUI screenshot

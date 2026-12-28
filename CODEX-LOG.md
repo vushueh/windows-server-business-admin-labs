@@ -2486,3 +2486,24 @@ Codex writes here after every session. Claude reads this to stay in sync.
 ### Open questions
 
 - None. The steps that need Leonel's approval are in the project folder.
+
+## Session - 2026-12-28 - One shared server plan (Claude Code, reviewed by Astra 6.3)
+
+### What I did
+
+- Leonel asked that projects build on one Windows Server instead of a new one each time, and that each project has a prepared part and a practical part for them.
+- Read all plans from P06 to P13. Astra 6.3 made its own read-only review; both found no project that needs a new Windows Server.
+- Added `shared-server/`: rules, a map of who owns what, and a read-only check for earlier projects.
+- Read from WIN-PRQD8TJG04M without changing anything: the RDS roles are installed but no deployment exists, and Windows Admin Center and a Wazuh agent already run there.
+- Adjusted P06 to P13, the roadmap, topology, naming rules and both skills.
+- Astra 6.3 then reviewed the finished edits: 15 findings, all handled. Several were older mistakes, such as deleting `testuser` and replacing an existing backup schedule.
+- Tested the check on a PC with passing entries and planted faults. It has not run on WIN-FS01 yet.
+
+### Cross-family impacts
+
+- Plans only. P13 now tests RADIUS failure on one device instead of stopping the service for everybody.
+
+### Open questions
+
+- A permanent licence for WIN-FS01 before its evaluation ends.
+- Windows Admin Center on the domain controller is not supported and should move in P09.

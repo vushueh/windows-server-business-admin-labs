@@ -60,6 +60,10 @@ without touching the other families.
 | P12 M365/Entra | ServiceNow planning | Users, groups, licenses, and mail workflows become ticket/service-request sources. |
 | P13 Identity Integration | CML, CCNA, OPNsense, Proxmox, FreePBX | Prove one AD identity across the whole lab with local fallback. |
 
+## One Shared Server
+
+Projects from P06 onwards build on WIN-FS01. Each project page says what Claude prepares and what I practise. See [One Shared Windows Server](../shared-server/README.md).
+
 ## Core Projects
 
 | Project | Focus | Status |

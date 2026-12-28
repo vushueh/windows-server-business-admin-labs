@@ -56,33 +56,53 @@ starts.
 
 Audit and properly configure the Hyper-V infrastructure on WIN-PRQD8TJG04M.
 Design virtual switch architecture with VLAN awareness, enforce checkpoint policy,
-migrate the RDS farm off the DC onto dedicated VMs, and establish a VM backup strategy.
+plan how the unused RDS roles leave the DC, and establish a VM backup strategy.
 
-**Why eighth:** Projects 06 and 07 create new VMs (WIN-FS01, WIN-WS01). By Project 08,
-the 13 existing VMs need to be properly inventoried and organized before more are added.
-The RDS migration off the DC is the highest-risk remediation item from P01 — it requires
-proper Hyper-V virtual switch design to execute safely.
+**Why eighth:** Projects 06 and 07 create WIN-FS01 and WIN-WS01. By Project 08, all VMs on the
+host need a proper inventory. The RDS roles on the DC are the highest-risk item from P01,
+and removing them needs a tested way back.
 
 ## Portfolio Summary
 
 **Situation:** Hyper-V hosts 13 undocumented VMs with no inventory, no formal virtual switch
-design, automatic checkpoints running on production VMs, and the RDS farm on the DC — the
+design, automatic checkpoints running on production VMs, and the RDS roles on the DC — the
 highest-risk security finding from P01.
 
 **Task:** Inventory and organize all VMs, design proper virtual switch architecture, enforce
-checkpoint policy, migrate the RDS farm off the DC onto dedicated VMs, and establish a tested
+checkpoint policy, prepare the removal of the RDS roles from the DC, and establish a tested
 VM backup process.
 
 **Action:** _(completed when project runs)_
 
 **Result:** _(completed when project runs)_
 
+## How This Project Runs
+
+**Where it runs:** the Hyper-V host. Risky practice runs on Q032-TEST, the throwaway copy. No new Windows Server is needed; see [One Shared Windows Server](../../shared-server/README.md).
+
+### Part 1: Claude Prepares
+
+- Read the list of virtual machines, switches and checkpoints. Nothing is changed.
+- Refresh the throwaway copy and check that it has no way into my network.
+- Write the removal plan for the old Remote Desktop roles and try it on the copy.
+
+### Part 2: I Practise, With Claude Guiding
+
+- I check the inventory against Hyper-V Manager and fill in what each machine is for.
+- I make a checkpoint, break the copy, and roll it back.
+- I export the copy and start it again from the export.
+
+**My practical case:** An update breaks a machine at five in the afternoon. I decide between a checkpoint, a backup and a repair, bring it back, and explain why a domain controller must never be rolled back this way.
+
+Every step that changes a live system still waits for my yes. Before and after the work, the [server check](../../shared-server/README.md#the-check-that-protects-earlier-projects) shows that earlier projects still work.
+
 ## Environment Context
 
 - Hyper-V host: WIN-PRQD8TJG04M (also the DC — this is the risk)
 - Known VMs from AD: RADIUS01, GITEA (domain-joined); 11 others unknown
-- RDS farm currently on DC: Connection Broker, Gateway, Licensing, Session Host, Web Access
-- Target: migrate RDS to WIN-RDS01 + WIN-RDWEB01 (optional)
+- RDS roles installed on the DC: Connection Broker, Gateway, Licensing, Session Host, Web Access
+- Read on December 28, 2026: **no RDS deployment exists**, so there is no farm to move
+- Target: remove the unused roles. No RDS server is built
 
 ## Virtual Switch Target Design
 
@@ -91,15 +111,16 @@ VM backup process.
 | vSwitch-External | External | Bridges to physical NIC — internet/LAN access for VMs |
 | vSwitch-Internal | Internal | VM-to-VM + host communication — isolated lab segment |
 
-## RDS Migration Target
+## What Happens To The RDS Roles
 
-| Component | Current location | Target VM |
-|-----------|-----------------|-----------|
-| RD Session Host | WIN-PRQD8TJG04M (DC) | WIN-RDS01 |
-| RD Connection Broker | WIN-PRQD8TJG04M (DC) | WIN-RDWEB01 (optional) |
-| RD Gateway | WIN-PRQD8TJG04M (DC) | WIN-RDWEB01 (optional) |
-| RD Web Access | WIN-PRQD8TJG04M (DC) | WIN-RDWEB01 (optional) |
-| RD Licensing | WIN-PRQD8TJG04M (DC) | WIN-RDS01 or WIN-RDWEB01 |
+| Component on the DC | Plan |
+|---|---|
+| Session Host, Connection Broker, Gateway, Web Access, Licensing | Remove after Phases 5 to 8, in Q040 |
+| Administrator Remote Desktop | Stays. Windows allows two administrator sessions without these roles |
+| NPS (RADIUS) | Stays on the DC. It must be checked before and after, because RD Gateway uses it |
+| IIS | Leaves only if nothing else uses it |
+
+If I ever need a real Remote Desktop service for everyday users, that is a separate decision. Those people should not work on the file server.
 
 ## Phases
 
@@ -107,13 +128,13 @@ VM backup process.
 |---|-------|------------|
 | 1 | Full VM Inventory | Document all 13 VMs: name, state, vCPU, RAM, disk, network, purpose |
 | 2 | Virtual Switch Audit | Document current switch config, identify any broken VLAN assignments |
-| 3 | Virtual Switch Redesign | Create vSwitch-External and vSwitch-Internal per naming-standards.md |
-| 4 | Checkpoint Policy | Set ProductionCheckpoint on all production VMs, disable AutomaticCheckpoints |
-| 5 | Create WIN-RDS01 VM | New Hyper-V VM for RD Session Host role |
-| 6 | RDS Migration — Session Host | Move RD Session Host to WIN-RDS01, verify sessions work |
-| 7 | Create WIN-RDWEB01 VM | New Hyper-V VM for Broker, Gateway, Web Access, Licensing |
-| 8 | RDS Migration — Broker/GW/Web | Move remaining RDS roles off DC, verify full RDS farm on VMs |
-| 9 | Remove RDS from DC | Drain sessions, back up system state, then uninstall RDS roles during maintenance |
+| 3 | Virtual Switch Redesign | Practise with a private switch on the throwaway copy. Write the target design. The working `vSwitch-LAN` stays, because WIN-DC02 and others depend on it |
+| 4 | Checkpoint Policy | Try `ProductionOnly` on the throwaway copy, then apply it to a named list of VMs, never to all of them at once |
+| 5 | Check That RDS Is Not Used | Read deployments, sessions, licences, IIS sites and scheduled jobs on the DC |
+| 6 | Practise On The Copy | Install the same roles on the throwaway copy, use them, remove them, and write down what else disappears |
+| 7 | Protect What Shares The Roles | Save the NPS and IIS settings outside this repository. RD Gateway and NPS are connected, and NPS serves my network devices |
+| 8 | Write The Removal Plan | Order, checks, maintenance window and way back. This is also the preparation for Q040 |
+| 9 | Remove RDS From DC | Belongs to Q040 and needs its own approval, a system state backup and a planned restart |
 | 10 | VM Backup Strategy | Configure Windows Server Backup for all VMs; test restore one VM |
 | 11 | Document + Push | VM inventory sheet, switch design diagram, STAR summary |
 
@@ -139,16 +160,17 @@ Get-VM | ForEach-Object {
 
 ### Phase 4 — Checkpoint Policy
 ```powershell
-# Enforce Production checkpoints (VSS-consistent, no saved state)
-Get-VM | Set-VM -CheckpointType Production -AutomaticCheckpointsEnabled $false
+# ProductionOnly: consistent checkpoints, and no silent fallback to the other kind.
+# Name the machines. Do not include the domain controller WIN-DC02.
+Set-VM -Name 'Q032-TEST' -CheckpointType ProductionOnly -AutomaticCheckpointsEnabled $false
 ```
 
 ### Phase 9 — Remove RDS from DC
 ```powershell
 # Do not run while users are in active RDS sessions.
 # Preconditions:
-#   1. WIN-RDS01/WIN-RDWEB01 verified serving the farm
-#   2. No active sessions remain on WIN-PRQD8TJG04M
+#   1. Phases 5 to 8 finished: nobody uses the roles, and the removal worked on the copy
+#   2. No active sessions remain on WIN-PRQD8TJG04M, and NPS settings are saved
 #   3. DC system state backup completed
 #   4. Maintenance window approved because rebooting the DC affects AD/DNS/DHCP/NPS
 
@@ -171,8 +193,8 @@ Remove-WindowsFeature -Name $RdsFeatures -ComputerName WIN-PRQD8TJG04M -Restart:
 # Confirm RDS no longer on DC post-removal
 Get-WindowsFeature Remote-Desktop-Services -ComputerName WIN-PRQD8TJG04M
 
-# Confirm RDS farm healthy on new VMs
-Get-RDServer -ConnectionBroker WIN-RDWEB01.Chongong.local
+# Confirm RADIUS still runs after the removal
+Get-Service IAS -ComputerName WIN-PRQD8TJG04M
 
 # Confirm switch assignments
 Get-VMNetworkAdapter -VMName * | Select-Object VMName, SwitchName, IPAddresses

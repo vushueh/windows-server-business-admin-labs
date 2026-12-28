@@ -30,11 +30,31 @@ identity in a single workflow.
 
 **Result:** _(completed when project runs)_
 
+## How This Project Runs
+
+**Where it runs:** WIN-DC02, an existing domain controller. Entra Connect is never installed on WIN-FS01. No new Windows Server is needed; see [One Shared Windows Server](../../shared-server/README.md).
+
+### Part 1: Claude Prepares
+
+- Check my Microsoft 365 licence, the domain name and the memory of WIN-DC02 before anything is installed.
+- List every account and group that would be synced, and test the name changes in plan mode.
+
+### Part 2: I Practise, With Claude Guiding
+
+- I choose the tenant and the domain name, and I type the Microsoft sign-in myself.
+- I install Entra Connect in staging mode, and read the list of changes before I let it run.
+- I give a test person a licence and take it away again.
+
+**My practical case:** On Monday a new person cannot sign in to Microsoft 365. The sync has stopped. I find the cause, start it again, and check that nothing was deleted.
+
+Every step that changes a live system still waits for my yes. Before and after the work, the [server check](../../shared-server/README.md#the-check-that-protects-earlier-projects) shows that earlier projects still work.
+
 ## Environment Context
 
 - On-prem domain: `Chongong.local` (not routable — cannot be used as M365 UPN)
 - M365 UPN suffix target: `<yourbusiness>.com` (Leonel to choose at project start)
-- Entra Connect server: runs on WIN-PRQD8TJG04M (acceptable for lab; dedicated server in enterprise)
+- Entra Connect server: WIN-DC02. This is a choice for my lab, not Microsoft's advice, and it needs its own approval. Microsoft treats it as a [Tier 0 system](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/how-to-connect-install-prerequisites), like a domain controller. The main domain controller already does too much. A company would use a separate server
+- Before installing: WIN-DC02 needs at least 6 GB of memory, the full desktop and a permanent licence. If it cannot meet this, the project stops at the design, which the queue allows
 - Sync account: `svc-sync` if using a custom AD DS connector account; otherwise Entra Connect creates its own connector account
 - M365 tenant: existing or new (Leonel to confirm at project start)
 - Microsoft 365 admin center: users, groups, licenses, and billing/service health evidence
@@ -56,7 +76,7 @@ On-Prem AD (Chongong.local)          Microsoft 365 / Entra
 |----------|--------|--------|
 | UPN suffix | `<yourbusiness>.com` | Chongong.local is not internet-routable |
 | Sync mode | Password Hash Sync (PHS) | Simplest for lab; no ADFS/PTA dependency |
-| Scope filter | Sync `ManagedUsers` only | Exclude admin accounts (adm-*, srv-*, ws-*, svc-*) from cloud |
+| Scope filter | Sync `ManagedUsers`, and one new OU, `Groups\CloudGroups`, that holds only the licence groups | Exclude admin accounts (adm-*, srv-*, ws-*, svc-*) from cloud |
 | License assignment | Group-based licensing | Entra group → license; not per-user manual |
 | Password writeback | Enabled only after permissions are verified | Password reset in M365 writes back to on-prem AD |
 | Admin-center evidence | Screenshot + notes per admin center | Keeps the portfolio readable for non-technical and technical readers |
@@ -69,13 +89,13 @@ On-Prem AD (Chongong.local)          Microsoft 365 / Entra
 | 2 | Add UPN Suffix to AD | Add `<yourbusiness>.com` UPN suffix to on-prem AD |
 | 3 | Update User UPNs | Change all standard users from @Chongong.local to @<yourbusiness>.com |
 | 4 | Prepare svc-sync | Verify svc-sync exists with minimum permissions for Entra Connect |
-| 5 | Install Entra Connect | Custom install, select Password Hash Sync, scope to `ManagedUsers`, start in staging mode |
+| 5 | Install Entra Connect | Custom install, select Password Hash Sync, scope to `ManagedUsers` and `CloudGroups`, start in staging mode |
 | 6 | Initial Sync | Review pending adds/deletes, disable staging mode only after verification |
 | 7 | Group-Based Licensing | Create Entra group → assign M365 license (E3 or Business) |
 | 8 | Microsoft Admin Center Evidence | Document users, groups, licenses, service health, and Exchange/mailbox state if available |
 | 9 | Password Writeback | Enable and test: reset password in M365 portal → confirm in AD |
 | 10 | Onboarding Workflow | Update New-LabUser.ps1 (from P09) to set correct UPN suffix |
-| 11 | Offboarding Workflow | Update Remove-LabUser.ps1: disable on-prem → M365 license released |
+| 11 | Offboarding Workflow | Update Remove-LabUser.ps1: disable on-prem, then remove the licence group; disabling alone does not free the licence. Keep the account in a synced OU until its mail and files are handed over. Moving it to Quarantine takes it out of the sync, which deletes the cloud account |
 | 12 | Break/Fix Exercise | Stop sync service → confirm sync failure → restore → re-sync |
 | 13 | Document + Push | Sync config, UPN design, admin-center evidence, onboarding/offboarding runbook committed |
 
@@ -106,8 +126,8 @@ Get-ADUser -Filter * -SearchBase "OU=ManagedUsers,DC=Chongong,DC=local" |
 Installation wizard settings:
   Authentication method: Password Hash Sync
   Connect to Entra: global admin credentials
-  Sync scope: Domain and OU filtering → select OU=ManagedUsers only
-    (excludes _Admin, ServiceAccounts from cloud sync)
+  Sync scope: Domain and OU filtering → select OU=ManagedUsers and OU=CloudGroups,OU=Groups
+    (excludes _Admin, ServiceAccounts and the admin groups in GlobalGroups from cloud sync)
   Optional features: Password writeback (enable)
   Staging mode: ON for first validation; turn OFF only after confirming no unexpected deletes/updates
 ```

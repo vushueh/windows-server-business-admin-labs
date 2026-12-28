@@ -25,7 +25,7 @@ holder and primary operations DC, but the domain now has a second DC:
 | NPAS | NPS / RADIUS | radius-service account exists; purpose under investigation |
 | FS-FileServer | File Server | Active |
 | Hyper-V | VM inventory to refresh in Project 08; `WIN-DC02` added on 2026-07-03 | This host IS the Hyper-V server |
-| RDS (full farm) | Connection Broker, Gateway, Licensing, Session Host, Web Access | ⚠️ On DC — risk documented in P01 |
+| RDS (roles only) | Connection Broker, Gateway, Licensing, Session Host, Web Access | ⚠️ On DC — risk documented in P01. No deployment exists (read December 28, 2026); removal planned in Q040 |
 | IIS | Full install, ASP.NET, Windows Auth | ⚠️ On DC — likely serving RDS Web Access |
 
 ## Computers Joined to Chongong.local
@@ -65,14 +65,17 @@ computer accounts: `RADIUS01`, `GITEA`, and `WIN-DC02` are domain-joined VMs.
 | WIN-PRQD8TJG04M | 192.168.20.11 | FSMO holder, AD DS, DNS, Global Catalog |
 | WIN-DC02 | 192.168.20.12 | Replica DC, AD DS, DNS, Global Catalog |
 
-## Planned Migration VMs (Future Projects)
+## Member Machines
 
-| VM | Project | Purpose |
+One shared Windows Server is reused by later projects. The rules are in [One Shared Windows Server](../shared-server/README.md).
+
+| Machine | Project | Purpose |
 |----|---------|--------|
-| WIN-RDS01 | Project 08 | RD Session Host (migrate from DC) |
-| WIN-RDWEB01 | Project 08 | RD Gateway + Web Access + Broker + Licensing (optional) |
-| WIN-FS01 | Project 06 | Dedicated File Server |
-| WIN-WS01 | Project 07 | Test Workstation (Win 11) |
+| WIN-FS01 | Project 06 onwards | The shared member server: files, then admin tools, reports and event collection |
+| WIN-WS01 | Project 07 | Test workstation (Windows 11), not a server |
+| Q032-TEST | Project 06 onwards | Reusable throwaway copy for risky tests, kept off and away from the network |
+
+WIN-RDS01 and WIN-RDWEB01 were planned earlier and are no longer needed.
 
 ## Network Segments
 

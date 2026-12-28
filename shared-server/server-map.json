@@ -1,0 +1,45 @@
+{
+  "server": "WIN-FS01",
+  "updated": "2026-12-28",
+  "note": "One entry per project. 'active' is checked on every run. Change 'planned' to 'active' when the project is finished.",
+  "projects": [
+    { "id": "Base", "status": "active", "owns": "The server itself", "checks": [
+      { "type": "disk", "name": "C", "minFreePercent": 15 },
+      { "type": "disk", "name": "D", "minFreePercent": 15 },
+      { "type": "service", "name": "WinRM" },
+      { "type": "licence", "minDays": 30 } ] },
+    { "id": "P06", "status": "active", "owns": "D:\\Shares, the P06 file screen, port 445", "checks": [
+      { "type": "service", "name": "LanmanServer" },
+      { "type": "service", "name": "SrmSvc" },
+      { "type": "port", "name": 445 },
+      { "type": "share", "name": "Shared", "path": "D:\\Shares\\Shared" },
+      { "type": "share", "name": "Archives", "path": "D:\\Shares\\Archives" },
+      { "type": "quota", "name": "D:\\Shares\\Finance", "sizeGB": 10 },
+      { "type": "quota", "name": "D:\\Shares\\HR", "sizeGB": 10 },
+      { "type": "quota", "name": "D:\\Shares\\IT", "sizeGB": 10 },
+      { "type": "quota", "name": "D:\\Shares\\Management", "sizeGB": 10 },
+      { "type": "quota", "name": "D:\\Shares\\Sales", "sizeGB": 10 },
+      { "type": "quota", "name": "D:\\Shares\\Shared", "sizeGB": 10 },
+      { "type": "quota", "name": "D:\\Shares\\Archives", "sizeGB": 10 },
+      { "type": "access", "name": "C:\\Q032\\access-map.json", "stage": "PreJoin" },
+      { "type": "task", "name": "P06 Shadow copies", "maxHours": 26 } ] },
+    { "id": "P06 step E", "status": "planned", "owns": "The five department shares", "checks": [
+      { "type": "share", "name": "Finance", "path": "D:\\Shares\\Finance" },
+      { "type": "share", "name": "HR", "path": "D:\\Shares\\HR" },
+      { "type": "share", "name": "IT", "path": "D:\\Shares\\IT" },
+      { "type": "share", "name": "Management", "path": "D:\\Shares\\Management" },
+      { "type": "share", "name": "Sales", "path": "D:\\Shares\\Sales" },
+      { "type": "access", "name": "C:\\Q032\\access-map.json", "stage": "Full" } ] },
+    { "id": "P09", "status": "planned", "owns": "C:\\Projects\\P09, port 6516, tasks named P09", "checks": [
+      { "type": "service", "name": "WindowsAdminCenter" },
+      { "type": "port", "name": 6516 },
+      { "type": "task", "name": "P09 Weekly stale accounts", "maxHours": 170 } ] },
+    { "id": "P10", "status": "planned", "owns": "C:\\Projects\\P10, the Forwarded Events log", "checks": [
+      { "type": "service", "name": "Wecsvc" },
+      { "type": "service", "name": "WazuhSvc" },
+      { "type": "port", "name": 5985 },
+      { "type": "event", "name": "ForwardedEvents", "maxHours": 24 } ] },
+    { "id": "P11", "status": "planned", "owns": "The one Windows Server Backup schedule", "checks": [
+      { "type": "backup", "name": "Last good backup", "maxHours": 48 } ] }
+  ]
+}

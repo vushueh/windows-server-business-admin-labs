@@ -20,9 +20,8 @@ description: >
 | PDC | WIN-PRQD8TJG04M — 192.168.20.11 / Tailscale 100.81.197.116 |
 | Domain | Chongong.local / CHONGONG |
 | Replica DC | WIN-DC02 — 192.168.20.12 |
-| File Server | WIN-FS01 (created in P06) |
+| Shared server | WIN-FS01 (created in P06). Later projects build on it: read `shared-server/README.md` first |
 | Workstation | WIN-WS01 (created in P07) |
-| RDS farm | WIN-RDS01 + WIN-RDWEB01 (created in P08) |
 | SSH to PDC | `ssh -i claude_winserver_2022_ed25519 Administrator@100.81.197.116` |
 
 **Admin accounts:** `adm-leonel` (Tier 0 DA) | `srv-leonel` (Tier 1) | `ws-leonel` (Tier 2)
@@ -370,61 +369,12 @@ WHY: Use Advanced Audit Policy Configuration (not legacy Audit Policy) — gives
 **Requires:** P02 (AGDLP groups) and P05 (GPO audit) complete
 **Slash command:** `/winserver-p06`
 
-### Phase 1 — Create WIN-FS01 (Hyper-V VM)
+WIN-FS01 is already built. Do not create it again, and do not set shares or permissions by hand.
 
-2 vCPU | 4GB RAM | 80GB OS + 200GB data disk | Windows Server 2022
-Domain join -> move to `OU=Servers,OU=ManagedComputers,DC=Chongong,DC=local`
-
-### Phase 2 — Shares and NTFS
-
-```powershell
-Install-WindowsFeature FS-FileServer, FS-Resource-Manager -IncludeManagementTools
-
-# Create share structure
-foreach ($dept in @("Finance","HR","IT","Management","Sales","Shared","Archives")) {
-    New-Item -ItemType Directory -Path "D:\Shares\$dept"
-    New-SmbShare -Name $dept -Path "D:\Shares\$dept" -FullAccess "Domain Admins"
-}
-
-# Apply NTFS AGDLP — remove inheritance, assign DL-* groups
-# SAFETY: SetAccessRuleProtection($true, $false) blocks inheritance AND removes inherited ACEs.
-# Add SYSTEM, Domain Admins, and DL-* group BEFORE calling Set-Acl or access will be locked out.
-# Test on a lab folder first.
-$path = "D:\Shares\Finance"
-$acl = Get-Acl $path
-$acl.SetAccessRuleProtection($true, $false)   # disable inheritance, remove inherited ACEs
-
-$system = New-Object System.Security.AccessControl.FileSystemAccessRule(
-    "NT AUTHORITY\SYSTEM","FullControl","ContainerInherit,ObjectInherit","None","Allow")
-$admins = New-Object System.Security.AccessControl.FileSystemAccessRule(
-    "CHONGONG\Domain Admins","FullControl","ContainerInherit,ObjectInherit","None","Allow")
-$deptRW = New-Object System.Security.AccessControl.FileSystemAccessRule(
-    "CHONGONG\DL-Finance-Share-RW","Modify","ContainerInherit,ObjectInherit","None","Allow")
-$acl.AddAccessRule($system)
-$acl.AddAccessRule($admins)
-$acl.AddAccessRule($deptRW)
-Set-Acl -Path $path -AclObject $acl
-```
-
-### Phase 3 — Shadow Copies and FSRM
-
-```powershell
-# Shadow copies on data volume
-$vol = Get-WmiObject -Class Win32_Volume -ComputerName WIN-FS01 | Where-Object DriveLetter -eq "D:"
-# Enable VSS via Server Manager or: vssadmin add shadowstorage /for=D: /on=D: /maxsize=10GB
-
-# FSRM quota
-New-FsrmQuota -Path "D:\Shares\Finance" -Size 10GB -SoftLimit $false
-```
-
-### Phase 4 — Access Review Report
-
-```powershell
-Get-ADGroupMember "DL-Finance-Share-RW" | ForEach-Object {
-    if ($_.objectClass -eq "group") { Get-ADGroupMember $_.SamAccountName }
-    else { $_ }
-} | Select-Object Name, SamAccountName | Sort-Object Name
-```
+- Remaining steps, in order: `projects/project-06-file-server-access-governance/docs/steps-that-need-approval.md`
+- Folders, limits, copies and shares: `scripts/Set-P06FileServer.ps1` in that project. It shows a plan until `-Apply` is added
+- Who may open what: `scripts/access-map.json`. The script removes any access that is not in this file
+- Access report: `scripts/Get-P06AccessReview.ps1`
 
 ---
 
@@ -435,7 +385,7 @@ Get-ADGroupMember "DL-Finance-Share-RW" | ForEach-Object {
 
 ### Phase 1 — Create WIN-WS01 (Hyper-V VM)
 
-Windows 11 Pro/Enterprise | 2 vCPU | 4GB RAM | 60GB disk
+Windows 11 Pro/Enterprise | 2 vCPU | 4GB RAM | 80GB disk | virtual TPM | Secure Boot
 Set DNS to 192.168.20.11 -> domain join -> move to `OU=Workstations,OU=ManagedComputers,DC=Chongong,DC=local`
 
 ### Phase 2 — RSAT Install
@@ -458,7 +408,7 @@ gpresult /R /Scope User        ! confirm user GPOs applied
 |---------|----------------|
 | `leonel` (standard) | Login OK, no local admin, screen lock after 10min |
 | `ws-leonel` (Tier 2) | Login OK, local admin on workstation |
-| `adm-leonel` (Tier 0) | BLOCKED — GPO denies logon to workstations |
+| Test account in the Tier 0 group | BLOCKED — GPO denies logon to workstations. Never type the real `adm-leonel` password here |
 | `srv-leonel` (Tier 1) | Login OK, NOT local admin |
 
 ### Phase 5 — Drive Mapping via GPO
@@ -472,11 +422,12 @@ F: → \\WIN-FS01\Finance → item-level targeting: GG-Finance-Users
 ### Phase 6 — Offboarding
 
 ```powershell
-Disable-ADAccount -Identity leonel
-Move-ADObject -Identity (Get-ADUser leonel).DistinguishedName `
-  -TargetPath "OU=Disabled,DC=Chongong,DC=local"
-Get-ADUser leonel -Properties MemberOf | Select-Object -ExpandProperty MemberOf | `
-  ForEach-Object { Remove-ADGroupMember -Identity $_ -Members leonel -Confirm:$false }
+# Use the disposable test account, never a real person
+Disable-ADAccount -Identity test-offboard
+Move-ADObject -Identity (Get-ADUser test-offboard).DistinguishedName `
+  -TargetPath "OU=Quarantine,DC=Chongong,DC=local"
+Get-ADUser test-offboard -Properties MemberOf | Select-Object -ExpandProperty MemberOf | `
+  ForEach-Object { Remove-ADGroupMember -Identity $_ -Members test-offboard -Confirm:$false }
 ```
 
 ---
@@ -486,8 +437,8 @@ Get-ADUser leonel -Properties MemberOf | Select-Object -ExpandProperty MemberOf 
 **Requires:** P06 and P07 complete (new VMs created)
 **Slash command:** `/winserver-p08`
 
-> **Capacity gate:** WIN-PRQD8TJG04M already runs 13+ VMs. Before creating any new VM
-> (WIN-RDS01, WIN-RDWEB01), verify available RAM and disk:
+> **Capacity gate:** WIN-PRQD8TJG04M already runs 13+ VMs. No new Windows Server is
+> planned. Before refreshing the throwaway copy, verify available RAM and disk:
 > `Get-VMHost | Select-Object -ExpandProperty MemoryCapacity`
 > `Get-Volume | Where-Object DriveLetter -ne $null | Select-Object DriveLetter,SizeRemaining`
 > Only proceed if sufficient headroom exists. Consult Claude before adding VMs to a near-capacity host.
@@ -510,22 +461,24 @@ Get-VM | ForEach-Object {
 ### Phase 2 — Virtual Switch Design
 
 ```powershell
-New-VMSwitch -Name "vSwitch-External" -NetAdapterName "<physical-NIC>" -AllowManagementOS $true
-New-VMSwitch -Name "vSwitch-Internal" -SwitchType Internal
+# Practise on a private switch. Leave the working vSwitch-LAN alone: WIN-DC02 depends on it.
+New-VMSwitch -Name "P08-Private" -SwitchType Private
 ```
 
 ### Phase 3 — Checkpoint Policy
 
 ```powershell
-Get-VM | Set-VM -CheckpointType Production -AutomaticCheckpointsEnabled $false
+# Name each machine; never all at once, never a domain controller
+Set-VM -Name 'Q032-TEST' -CheckpointType ProductionOnly -AutomaticCheckpointsEnabled $false
 ```
 
-### Phase 4 — RDS Migration (off DC — critical P01 finding)
+### Phase 4 — Remove the unused RDS roles (Q040, critical P01 finding)
 
-Create WIN-RDS01 VM → install RD Session Host → migrate sessions from WIN-PRQD8TJG04M
+No RDS deployment exists on the DC, so nothing is migrated. Confirm nobody uses the roles,
+practise the removal on the throwaway copy, and save the NPS and IIS settings first.
 
 ```powershell
-# After migration verified — remove RDS from DC
+# Needs its own approval, a system state backup and a maintenance window
 Remove-WindowsFeature Remote-Desktop-Services, RDS-RD-Server, RDS-Connection-Broker, `
   RDS-Gateway, RDS-Licensing, RDS-Web-Access -ComputerName WIN-PRQD8TJG04M
 # Schedule reboot during maintenance window
@@ -542,20 +495,18 @@ Remove-WindowsFeature Remote-Desktop-Services, RDS-RD-Server, RDS-Connection-Bro
 
 ```powershell
 # Download WAC installer from Microsoft (current release is an .exe, not .msi)
-# Silent install — gateway mode (current syntax as of WAC 2311+):
-.\WindowsAdminCenter.exe /VERYSILENT /HTTPSPortNumber:443
-# Optional: /CertificateThumbprint:<thumbprint> to use an existing cert
-# If no thumbprint provided, WAC generates a self-signed certificate
+# Install on WIN-FS01, never on a domain controller (not supported). Choose port 6516.
+# The certificate made by the installer expires after 60 days.
 
-# Access: https://WIN-PRQD8TJG04M (from Tailscale or LAN)
-# Add managed servers: WIN-DC02, WIN-FS01, WIN-RDS01, WIN-WS01
+# Access: https://WIN-FS01:6516
+# Add managed computers: WIN-FS01, WIN-WS01. Leave the domain controllers out (Tier 0).
 # Restrict access: WAC Settings → Access → Gateway access → GG-ServerAdmins
 ```
 
 ### Phase 2 — PowerShell Remoting
 
 ```powershell
-Test-WSMan -ComputerName WIN-DC02, WIN-FS01, WIN-WS01
+'WIN-FS01','WIN-WS01' | ForEach-Object { Test-WSMan -ComputerName $_ }
 ```
 
 ### Phase 3 — New-LabUser.ps1
@@ -577,9 +528,9 @@ Add-ADGroupMember -Identity "GG-$Department-Users" -Members $Username
 # Stale accounts (not logged in 30+ days)
 Get-ADUser -Filter {Enabled -eq $true} -Properties LastLogonDate |
   Where-Object { $_.LastLogonDate -lt (Get-Date).AddDays(-30) } |
-  Select-Object Name, SamAccountName, LastLogonDate | Export-Csv C:\Reports\stale.csv
+  Select-Object Name, SamAccountName, LastLogonDate | Export-Csv E:\Reports\P09\stale.csv
 
-# Schedule: Task Scheduler → weekly Monday 7am → svc-backup account
+# Schedule on WIN-FS01: "P09 Weekly stale accounts", Monday 7am, read-only svc-reports account
 ```
 
 ---
@@ -592,8 +543,8 @@ Get-ADUser -Filter {Enabled -eq $true} -Properties LastLogonDate |
 ### Phase 1 — WEF Subscriptions
 
 ```powershell
-wecutil qc /q:true   ! initialize WEF collector
-wecutil cs C:\AdminScripts\WEF\SecurityEvents.xml
+wecutil qc /q:true   ! on WIN-FS01, the collector
+wecutil cs C:\Projects\P10\SecurityEvents.xml
 ! XML defines: SourceInitiated, Security log IDs 4624/4625/4634/4648/4740/4728/4732/4756, System 7045
 ```
 
@@ -602,7 +553,7 @@ wecutil cs C:\AdminScripts\WEF\SecurityEvents.xml
 ```
 Computer Config → Admin Templates → Windows Components → Event Forwarding →
 Configure target Subscription Manager:
-  Server=http://WIN-PRQD8TJG04M:5985/wsman/SubscriptionManager/WEC,Refresh=60
+  Server=http://WIN-FS01.Chongong.local:5985/wsman/SubscriptionManager/WEC,Refresh=60
 ```
 
 ### Phase 3 — Verify Forwarding
@@ -652,20 +603,22 @@ Get-ADOptionalFeature -Filter 'Name -like "Recycle*"' | Select-Object EnabledSco
 Enable-ADOptionalFeature "Recycle Bin Feature" -Scope ForestOrConfigurationSet `
   -Target "Chongong.local" -Confirm:$false
 
-# Test: delete and restore
-Remove-ADUser -Identity testuser -Confirm:$false
-Get-ADObject -Filter {SamAccountName -eq 'testuser'} -IncludeDeletedObjects | Restore-ADObject
+# Restore is already proven: use the Q003 record, with its own disposable account.
+# Never delete testuser or any other existing account.
 ```
 
 ### Phase 2 — System State Backup
 
 ```powershell
 Install-WindowsFeature Windows-Server-Backup
-$Policy = New-WBPolicy
-$Target = New-WBBackupTarget -VolumePath D:
-Add-WBBackupTarget -Policy $Policy -Target $Target
+# One schedule per computer, and Set-WBPolicy replaces it: continue with the existing one
+$Policy = Get-WBPolicy -Editable
+if (-not $Policy) {
+  $Policy = New-WBPolicy
+  Add-WBBackupTarget -Policy $Policy -Target (New-WBBackupTarget -VolumePath D:)
+  Set-WBSchedule -Policy $Policy -Schedule 02:00
+}
 Add-WBSystemState -Policy $Policy
-Set-WBSchedule -Policy $Policy -Schedule 02:00
 Set-WBPolicy -Policy $Policy
 ```
 
@@ -677,7 +630,8 @@ New-Item -ItemType Directory -Path $BackupPath
 Backup-Gpo -All -Path $BackupPath
 
 # Restore:
-Restore-GPO -Name "Default Domain Policy" -Path $BackupPath
+# Only a disposable test policy; never a default domain policy
+Restore-GPO -Name "<test policy>" -Path $BackupPath
 ```
 
 ### Phase 4 — Five Restore Tests (all must be executed)
@@ -687,7 +641,7 @@ Restore-GPO -Name "Default Domain Policy" -Path $BackupPath
 | AD Recycle Bin | Restore-ADObject | AD object recovery works |
 | File from shadow copy | Previous Versions tab on WIN-FS01 | VSS working |
 | GPO restore | Restore-GPO | GPO rollback runbook works |
-| DC system state | Restore on WIN-DC02 | DC recovery possible |
+| DC system state | Restore on an isolated copy of WIN-DC02 | DC recovery possible |
 | VM restore | Restore from export | VM recovery possible |
 
 ---
@@ -718,7 +672,8 @@ Get-ADUser -Filter * -SearchBase "OU=ManagedUsers,DC=Chongong,DC=local" | ForEac
 Custom installation:
   Auth method: Password Hash Sync
   Connect to Entra: global admin credentials
-  Scope: OU=ManagedUsers only (exclude _Admin and ServiceAccounts)
+  Install on WIN-DC02, never on WIN-FS01
+  Scope: OU=ManagedUsers and OU=CloudGroups,OU=Groups (exclude _Admin and ServiceAccounts)
   Optional features: Password writeback (enable)
   Staging mode: ON for first validation → turn OFF only after confirming no unexpected deletes
 ```
