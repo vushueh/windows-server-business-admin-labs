@@ -1,0 +1,20 @@
+The temporary network block on WIN-FS01, December 28, 2026.
+Read back from the Hyper-V host after the router exception was added. Nine entries, each for both directions: 18 rules.
+
+Allow  192.168.20.1      the router
+Deny   192.168.0.0/16    home networks
+Deny   10.0.0.0/8
+Deny   172.16.0.0/12
+Deny   100.64.0.0/10
+Deny   169.254.0.0/16
+Deny   224.0.0.0/4
+Deny   255.255.255.255
+Deny   ::/0              all IPv6
+
+First try, without the router exception: no internet and no home network.
+
+With the exception, tested from inside WIN-FS01:
+443  1.1.1.1             True
+443  www.microsoft.com   True
+445  192.168.20.11       False   (open when tried from the main server)
+389  192.168.20.12       False   (open when tried from the main server)

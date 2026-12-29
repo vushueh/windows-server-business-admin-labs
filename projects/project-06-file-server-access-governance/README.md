@@ -18,7 +18,7 @@ Files should not live on a domain controller. If somebody breaks into a shared f
 
 **Action:** I had the server built by script, with no connection to a real network. The same script was tried on a throwaway copy by eight test people against seven shares.
 
-**Result:** WIN-FS01 exists with its folders, limits and daily copies in place. All 139 checks passed on the isolated copy on December 28, 2026. One thing is still open: a person restoring their own file. Nothing in the real domain has changed.
+**Result:** WIN-FS01 exists with its folders, limits and daily copies in place, and I signed in to it for the first time on December 28, 2026. All 139 checks passed on the isolated copy that day. Still open: a person restoring their own file, and the daily copy starting by itself. Nothing in the real domain has changed.
 
 ## How To Read This Project
 
@@ -30,7 +30,7 @@ Files should not live on a domain controller. If somebody breaks into a shared f
 
 ## My Test Boundary
 
-WIN-FS01 has no network card. The throwaway copy, Q032-TEST, has one card on an empty private switch, because Windows cannot open even its own shares without a card. Neither can reach my network, the domain or the internet.
+WIN-FS01 was built and first checked without a network card. Since the evening of December 28, 2026 it can reach the internet for updates, while [a block on its network card](evidence/network-block.txt) keeps it away from my home networks and the domain. The router is the only exception, because the internet does not work without it. The throwaway copy, Q032-TEST, has one card on an empty private switch, because Windows cannot open even its own shares without a card.
 
 No password is stored in any script. Test people got random passwords that lived only in memory, and their accounts were turned off after each run. I left the Microsoft licence screen and the administrator password for the console.
 
@@ -45,9 +45,9 @@ No password is stored in any script. Test people got random passwords that lived
 
 ### Part 2: I Practise, With Claude Guiding
 
-- I sign in for the first time and choose the administrator password.
+- I sign in for the first time and choose the administrator password. Done December 28, 2026.
 - I follow the [approval guide](docs/steps-that-need-approval.md) from B to G: network and updates, groups, domain, department access, change recording and copying files.
-- I save the first result of the server check.
+- I save the [first result of the server check](evidence/first-server-check.txt). Done December 28, 2026.
 
 **My practical case:** A Finance person deleted a file and wants it back today. At the same time, HR asks for a list of everybody who can open their folder. I solve both, then find out in the log who deleted the file.
 
@@ -73,12 +73,12 @@ The scripts read this table from one file, [access-map.json](scripts/access-map.
 
 | Phase | Work | Status |
 |---:|---|---|
-| 1 | Create WIN-FS01 VM | Complete: built December 28, 2026, not signed in yet |
+| 1 | Create WIN-FS01 VM | Complete: built and first signed in on December 28, 2026 |
 | 2 | Domain join | Planned, needs approval |
 | 3 | Install file server role | Complete |
 | 4 | Create department shares | Tested; waits for the domain groups |
 | 5 | Apply NTFS permissions | Tested; waits for the domain groups |
-| 6 | Shadow copies | In Progress: two checks wait for the first sign-in |
+| 6 | Shadow copies | In Progress: works when started by hand; two checks are left |
 | 7 | File auditing | Tested with a local setting; the policy needs approval |
 | 8 | Quotas and file screens | Complete on WIN-FS01; behavior tested on the copy |
 | 9 | Access-based enumeration | Tested |
@@ -96,11 +96,13 @@ I first checked whether a spare server could be reused. Two were switched off, b
 
 ![Hyper-V settings of WIN-FS01 and Q032-TEST](screenshots/phase1-02-machines-on-the-host.png)
 
-*Read from the Hyper-V host on December 28, 2026: both machines are off, WIN-FS01 has no network card, and the test copy is on the private switch.*
+*Read from the Hyper-V host on December 28, 2026, before the first sign-in: both machines are off, WIN-FS01 has no network card, and the test copy is on the private switch.*
+
+That evening I accepted the licence, chose the password and found all seven folders. I then ran the server check for the first time: 15 checks passed and 3 failed. The licence needs the internet, and nothing listened on port 445 while there was no network card. The third failure was the daily copy, which is explained in Phase 6. The proof is in [two more screenshots](docs/first-sign-in.md).
 
 ## Phase 2: Domain Join
 
-This step waits for me. The installer dates from March 2022, so the server must be updated before it joins. The [approval guide](docs/steps-that-need-approval.md) has the order, the checks and the undo. Joining will also give Project 05 the real member server its last phase is waiting for.
+This step waits for me. The installer dates from March 2022, so the server must be updated before it joins. I put it on VLAN 20 behind a temporary block instead of on VLAN 40 as first planned, because VLAN 40 is my attack lab. My first test showed no internet: the block also stopped the router. One exception for the router fixed it, and both domain controllers stayed out of reach. The [approval guide](docs/steps-that-need-approval.md) has the order, the checks and the undo. Joining will also give Project 05 the real member server its last phase is waiting for.
 
 ## Phase 3: Install The File Server Role
 
@@ -124,7 +126,9 @@ Each folder drops inherited access and names only SYSTEM, administrators and its
 
 ## Phase 6: Shadow Copies
 
-The server keeps a copy at 7 AM and noon for 30 days. In the test, the copy script worked and an administrator restored a deleted file from it. I could not prove that a person can restore their own file: the share listed no old versions, even for a copy made with Microsoft's own tool on another drive. Windows was still waiting at its first-run screens, which may be the reason, so the [open result](evidence/open-previous-versions.txt) is kept and both remaining checks are in the approval guide.
+The server keeps a copy at 7 AM and noon for 30 days. In the test, the copy script worked and an administrator restored a deleted file from it. I could not prove that a person can restore their own file: the share listed no old versions, even for a copy made with Microsoft's own tool on another drive. Windows was still waiting at its first-run screens, which may be the reason, so the [open result](evidence/open-previous-versions.txt) is kept.
+
+On WIN-FS01, Windows refused the task around the time of my first sign-in, for a reason I have not proven. When I started it by hand afterwards, [it made the first copy](evidence/first-shadow-copy.txt). Two checks are left in the approval guide: the task starting by itself, and a person restoring their own file.
 
 ![Shadow copy and backup tests](screenshots/phase6-01-shadow-copy-and-backup-tests.png)
 
@@ -176,6 +180,8 @@ This page, the scripts and the test results are published as the work happens. T
 - People were refused where they should be: other departments, blocked file types and oversized files.
 - A deleted file came back from a shadow copy and from a backup, with the same text.
 - Running the setup twice gave the same plan both times.
+- On WIN-FS01 itself, the daily copy task made its first copy when I started it by hand.
+- WIN-FS01 can reach the internet while both domain controllers stay out of its reach.
 
 ## What Is Not Proved Yet
 
@@ -188,6 +194,7 @@ This page, the scripts and the test results are published as the work happens. T
 - [All test results](evidence/isolated-test-results.csv), [share access](evidence/share-access.csv) and [folder access](evidence/folder-access.csv)
 - [Backup](evidence/backup.txt) and [restore](evidence/restore.txt) output
 - [Test script](scripts/Test-P06Isolated.ps1)
+- WIN-FS01 on its first evening: [server check](evidence/first-server-check.txt), [first copy](evidence/first-shadow-copy.txt) and [network block](evidence/network-block.txt)
 - WIN-FS01 as built: [settings read back](evidence/win-fs01-readback.txt) and [what the script did](evidence/win-fs01-apply.txt)
 
 ## Reproduce Or Re-Verify
@@ -199,4 +206,4 @@ This page, the scripts and the test results are published as the work happens. T
 
 ## What Happens Next
 
-The next step is mine: the first sign-in on WIN-FS01. The rest follows in the [approval guide](docs/steps-that-need-approval.md), one step at a time.
+The first sign-in is done. Next I confirm that the December update is installed, search for updates once more and check the activation. The rest follows in the [approval guide](docs/steps-that-need-approval.md), one step at a time.
