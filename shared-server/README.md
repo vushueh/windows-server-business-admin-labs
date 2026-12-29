@@ -71,7 +71,7 @@ Anything that can control the whole domain. If somebody broke into the file serv
 | Memory | 4 GB | 8 GB | Before P09 |
 | Processors | 2 | 4 | Before P09 |
 | Disk for logs and reports | None | One new 100 GB virtual disk | Before P09 |
-| Windows licence | 180-day evaluation | A permanent licence | Before P09, and well before the evaluation ends |
+| Windows licence | 180-day evaluation, ends June 26, 2027 | A permanent licence | Before P09, and well before the evaluation ends |
 
 The host had 25 GB of memory and 903 GB on drive D free on December 28, 2026, so there is room.
 

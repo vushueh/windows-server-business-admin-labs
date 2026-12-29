@@ -2528,3 +2528,20 @@ Codex writes here after every session. Claude reads this to stay in sync.
 - Is the update installed, is Windows activated, and when does the trial end? Only a person signed in can check.
 - Does the daily copy start by itself at 7 AM or noon?
 - The block must be removed, with its own yes, before the domain join.
+
+## Session - 2026-12-29 - Q032 updates and activation confirmed (Claude Code)
+
+### What I did
+
+- Leonel signed in and searched again: Windows is up to date.
+- With Leonel's permission, typed three read-only commands into their open session through the Hyper-V keyboard. KB5143584 is installed, the build is 20348.6019, and the trial ends on June 26, 2027.
+- Watched from the host around 7 AM. The data disk was quiet at 7:00 and wrote about 6 MB at 7:06. This does not prove that the daily copy ran.
+
+### Cross-family impacts
+
+- None.
+
+### Open questions
+
+- Did the daily copy start by itself? Check inside WIN-FS01.
+- A permanent licence before June 26, 2027.
