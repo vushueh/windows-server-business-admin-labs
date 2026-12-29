@@ -1,6 +1,6 @@
 # Project 06: the steps that need my approval
 
-**Status:** A is done and B is in progress (December 28, 2026). C to G are prepared, not run. Each step is its own decision. Do them in order, one at a time, and stop if a check fails.
+**Status:** A and B are done (December 29, 2026). The temporary block from B stays on until D. C to G are prepared, not run. Each step is its own decision. Do them in order, one at a time, and stop if a check fails.
 
 Every script here only prints a plan until `-Apply` is added.
 
@@ -50,7 +50,7 @@ The first update was slow. The screen "Shutting down service: Update Orchestrato
 
 The December update, KB5143584, also stayed at "Installing - 100%" for a long time. After 15 quiet minutes a normal restart was requested from the host. Hyper-V reported a failure after five minutes, but the server was only slow: it restarted by itself 12 minutes after the request.
 
-Check: Windows Update finds nothing more, and `slmgr /xpr` shows an end date. **Write that date down.** This server stays, so it needs a permanent licence before then; see [Before More Is Added](../../../shared-server/README.md#before-more-is-added).
+Check: Windows Update finds nothing more, and `slmgr /xpr` shows an end date. Both passed on December 29, 2026: [result](../evidence/updates-and-activation.txt). **The trial ends on June 26, 2027.** This server stays, so it needs a permanent licence before then; see [Before More Is Added](../../../shared-server/README.md#before-more-is-added).
 
 ## C. Groups
 

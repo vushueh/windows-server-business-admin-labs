@@ -1,0 +1,16 @@
+Updates and activation on WIN-FS01, December 29, 2026, 7:42 AM.
+Copied from phase2-01-updates-and-activation.png. I was signed in; Claude typed the commands with my permission. They only read.
+
+Windows Update, checked at 7:36 AM: You're up to date.
+
+HotFixID   Description      InstalledOn
+KB5134643  Security Update  12/29/2026
+KB5143584  Security Update  12/29/2026
+KB5137287  Update           12/29/2026
+
+CurrentBuild  UBR
+20348         6019
+
+slmgr /xpr
+Windows(R), ServerStandardEval edition:
+    Timebased activation will expire 6/26/2027 9:34:08 PM

@@ -194,7 +194,7 @@ This page, the scripts and the test results are published as the work happens. T
 - [All test results](evidence/isolated-test-results.csv), [share access](evidence/share-access.csv) and [folder access](evidence/folder-access.csv)
 - [Backup](evidence/backup.txt) and [restore](evidence/restore.txt) output
 - [Test script](scripts/Test-P06Isolated.ps1)
-- WIN-FS01 on its first evening: [server check](evidence/first-server-check.txt), [first copy](evidence/first-shadow-copy.txt) and [network block](evidence/network-block.txt)
+- WIN-FS01 on its first evening: [server check](evidence/first-server-check.txt), [first copy](evidence/first-shadow-copy.txt), [network block](evidence/network-block.txt), and [updates and activation](evidence/updates-and-activation.txt)
 - WIN-FS01 as built: [settings read back](evidence/win-fs01-readback.txt) and [what the script did](evidence/win-fs01-apply.txt)
 
 ## Reproduce Or Re-Verify
@@ -206,4 +206,4 @@ This page, the scripts and the test results are published as the work happens. T
 
 ## What Happens Next
 
-The first sign-in is done. Next I confirm that the December update is installed, search for updates once more and check the activation. The rest follows in the [approval guide](docs/steps-that-need-approval.md), one step at a time.
+The first sign-in is done. On December 29, 2026 the server was [up to date and activated](evidence/updates-and-activation.txt) until June 26, 2027. Next I run the server check again, then add the groups. The rest follows in the [approval guide](docs/steps-that-need-approval.md), one step at a time.

@@ -16,7 +16,7 @@ I ran the check that protects every later project. It gave 15 passes and 3 failu
 
 | Failed line | Why | State |
 |---|---|---|
-| Licence | Windows needs the internet to activate | To be checked again after the updates |
+| Licence | Windows needs the internet to activate | Activated until June 26, 2027 |
 | Port 445 | Nothing listened while there was no network card | To be checked again after the updates |
 | Shadow copies | Windows refused the task around the time of the first sign-in. The cause is not proven | I started it by hand and [it made a copy](../evidence/first-shadow-copy.txt) |
 
@@ -28,10 +28,12 @@ The server got a network card with a [temporary block](../evidence/network-block
 
 The first round took about two and a half hours and restarted the server twice. A new search then found the December update, KB5143584. It stayed at "Installing - 100%", so I went to bed and asked Claude to look after it.
 
-Claude waited until the server had been quiet for 15 minutes, then asked for a normal restart at 12:31 AM on December 29. It took 12 minutes to begin, and the server restarted twice. By 1:22 AM it was calm again, with the same address and the block still in place. This was seen from outside only. I still have to sign in and confirm that the update is installed.
+Claude waited until the server had been quiet for 15 minutes, then asked for a normal restart at 12:31 AM on December 29. It took 12 minutes to begin, and the server restarted twice. By 1:22 AM it was calm again, with the same address and the block still in place. 
+In the morning I signed in, and Windows said it was up to date. KB5143584 is on the installed list, and Windows is activated until **June 26, 2027**. The [full result](../evidence/updates-and-activation.txt) is saved.
+
+<img src="../screenshots/phase2-01-updates-and-activation.png" alt="PowerShell on WIN-FS01 listing KB5143584 and the trial end date, June 26, 2027" width="900">
 
 ## Still open
 
-- One last search for updates, the activation and the trial's end date.
 - The daily copy starting by itself at 7 AM or noon.
 - A second run of the server check.
