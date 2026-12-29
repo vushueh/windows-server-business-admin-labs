@@ -2507,3 +2507,24 @@ Codex writes here after every session. Claude reads this to stay in sync.
 
 - A permanent licence for WIN-FS01 before its evaluation ends.
 - Windows Admin Center on the domain controller is not supported and should move in P09.
+
+## Session - 2026-12-28 - Q032 first sign-in, network and updates (Claude Code)
+
+### What I did
+
+- Guided Leonel through the first sign-in on WIN-FS01. All seven folders were there.
+- Copied the shared-server check in through Hyper-V. Leonel ran it: 15 passed, 3 failed (licence, port 445, daily copy).
+- Leonel started the daily copy by hand and it made one copy. Windows had refused it earlier; the cause is not proven.
+- With Leonel's yes, connected WIN-FS01 to VLAN 20 as 192.168.20.15 behind a temporary block. The router needed an exception. Tested: internet reachable, both domain controllers not.
+- Leonel ran Windows Update. The December update stayed at "Installing - 100%", and Leonel asked for it to be looked after overnight. A normal restart was requested on December 29 at 12:31 AM; the server restarted twice and was calm by 1:22 AM.
+
+### Cross-family impacts
+
+- 192.168.20.15 on VLAN 20 is now used by WIN-FS01. The address plan in the network repo may need a line for it.
+- No domain, policy, DNS server, router or other VM change.
+
+### Open questions
+
+- Is the update installed, is Windows activated, and when does the trial end? Only a person signed in can check.
+- Does the daily copy start by itself at 7 AM or noon?
+- The block must be removed, with its own yes, before the domain join.

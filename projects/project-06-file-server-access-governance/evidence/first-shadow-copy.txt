@@ -1,0 +1,30 @@
+The daily copy on WIN-FS01, December 28, 2026. I ran the commands and pasted the output. Shortened: identifiers are left out.
+
+Before: Windows refused the task at 5:55 PM, around the time of the first sign-in, and there were no copies.
+
+PS> Get-ScheduledTaskInfo 'P06 Shadow copies' | Format-List LastRunTime,LastTaskResult,NextRunTime,NumberOfMissedRuns
+LastRunTime        : 12/28/2026 5:55:55 PM
+LastTaskResult     : 2147946720
+NextRunTime        : 12/29/2026 7:00:00 AM
+NumberOfMissedRuns : 0
+
+PS> vssadmin list shadows
+No items found that satisfy the query.
+
+2147946720 is 0x800710E0: the request was refused. Why it was refused is not proven.
+
+After starting the task by hand, once setup was finished:
+
+PS> Start-ScheduledTask 'P06 Shadow copies'
+PS> Get-ScheduledTaskInfo 'P06 Shadow copies' | Format-List LastRunTime,LastTaskResult
+LastRunTime    : 12/28/2026 6:26:26 PM
+LastTaskResult : 0
+
+PS> vssadmin list shadows
+Contained 1 shadow copies at creation time: 12/28/2026 6:26:38 PM
+   Original Volume: (D:)
+   Originating Machine: WIN-FS01
+   Type: ClientAccessible
+   Attributes: Persistent, Client-accessible, No auto release, No writers, Differential
+
+This does not prove that the task starts by itself at 7 AM or noon.

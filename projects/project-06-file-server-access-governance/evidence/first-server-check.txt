@@ -1,0 +1,24 @@
+First server check on WIN-FS01, December 28, 2026, run by me at the console.
+Copied from phase1-04-first-server-check.png. At that time the server had no network card.
+
+Project Check                         Result Seen
+Base    disk C                        pass   86% free
+Base    disk D                        pass   100% free
+Base    service WinRM                 pass   Running
+Base    licence                       FAIL   Windows is not activated
+P06     service LanmanServer          pass   Running
+P06     service SrmSvc                pass   Running
+P06     port 445                      FAIL   nothing is listening
+P06     share Shared                  pass   D:\Shares\Shared, encrypted: True
+P06     share Archives                pass   D:\Shares\Archives, encrypted: True
+P06     quota D:\Shares\Finance       pass   10 GB, hard limit: True
+P06     quota D:\Shares\HR            pass   10 GB, hard limit: True
+P06     quota D:\Shares\IT            pass   10 GB, hard limit: True
+P06     quota D:\Shares\Management    pass   10 GB, hard limit: True
+P06     quota D:\Shares\Sales         pass   10 GB, hard limit: True
+P06     quota D:\Shares\Shared        pass   10 GB, hard limit: True
+P06     quota D:\Shares\Archives      pass   10 GB, hard limit: True
+P06     access, PreJoin               pass   2 folders match the access map
+P06     task P06 Shadow copies        FAIL   Ready, result 2147946720, ran 0.4 hours ago, active triggers: 2
+
+15 passed, 3 failed

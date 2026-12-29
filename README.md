@@ -78,7 +78,7 @@ the Hyper-V host. `WIN-DC02` is now the replica DC and secondary DNS server.
 |-----------|----------|----|-------|
 | WIN-PRQD8TJG04M | Windows Server 2022 Datacenter | 192.168.20.11 / Tailscale 100.81.197.116 | PDC for Chongong.local, DNS, NPS, RDS roles, IIS, Hyper-V; Windows DHCP scope documented in P04 |
 | WIN-DC02 | Windows Server 2022 Standard | 192.168.20.12 | Replica DC, DNS, Global Catalog |
-| WIN-FS01 | Windows Server 2022 Standard evaluation, Hyper-V VM | No network yet (Project 06) | Shared server for Projects 06 and later, built December 28, 2026; not in the domain |
+| WIN-FS01 | Windows Server 2022 Standard evaluation, Hyper-V VM | 192.168.20.15, blocked from the home networks until it is updated (Project 06) | Shared server for Projects 06 and later, built December 28, 2026; not in the domain |
 | WIN-WS01 | Hyper-V VM | TBD (Project 07) | Domain-joined test workstation |
 | OPNsense | Hyper-V VM | 192.168.20.x | Firewall — will authenticate to NPS (Project 13) |
 | Physical CCNA gear | R1/R2/SW1/SW2 | 192.168.x.x | RADIUS auth in Project 13 |
