@@ -17,7 +17,7 @@ I ran the check that protects every later project. It gave 15 passes and 3 failu
 | Failed line | Why | State |
 |---|---|---|
 | Licence | Windows needs the internet to activate | Activated until June 26, 2027 |
-| Port 445 | Nothing listened while there was no network card | To be checked again after the updates |
+| Port 445 | Nothing listened while there was no network card | Passes since December 29, 2026 |
 | Shadow copies | Windows refused the task around the time of the first sign-in. The cause is not proven | I started it by hand and [it made a copy](../evidence/first-shadow-copy.txt) |
 
 ## The network
@@ -33,7 +33,10 @@ In the morning I signed in, and Windows said it was up to date. KB5143584 is on 
 
 <img src="../screenshots/phase2-01-updates-and-activation.png" alt="PowerShell on WIN-FS01 listing KB5143584 and the trial end date, June 26, 2027" width="900">
 
-## Still open
+## The second server check
 
-- The daily copy starting by itself at 7 AM or noon.
-- A second run of the server check.
+The daily copy [started by itself](../evidence/daily-copy-by-itself.txt) twice on December 29: at 7:06 AM, about six minutes late for a reason I don't know, and at noon. That evening I ran the check again and [all 18 checks passed](../evidence/second-server-check.txt).
+
+<img src="../screenshots/phase2-02-second-server-check.png" alt="PowerShell on WIN-FS01 showing 18 checks passed and 0 failed" width="900">
+
+My first try stopped with an error: the script looked for its list in the wrong folder when started with `-File`. The script is fixed.
