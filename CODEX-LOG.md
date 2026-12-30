@@ -2545,3 +2545,19 @@ Codex writes here after every session. Claude reads this to stay in sync.
 
 - Did the daily copy start by itself? Check inside WIN-FS01.
 - A permanent licence before June 26, 2027.
+
+## Session - 2026-12-29 - Q032 second server check (Claude Code)
+
+### What I did
+
+- With Leonel's permission, read the copy task and the list of copies on WIN-FS01. It ran by itself at 7:06 AM and at noon.
+- Leonel ran the server check again: 18 passed, 0 failed.
+- Fixed `Test-SharedServer.ps1`: started with `-File`, it did not find `server-map.json`. Tested both ways of starting it on a PC. The copy on WIN-FS01 is still the old one, so use `-Map` there.
+
+### Cross-family impacts
+
+- None.
+
+### Open questions
+
+- Why the morning copy was about six minutes late.

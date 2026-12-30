@@ -18,7 +18,7 @@ Files should not live on a domain controller. If somebody breaks into a shared f
 
 **Action:** I had the server built by script, with no connection to a real network. The same script was tried on a throwaway copy by eight test people against seven shares.
 
-**Result:** WIN-FS01 exists with its folders, limits and daily copies in place, and I signed in to it for the first time on December 28, 2026. All 139 checks passed on the isolated copy that day. Still open: a person restoring their own file, and the daily copy starting by itself. Nothing in the real domain has changed.
+**Result:** WIN-FS01 exists with its folders, limits and daily copies in place, and I signed in to it for the first time on December 28, 2026. All 139 checks passed on the isolated copy that day. Since December 29, 2026 the server is updated and all 18 server checks pass. Still open: a person restoring their own file. Nothing in the real domain has changed.
 
 ## How To Read This Project
 
@@ -78,7 +78,7 @@ The scripts read this table from one file, [access-map.json](scripts/access-map.
 | 3 | Install file server role | Complete |
 | 4 | Create department shares | Tested; waits for the domain groups |
 | 5 | Apply NTFS permissions | Tested; waits for the domain groups |
-| 6 | Shadow copies | In Progress: works when started by hand; two checks are left |
+| 6 | Shadow copies | In Progress: runs by itself; one check is left |
 | 7 | File auditing | Tested with a local setting; the policy needs approval |
 | 8 | Quotas and file screens | Complete on WIN-FS01; behavior tested on the copy |
 | 9 | Access-based enumeration | Tested |
@@ -128,7 +128,7 @@ Each folder drops inherited access and names only SYSTEM, administrators and its
 
 The server keeps a copy at 7 AM and noon for 30 days. In the test, the copy script worked and an administrator restored a deleted file from it. I could not prove that a person can restore their own file: the share listed no old versions, even for a copy made with Microsoft's own tool on another drive. Windows was still waiting at its first-run screens, which may be the reason, so the [open result](evidence/open-previous-versions.txt) is kept.
 
-On WIN-FS01, Windows refused the task around the time of my first sign-in, for a reason I have not proven. When I started it by hand afterwards, [it made the first copy](evidence/first-shadow-copy.txt). Two checks are left in the approval guide: the task starting by itself, and a person restoring their own file.
+On WIN-FS01, Windows refused the task around the time of my first sign-in, for a reason I have not proven. When I started it by hand afterwards, [it made the first copy](evidence/first-shadow-copy.txt). The next day it [started by itself](evidence/daily-copy-by-itself.txt) in the morning and at noon. One check is left in the approval guide: a person restoring their own file.
 
 ![Shadow copy and backup tests](screenshots/phase6-01-shadow-copy-and-backup-tests.png)
 
@@ -180,13 +180,13 @@ This page, the scripts and the test results are published as the work happens. T
 - People were refused where they should be: other departments, blocked file types and oversized files.
 - A deleted file came back from a shadow copy and from a backup, with the same text.
 - Running the setup twice gave the same plan both times.
-- On WIN-FS01 itself, the daily copy task made its first copy when I started it by hand.
+- On WIN-FS01 itself, the daily copy runs without anybody starting it.
 - WIN-FS01 can reach the internet while both domain controllers stay out of its reach.
 
 ## What Is Not Proved Yet
 
 - Anything in the real domain, including the group nesting.
-- A person restoring their own file, and the daily copy starting by itself.
+- A person restoring their own file.
 - Access from another computer. The test people used the server itself.
 
 ## Technical Evidence
@@ -194,7 +194,7 @@ This page, the scripts and the test results are published as the work happens. T
 - [All test results](evidence/isolated-test-results.csv), [share access](evidence/share-access.csv) and [folder access](evidence/folder-access.csv)
 - [Backup](evidence/backup.txt) and [restore](evidence/restore.txt) output
 - [Test script](scripts/Test-P06Isolated.ps1)
-- WIN-FS01 on its first evening: [server check](evidence/first-server-check.txt), [first copy](evidence/first-shadow-copy.txt), [network block](evidence/network-block.txt), and [updates and activation](evidence/updates-and-activation.txt)
+- WIN-FS01 on its first evening: [server check](evidence/first-server-check.txt), [first copy](evidence/first-shadow-copy.txt), [network block](evidence/network-block.txt), [updates and activation](evidence/updates-and-activation.txt) and [second server check](evidence/second-server-check.txt)
 - WIN-FS01 as built: [settings read back](evidence/win-fs01-readback.txt) and [what the script did](evidence/win-fs01-apply.txt)
 
 ## Reproduce Or Re-Verify
@@ -206,4 +206,4 @@ This page, the scripts and the test results are published as the work happens. T
 
 ## What Happens Next
 
-The first sign-in is done. On December 29, 2026 the server was [up to date and activated](evidence/updates-and-activation.txt) until June 26, 2027. Next I run the server check again, then add the groups. The rest follows in the [approval guide](docs/steps-that-need-approval.md), one step at a time.
+The first sign-in is done. On December 29, 2026 the server was [up to date and activated](evidence/updates-and-activation.txt) until June 26, 2027, and [all 18 server checks passed](evidence/second-server-check.txt). Next I add the groups. The rest follows in the [approval guide](docs/steps-that-need-approval.md), one step at a time.

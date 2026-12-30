@@ -89,7 +89,7 @@ Run it on WIN-FS01 **before and after** every change:
 
 If something passed before and fails after, stop and undo the new change. After the server has been off, the shadow copy line fails until the next copy at 7 AM or noon. When a project is finished, change its entry in the map from `planned` to `active`, so every later project has to keep it working.
 
-The check was tried on December 28, 2026 on a Windows 11 PC with made-up passing and failing entries. I ran it on WIN-FS01 for the first time that evening: [15 passed and 3 failed](../projects/project-06-file-server-access-governance/evidence/first-server-check.txt). The three were the licence, port 445 and the daily copy, before the server had a network card. It has not been run again since.
+The check was tried on December 28, 2026 on a Windows 11 PC with made-up passing and failing entries. I ran it on WIN-FS01 for the first time that evening: [15 passed and 3 failed](../projects/project-06-file-server-access-governance/evidence/first-server-check.txt). The three were the licence, port 445 and the daily copy, before the server had a network card. On December 29, after the updates, [all 18 passed](../projects/project-06-file-server-access-governance/evidence/second-server-check.txt).
 
 **One weak point remains.** WIN-FS01 and WIN-DC02 both run on the same physical computer, which is also the main domain controller. If that computer dies, all three are gone. Project 11 therefore needs backups on another machine.
 

@@ -1,0 +1,24 @@
+Second server check on WIN-FS01, December 29, 2026, run by me at the console.
+Copied from phase2-02-second-server-check.png. The server was updated, activated and on the network behind the temporary block.
+
+Project Check                         Result Seen
+Base    disk C                        pass   69% free
+Base    disk D                        pass   99% free
+Base    service WinRM                 pass   Running
+Base    licence                       pass   179 days left
+P06     service LanmanServer          pass   Running
+P06     service SrmSvc                pass   Running
+P06     port 445                      pass   listening
+P06     share Shared                  pass   D:\Shares\Shared, encrypted: True
+P06     share Archives                pass   D:\Shares\Archives, encrypted: True
+P06     quota D:\Shares\Finance       pass   10 GB, hard limit: True
+P06     quota D:\Shares\HR            pass   10 GB, hard limit: True
+P06     quota D:\Shares\IT            pass   10 GB, hard limit: True
+P06     quota D:\Shares\Management    pass   10 GB, hard limit: True
+P06     quota D:\Shares\Sales         pass   10 GB, hard limit: True
+P06     quota D:\Shares\Shared        pass   10 GB, hard limit: True
+P06     quota D:\Shares\Archives      pass   10 GB, hard limit: True
+P06     access, PreJoin               pass   2 folders match the access map
+P06     task P06 Shadow copies        pass   Ready, result 0, ran 7 hours ago, active triggers: 2
+
+18 passed, 0 failed

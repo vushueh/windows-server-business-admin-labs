@@ -1,0 +1,15 @@
+The daily copy on WIN-FS01 starting by itself, read December 29, 2026, 6:46 PM.
+I was signed in; Claude typed the commands with my permission. They only read. Shortened: identifiers are left out.
+
+PS> Get-ScheduledTaskInfo 'P06 Shadow copies'
+LastRunTime        : 12/29/2026 12:00:00 PM
+LastTaskResult     : 0
+NextRunTime        : 12/30/2026 7:00:00 AM
+NumberOfMissedRuns : 0
+
+PS> vssadmin list shadows
+12/28/2026 6:26:38 PM   D:  ClientAccessible   started by hand
+12/29/2026 7:06:08 AM   D:  ClientAccessible   nobody started it
+12/29/2026 12:00:07 PM  D:  ClientAccessible   nobody started it
+
+The morning copy was due at 7:00 and was made about six minutes late. The cause is not known. The noon copy was on time.

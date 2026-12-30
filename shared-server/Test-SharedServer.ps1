@@ -5,8 +5,10 @@ Run it as administrator on WIN-FS01 before and after each change. The list is in
 Ends with exit code 0 when everything passed, 1 when something failed.
 #>
 [CmdletBinding()]
-param([string]$Map="$PSScriptRoot\server-map.json",[string]$Csv,[string]$Domain='CHONGONG',[switch]$AnyComputer)
+param([string]$Map,[string]$Csv,[string]$Domain='CHONGONG',[switch]$AnyComputer)
 $ErrorActionPreference='Stop'
+# Set here, because PowerShell 5.1 leaves $PSScriptRoot empty in the line above when started with -File.
+if(!$Map){ $Map="$PSScriptRoot\server-map.json" }
 $m=Get-Content $Map -Raw | ConvertFrom-Json
 if(!$AnyComputer -and $env:COMPUTERNAME -ne $m.server){ throw "This is $env:COMPUTERNAME, but the map is for $($m.server)." }
 function Get-Sid($n){ ([Security.Principal.NTAccount]$n).Translate([Security.Principal.SecurityIdentifier]).Value }

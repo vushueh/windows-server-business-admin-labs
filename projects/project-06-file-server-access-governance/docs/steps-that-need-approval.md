@@ -16,7 +16,7 @@ Every script here only prints a plan until `-Apply` is added.
 
 ## A. First sign-in
 
-**Done December 28, 2026**, except that the daily copy has not yet been seen starting by itself. See [the first evening](first-sign-in.md).
+**Done December 28, 2026**. The daily copy started by itself the next day. See [the first evening](first-sign-in.md).
 
 1. On the Hyper-V server, open **Hyper-V Manager**.
 2. Right-click **WIN-FS01** and choose **Start**, then **Connect**.
@@ -95,7 +95,7 @@ Check from a normal PC: a Finance person opens `\\WIN-FS01\Finance` and is refus
 
 Two checks could not be done before the first sign-in, so do them here:
 
-1. **The daily copy runs by itself.** After 7 AM or noon, run `vssadmin list shadows`. A new copy of D: should be listed.
+1. **The daily copy runs by itself.** [Done December 29, 2026](../evidence/daily-copy-by-itself.txt).
 2. **A person restores their own file.** As a Finance person, delete a test file that existed at the last copy. Right-click the Finance folder, choose **Properties**, then **Previous Versions**. Choose **Open**, not Restore, and copy only that file back. Restore would put back the whole folder and overwrite newer files. If the list is empty, stop and treat it as a fault.
 
 ## F. Record file changes
